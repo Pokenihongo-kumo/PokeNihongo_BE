@@ -98,8 +98,36 @@ export class GetKanjiReadingsByTypeParamsDTO extends createZodDto(
 
 export const KanjiReadingResSchema = resSchema(KanjiReadingResItemSchema)
 
+export type KanjiReadingRes = z.infer<typeof KanjiReadingResSchema>
+
 export class KanjiReadingResDTO extends createZodDto(KanjiReadingResSchema) {}
 
 export const KanjiReadingListResSchema = paginatedResSchema(KanjiReadingResItemSchema)
 
+export type KanjiReadingListRes = z.infer<typeof KanjiReadingListResSchema>
+
 export class KanjiReadingListResDTO extends createZodDto(KanjiReadingListResSchema) {}
+
+export const KanjiReadingArrayResSchema = resSchema(z.array(KanjiReadingResItemSchema))
+
+export type KanjiReadingArrayRes = z.infer<typeof KanjiReadingArrayResSchema>
+
+export class KanjiReadingArrayResDTO extends createZodDto(KanjiReadingArrayResSchema) {}
+
+const ReadingTypeCountSchema = z.object({ readingType: z.string(), count: z.number() })
+
+export const KanjiReadingStatsResSchema = resSchema(
+  z.object({ total: z.number(), byReadingType: z.array(ReadingTypeCountSchema) })
+)
+
+export type KanjiReadingStatsRes = z.infer<typeof KanjiReadingStatsResSchema>
+
+export class KanjiReadingStatsResDTO extends createZodDto(KanjiReadingStatsResSchema) {}
+
+export const KanjiReadingTypeStatsResSchema = resSchema(z.array(ReadingTypeCountSchema))
+
+export type KanjiReadingTypeStatsRes = z.infer<typeof KanjiReadingTypeStatsResSchema>
+
+export class KanjiReadingTypeStatsResDTO extends createZodDto(
+  KanjiReadingTypeStatsResSchema
+) {}

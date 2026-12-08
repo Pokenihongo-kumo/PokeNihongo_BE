@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { UserPokemonMessage } from '@/i18n/message-keys'
 import { PaginationQuerySchema } from '@/shared/models/request.model'
@@ -50,8 +51,6 @@ export const UpdateUserPokemonResSchema = CreateUserPokemonResSchema
 export const GetUserPokemonParamsSchema = z.object({
   userPokemonId: checkIdSchema(UserPokemonMessage.INVALID_ID)
 })
-
-export type GetUserPokemonParams = z.infer<typeof GetUserPokemonParamsSchema>
 
 // The app's Pokemon list: hasPokemon true/false filters owned ones
 
@@ -231,8 +230,6 @@ export const GetUserPokemonDetailResSchema = resSchema(
   })
 )
 
-export type GetUserPokemonDetailRes = z.infer<typeof GetUserPokemonDetailResSchema>
-
 export const GetUserPokemonStatsResSchema = resSchema(
   z.object({
     ownershipPercentage: z.number(),
@@ -241,70 +238,51 @@ export const GetUserPokemonStatsResSchema = resSchema(
   })
 )
 
-export const GetUserPokemonAddExpDetailResSchema = resSchema(
-  UserPokemonSchema.extend({
-    user: z
-      .object({
-        id: z.number(),
-        name: z.string(),
-        email: z.string()
-      })
-      .optional(),
-    pokemon: z
-      .object({
-        id: z.number(),
-        pokedex_number: z.number(),
-        nameJp: z.string(),
-        nameTranslations: z.any(),
-        description: z.string().nullable(),
-        conditionLevel: z.number().nullable(),
-        imageUrl: z.string().nullable(),
-        rarity: z.string(),
-        types: z
-          .array(
-            z.object({
-              id: z.number(),
-              type_name: z.string(),
-              display_name: z.any(),
-              color_hex: z.string()
-            })
-          )
-          .optional()
-      })
-      .optional()
-  })
-)
-
-// Add EXP Schema
-
-export const AddExpBodySchema = z
-  .object({
-    expAmount: z.number().min(0, UserPokemonMessage.INVALID_EXP)
-  })
-  .strict()
-
-export type AddExpBody = z.infer<typeof AddExpBodySchema>
-
-// Evolution Schema
-
-export const EvolvePokemonBodySchema = z
-  .object({
-    nextPokemonId: z.number().min(1, UserPokemonMessage.INVALID_ID)
-  })
-  .strict()
-
-export type EvolvePokemonBody = z.infer<typeof EvolvePokemonBodySchema>
-
-export const EvolvePokemonResSchema = resSchema(
-  z.object({
-    newUserPokemon: UserPokemonSchema,
-    transferredExp: z.number(),
-    message: z.string()
-  })
-)
-
-export type EvolvePokemonRes = z.infer<typeof EvolvePokemonResSchema>
-
 export const GetUserPokemonByPokemonIdwithListOwnershipResSchema = resSchema(
   GetUserPokemonByPokemonIdwithListOwnershipSchema
 )
+
+// ---- responses (output only)
+
+const ElementalTypeOutSchema = z.object({
+  id: z.number(),
+  type_name: z.string(),
+  display_name: z.unknown(),
+  color_hex: z.string()
+})
+
+// Each pokemon with its types and, when it has types, its weaknesses
+export const MyUserPokemonListResSchema = resSchema(
+  z.array(
+    z.object({
+      id: z.number(),
+      userId: z.number(),
+      pokemonId: z.number(),
+      nickname: z.string().nullable(),
+      exp: z.number(),
+      isEvolved: z.boolean(),
+      isMain: z.boolean(),
+      deletedAt: z.date().nullable(),
+      createdAt: z.date(),
+      updatedAt: z.date(),
+      pokemon: z.object({
+        id: z.number(),
+        pokedex_number: z.number(),
+        nameJp: z.string(),
+        nameTranslations: z.unknown(),
+        description: z.string().nullable(),
+        imageUrl: z.string().nullable(),
+        rarity: z.string(),
+        types: z.array(ElementalTypeOutSchema),
+        weaknesses: z
+          .array(ElementalTypeOutSchema.extend({ effectiveness_multiplier: z.number() }))
+          .optional()
+      }),
+      user: z.object({ id: z.number(), name: z.string(), email: z.string() })
+    })
+  )
+)
+
+export type MyUserPokemonListRes = z.infer<typeof MyUserPokemonListResSchema>
+
+export class MyUserPokemonListResDTO extends createZodDto(MyUserPokemonListResSchema) {}

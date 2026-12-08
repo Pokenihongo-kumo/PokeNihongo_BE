@@ -97,4 +97,12 @@ export class WordTypeListResDTO extends createZodDto(WordTypeListResSchema) {}
 
 export const WordTypeResSchema = resSchema(WordTypeSchema)
 
+export type WordTypeRes = z.infer<typeof WordTypeResSchema>
+
 export class WordTypeResDTO extends createZodDto(WordTypeResSchema) {}
+
+export const WordTypeStatsResSchema = resSchema(z.object({ total: z.number() }))
+
+export type WordTypeStatsRes = z.infer<typeof WordTypeStatsResSchema>
+
+export class WordTypeStatsResDTO extends createZodDto(WordTypeStatsResSchema) {}

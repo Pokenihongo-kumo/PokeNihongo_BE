@@ -1,0 +1,414 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Dashboard serializers contract (e2e) every route 1`] = `
+{
+  "accountActivation": {
+    "body": {
+      "data": {
+        "pending_choose_level_jlpt": {
+          "count": "number",
+          "percent": "number",
+        },
+        "pending_choose_pokemon": {
+          "count": "number",
+          "percent": "number",
+        },
+        "pending_test": {
+          "count": "number",
+          "percent": "number",
+        },
+        "summary": {
+          "total": "number",
+        },
+        "test_again": {
+          "count": "number",
+          "percent": "number",
+        },
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "activeUsers": {
+    "body": {
+      "data": {
+        "activeUsers": "number",
+        "period": "string",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "battleActivity": {
+    "body": {
+      "data": {
+        "seasons": [
+          {
+            "endDate": "string",
+            "levelDistribution": {
+              "N3": {
+                "percent": "number",
+                "total": "number",
+              },
+              "N4": {
+                "percent": "number",
+                "total": "number",
+              },
+              "N5": {
+                "percent": "number",
+                "total": "number",
+              },
+            },
+            "nameKey": "string",
+            "nameTranslation": "string",
+            "seasonId": "number",
+            "startDate": "string",
+            "status": "string",
+            "totalUsersInSystem": "number",
+            "totalUsersJoined": "number",
+            "totalUsersNotJoined": "number",
+          },
+        ],
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "completionRate": {
+    "body": {
+      "data": {
+        "lessonCompletionRates": [],
+        "stats": {
+          "averageCompletionRatePerLesson": "null",
+          "overallCompletionRate": "number",
+          "totalAttempts": "number",
+          "totalCompleted": "number",
+          "totalLessons": "number",
+        },
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "gachaDetail": {
+    "body": {
+      "data": {
+        "costRoll": "number",
+        "endDate": "null",
+        "hardPity5Star": "number",
+        "id": "number",
+        "items": [],
+        "nameKey": "string",
+        "nameTranslation": "string",
+        "nameTranslations": [],
+        "starDistribution": [
+          {
+            "count": "number",
+            "percentage": "number",
+            "star": "string",
+          },
+        ],
+        "startDate": "null",
+        "status": "string",
+        "totalPurchases": "number",
+        "totalRolls": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "gachaOverview": {
+    "body": {
+      "data": {
+        "summary": {
+          "fiveStarRate": "number",
+          "starDistribution": [
+            {
+              "count": "number",
+              "percentage": "number",
+              "star": "string",
+            },
+          ],
+          "totalActive": "number",
+          "totalBanners": "number",
+          "totalExpired": "number",
+          "totalFiveStar": "number",
+          "totalPreview": "number",
+          "totalRolls": "number",
+        },
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "jlptDistribution": {
+    "body": {
+      "data": {
+        "summary": {
+          "N3": {
+            "percent": "number",
+            "total": "number",
+          },
+          "N4": {
+            "percent": "number",
+            "total": "number",
+          },
+          "N5": {
+            "percent": "number",
+            "total": "number",
+          },
+        },
+        "totalUsers": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "newUsers": {
+    "body": {
+      "data": {
+        "count": "number",
+        "period": "string",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "popularContent": {
+    "body": {
+      "data": {
+        "stats": {
+          "averageCompletionPerLesson": "number",
+          "totalCompletions": "number",
+          "totalLessons": "number",
+        },
+        "topContent": [],
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "registerRecently": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [],
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "revenue": {
+    "body": {
+      "data": {
+        "period": {
+          "month": "number",
+          "year": "number",
+        },
+        "plans": [],
+        "totalRevenue": {
+          "month": "number",
+          "year": "number",
+        },
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "seasonDetail": {
+    "body": {
+      "data": {
+        "endDate": "string",
+        "id": "number",
+        "learnersNotInSeasonWithStreak": "number",
+        "nameKey": "string",
+        "nameTranslation": "string",
+        "nameTranslations": [],
+        "participantsWithNoMatches": "number",
+        "periodStats": [
+          {
+            "activeParticipantsInPeriod": "number",
+            "drawRate": "number",
+            "lossRate": "number",
+            "matchesInPeriod": "number",
+            "newParticipantsInPeriod": "number",
+            "participantsInPeriod": "number",
+            "totalDraws": "number",
+            "totalLosses": "number",
+            "totalWins": "number",
+            "winRate": "number",
+          },
+        ],
+        "rankDistribution": [
+          {
+            "count": "number",
+            "percentage": "number",
+            "rankName": "string",
+          },
+        ],
+        "startDate": "string",
+        "status": "string",
+        "totalMatches": "number",
+        "totalMatchesSuccess": "number",
+        "totalNonParticipants": "number",
+        "totalParticipants": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "seasonOverview": {
+    "body": {
+      "data": {
+        "activeSeasons": "number",
+        "currentParticipants": "number",
+        "participationChange": "number",
+        "participationChangeRate": "number",
+        "previousParticipants": "number",
+        "totalSeasons": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "seasonStats": {
+    "body": {
+      "data": {
+        "data": [],
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "sparkles": {
+    "body": {
+      "data": {
+        "averageSparkles": "null",
+        "distribution": {
+          "0-100": {
+            "count": "number",
+            "percent": "number",
+          },
+          "1001-5000": {
+            "count": "number",
+            "percent": "number",
+          },
+          "101-500": {
+            "count": "number",
+            "percent": "number",
+          },
+          "5000+": {
+            "count": "number",
+            "percent": "number",
+          },
+          "501-1000": {
+            "count": "number",
+            "percent": "number",
+          },
+        },
+        "totalUsers": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "starterPokemon": {
+    "body": {
+      "data": {
+        "starters": [],
+        "totalCount": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "streakRetention": {
+    "body": {
+      "data": {
+        "daily_streak": {
+          "count": "number",
+          "percent": "number",
+        },
+        "monthly_streak": {
+          "count": "number",
+          "percent": "number",
+        },
+        "totalUsers": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "subStats": {
+    "body": {
+      "data": {
+        "plans": [],
+        "totalActivePlans": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "totalUsers": {
+    "body": {
+      "data": {
+        "total": "number",
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "yearlyRevenue": {
+    "body": {
+      "data": {
+        "months": [
+          {
+            "growth": {
+              "newSubscribers": {
+                "amount": "number",
+                "percentage": "number",
+                "trend": "string",
+              },
+              "purchases": {
+                "amount": "number",
+                "percentage": "number",
+                "trend": "string",
+              },
+              "revenue": {
+                "amount": "number",
+                "percentage": "number",
+                "trend": "string",
+              },
+            },
+            "month": "number",
+            "plans": [],
+            "totalNewSubscribers": "number",
+            "totalPurchases": "number",
+            "totalRevenue": "number",
+            "year": "number",
+          },
+        ],
+        "year": "number",
+        "yearTotal": {
+          "newSubscribers": "number",
+          "purchases": "number",
+          "revenue": "number",
+        },
+      },
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;

@@ -17,8 +17,6 @@ export const CreateAttendanceBodySchema = AttendanceSchema.pick({
 
 export type CreateAttendanceBody = z.infer<typeof CreateAttendanceBodySchema>
 
-export class CreateAttendanceBodyDTO extends createZodDto(CreateAttendanceBodySchema) {}
-
 export const CreateAttendanceResSchema = resSchema(
   AttendanceSchema.extend({
     dayOfWeek: z
@@ -36,6 +34,8 @@ export const CreateAttendanceResSchema = resSchema(
   })
 )
 
+export type CreateAttendanceRes = z.infer<typeof CreateAttendanceResSchema>
+
 export class CreateAttendanceResDTO extends createZodDto(CreateAttendanceResSchema) {}
 
 export const UpdateAttendanceBodySchema = AttendanceSchema.pick({
@@ -49,6 +49,8 @@ export type UpdateAttendanceBody = z.infer<typeof UpdateAttendanceBodySchema>
 export class UpdateAttendanceBodyDTO extends createZodDto(UpdateAttendanceBodySchema) {}
 
 export const UpdateAttendanceResSchema = CreateAttendanceResSchema
+
+export type UpdateAttendanceRes = z.infer<typeof UpdateAttendanceResSchema>
 
 export class UpdateAttendanceResDTO extends createZodDto(UpdateAttendanceResSchema) {}
 
@@ -71,6 +73,8 @@ export class GetParamsDateAttendanceDTO extends createZodDto(
 ) {}
 
 export const GetAttendanceResSchema = resSchema(AttendanceSchema)
+
+export type GetAttendanceRes = z.infer<typeof GetAttendanceResSchema>
 
 export class GetAttendanceResDTO extends createZodDto(GetAttendanceResSchema) {}
 
@@ -102,7 +106,7 @@ export const GetAttendanceWithUserStreakResSchema = GetAttendanceResSchema.exten
   })
 })
 
-export type GetAttendanceWithUserStreak = z.infer<
+export type GetAttendanceWithUserStreakRes = z.infer<
   typeof GetAttendanceWithUserStreakResSchema
 >
 

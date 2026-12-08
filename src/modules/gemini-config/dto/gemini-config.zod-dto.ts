@@ -7,22 +7,27 @@ import { GeminiConfigSchema } from '../entities/gemini-config.entity'
 import {
   CreateGeminiConfigModelBodySchema,
   GeminiConfigModelResSchema,
-  GetParamsGeminiConfigModelSchema,
   UpdateGeminiConfigModelBodySchema
 } from './gemini-config-model.zod-dto'
 
 // GeminiConfigModel DTOs
+export type CreateGeminiConfigModelBody = z.infer<
+  typeof CreateGeminiConfigModelBodySchema
+>
+
 export class CreateGeminiConfigModelBodyDTO extends createZodDto(
   CreateGeminiConfigModelBodySchema
 ) {}
+
+export type UpdateGeminiConfigModelBody = z.infer<
+  typeof UpdateGeminiConfigModelBodySchema
+>
 
 export class UpdateGeminiConfigModelBodyDTO extends createZodDto(
   UpdateGeminiConfigModelBodySchema
 ) {}
 
-export class GetParamsGeminiConfigModelDTO extends createZodDto(
-  GetParamsGeminiConfigModelSchema
-) {}
+export type GeminiConfigModelRes = z.infer<typeof GeminiConfigModelResSchema>
 
 export class GeminiConfigModelResDTO extends createZodDto(GeminiConfigModelResSchema) {}
 
@@ -40,6 +45,8 @@ export class CreateGeminiConfigBodyDTO extends createZodDto(
 
 export const CreateGeminiConfigResSchema = resSchema(GeminiConfigSchema)
 
+export type CreateGeminiConfigRes = z.infer<typeof CreateGeminiConfigResSchema>
+
 export class CreateGeminiConfigResDTO extends createZodDto(CreateGeminiConfigResSchema) {}
 
 export const UpdateGeminiConfigBodySchema =
@@ -52,6 +59,8 @@ export class UpdateGeminiConfigBodyDTO extends createZodDto(
 ) {}
 
 export const UpdateGeminiConfigResSchema = CreateGeminiConfigResSchema
+
+export type UpdateGeminiConfigRes = z.infer<typeof UpdateGeminiConfigResSchema>
 
 export class UpdateGeminiConfigResDTO extends createZodDto(UpdateGeminiConfigResSchema) {}
 

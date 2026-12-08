@@ -57,7 +57,8 @@ export const jaMessages = {
     INVALID_TOKEN: '無効な認証トークンです',
     UPDATE_LEVEL_JLPT_SUCCESS: 'JLPTレベルの更新が完了しました',
     UPDATE_SUCCESS: '更新が完了しました',
-    INVALID_EMAIL: 'メールアドレスが無効です'
+    INVALID_EMAIL: 'メールアドレスが無効です',
+    GOOGLE_LINK_SUCCESS: 'Google ログイン URL を取得しました'
   },
   reward: {
     CREATE_SUCCESS: '報酬の作成が完了しました',
@@ -68,7 +69,8 @@ export const jaMessages = {
     NOT_FOUND: '報酬が見つかりません',
     ALREADY_EXISTS: '報酬は既に存在します',
     INVALID_DATA: '無効な報酬データです',
-    NAME_REQUIRED: '報酬名は必須です'
+    NAME_REQUIRED: '報酬名は必須です',
+    CONVERT_SUCCESS: '報酬を変換しました'
   },
   attendence_config: {
     CREATE_SUCCESS: '出席設定を作成しました',
@@ -469,7 +471,12 @@ export const jaMessages = {
     INVALID_DATA: '単語のデータが無効です',
     MEANING_ALREADY_EXISTS: 'この意味はすでに存在します',
     JAPANESE_TEXT_INVALID: '単語は日本語（ひらがな・カタカナ・漢字）でなければなりません',
-    INVALID_ID: '単語IDが無効です'
+    INVALID_ID: '単語IDが無効です',
+    IMPORT_XLSX_SUCCESS:
+      '単語をインポートしました：追加 {created} 件、スキップ {skipped} 件',
+    IMPORT_TXT_SUCCESS:
+      'TXT をインポートしました：追加 {created} 件、スキップ {skipped} 件',
+    MEANING_ADDED: '新しい意味を追加しました'
   },
   srs_review: {
     GET_SUCCESS: '復習を取得しました',
@@ -513,7 +520,11 @@ export const jaMessages = {
     INVALID_PAGE: 'ページは正の整数でなければなりません',
     INVALID_PAGE_SIZE: 'ページサイズは正の整数でなければなりません',
     INVALID_PERCENTAGE: '進捗率は0〜100です',
-    INVALID_STATUS: '進捗のステータスが無効です'
+    INVALID_STATUS: '進捗のステータスが無効です',
+    INIT_NO_USERS: 'ユーザーがいません',
+    INIT_NO_LESSONS: 'レッスンがありません',
+    INIT_USER_DONE: 'ユーザー進捗を初期化しました',
+    INIT_ALL_DONE: '全ユーザーの進捗を初期化しました'
   },
   user_answer_log: {
     GET_SUCCESS: '回答を取得しました',
@@ -1487,5 +1498,22 @@ export const jaMessages = {
     WILL_START_IN: '開始まであと',
     SECONDS: '秒',
     MATCH_COMPLETED_WITH_WINNER: '勝者が決まり、対戦が終了しました '
+  },
+  speech: {
+    TO_TEXT_SUCCESS: '音声をテキストに変換しました',
+    LANGUAGES_SUCCESS: '対応言語を取得しました',
+    VOICES_SUCCESS: '日本語の音声一覧を取得しました',
+    PREVIEW_SUCCESS: '音声プレビューを作成しました',
+    AUDIO_REQUIRED: '音声ファイルをアップロードしてください',
+    AUDIO_INVALID: '音声ファイルが不正です（空、大きすぎる、または短すぎる）',
+    INVALID_ENCODING: 'サポートされていないエンコード形式です',
+    INVALID_LANGUAGE: 'サポートされていない言語です',
+    INVALID_SAMPLE_RATE: 'サポートされていないサンプルレートです',
+    INVALID_MODEL: 'サポートされていない認識モデルです',
+    INVALID_BOOLEAN: 'true か false を指定してください',
+    VOICE_NAME_INVALID: '音声名が正しくありません',
+    SAMPLE_TEXT_INVALID: 'サンプル文は1〜200文字で入力してください',
+    NO_SPEECH_RESULTS: '音声から発話を認識できませんでした',
+    PROVIDER_FAILED: '音声サービスでエラーが発生しました。もう一度お試しください'
   }
 }

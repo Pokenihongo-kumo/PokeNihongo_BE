@@ -1,85 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
 
-export class SpeechToTextRequestDTO {
-  @ApiProperty({
-    type: 'string',
-    description: 'Mã ngôn ngữ (mặc định: ja-JP)',
-    example: 'ja-JP',
-    required: false
-  })
-  languageCode?: string
-
-  @ApiProperty({
-    type: 'number',
-    description: 'Tần số lấy mẫu (mặc định: 16000)',
-    example: 16000,
-    required: false
-  })
-  sampleRateHertz?: number
-
-  @ApiProperty({
-    type: 'string',
-    enum: [
-      'LINEAR16',
-      'FLAC',
-      'MULAW',
-      'AMR',
-      'AMR_WB',
-      'OGG_OPUS',
-      'SPEEX_WITH_HEADER_BYTE'
-    ],
-    description: 'Định dạng mã hóa âm thanh (mặc định: LINEAR16)',
-    example: 'LINEAR16',
-    required: false
-  })
-  encoding?:
-    | 'LINEAR16'
-    | 'FLAC'
-    | 'MULAW'
-    | 'AMR'
-    | 'AMR_WB'
-    | 'OGG_OPUS'
-    | 'SPEEX_WITH_HEADER_BYTE'
-
-  @ApiProperty({
-    type: 'boolean',
-    description: 'Bật dấu câu tự động (mặc định: true)',
-    example: true,
-    required: false
-  })
-  enableAutomaticPunctuation?: boolean
-
-  @ApiProperty({
-    type: 'boolean',
-    description: 'Bật thời gian offset cho từng từ (mặc định: false)',
-    example: false,
-    required: false
-  })
-  enableWordTimeOffsets?: boolean
-
-  @ApiProperty({
-    type: 'string',
-    enum: [
-      'default',
-      'latest_long',
-      'latest_short',
-      'phone_call',
-      'video',
-      'command_and_search'
-    ],
-    description: 'Mô hình nhận dạng giọng nói (mặc định: default)',
-    example: 'default',
-    required: false
-  })
-  model?:
-    | 'default'
-    | 'latest_long'
-    | 'latest_short'
-    | 'phone_call'
-    | 'video'
-    | 'command_and_search'
-}
-
 export class SpeechToTextResponseDTO {
   @ApiProperty({
     example: 'こんにちは',
@@ -270,22 +190,6 @@ export class JapaneseVoicesApiResponseDTO {
     description: 'Thông báo kết quả'
   })
   message: string
-}
-
-export class PreviewVoiceRequestDTO {
-  @ApiProperty({
-    example: 'ja-JP-Wavenet-A',
-    description: 'Tên voice model để preview',
-    required: true
-  })
-  voiceName: string
-
-  @ApiProperty({
-    example: 'こんにちは。今日はいい天気ですね。',
-    description: 'Text mẫu để phát âm (mặc định: câu mẫu tiếng Nhật)',
-    required: false
-  })
-  sampleText?: string
 }
 
 export class PreviewVoiceResponseDTO {

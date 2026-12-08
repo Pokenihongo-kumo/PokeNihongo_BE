@@ -1,6 +1,6 @@
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
-import { RewardSchema } from '@/modules/reward/entities/reward.entity'
+
 import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
@@ -22,6 +22,8 @@ export class CreatedUserDailyRequestBodyDTO extends createZodDto(
 
 export const CreateUserDailyRequestResSchema = resSchema(UserDailyRequestSchema)
 
+export type CreateUserDailyRequestRes = z.infer<typeof CreateUserDailyRequestResSchema>
+
 export class CreateUserDailyRequestResDTO extends createZodDto(
   CreateUserDailyRequestResSchema
 ) {}
@@ -41,6 +43,8 @@ export class UpdateUserDailyRequestBodyDTO extends createZodDto(
 ) {}
 
 export const UpdateUserDailyRequestResSchema = CreateUserDailyRequestResSchema
+
+export type UpdateUserDailyRequestRes = z.infer<typeof UpdateUserDailyRequestResSchema>
 
 export class UpdateUserDailyRequestResDTO extends createZodDto(
   UpdateUserDailyRequestResSchema
@@ -72,23 +76,10 @@ export const GetListUserDailyRequestTodayDetailResSchema = resSchema(
   z.array(UserDailyRequestDetailSchema)
 )
 
+export type GetListUserDailyRequestTodayDetailRes = z.infer<
+  typeof GetListUserDailyRequestTodayDetailResSchema
+>
+
 export class GetListUserDailyRequestTodayDetailResDTO extends createZodDto(
   GetListUserDailyRequestTodayDetailResSchema
-) {}
-
-export const GetRewardListUserDailyRequestTodayDetailResSchema = resSchema(
-  z.object({
-    rewardsReceived: z.array(
-      RewardSchema.pick({
-        id: true,
-        rewardType: true,
-        rewardTarget: true,
-        rewardItem: true
-      })
-    )
-  })
-)
-
-export class GetRewardListUserDailyRequestTodayDetailResDTO extends createZodDto(
-  GetRewardListUserDailyRequestTodayDetailResSchema
 ) {}

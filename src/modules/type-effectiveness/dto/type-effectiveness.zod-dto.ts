@@ -28,6 +28,8 @@ export class CreateTypeEffectivenessBodyDTO extends createZodDto(
 
 export const CreateTypeEffectivenessResSchema = resSchema(TypeEffectivenessSchema)
 
+export type CreateTypeEffectivenessRes = z.infer<typeof CreateTypeEffectivenessResSchema>
+
 export class CreateTypeEffectivenessResDTO extends createZodDto(
   CreateTypeEffectivenessResSchema
 ) {}
@@ -64,6 +66,8 @@ export class UpdateTypeEffectivenessBodyDTO extends createZodDto(
 
 export const UpdateTypeEffectivenessResSchema = CreateTypeEffectivenessResSchema
 
+export type UpdateTypeEffectivenessRes = z.infer<typeof UpdateTypeEffectivenessResSchema>
+
 export class UpdateTypeEffectivenessResDTO extends createZodDto(
   UpdateTypeEffectivenessResSchema
 ) {}
@@ -86,6 +90,8 @@ export const GetDefenderParamsSchema = z.object({
   defenderId: checkIdSchema(TypeEffectivenessMessage.INVALID_ID)
 })
 
+export type GetDefenderParams = z.infer<typeof GetDefenderParamsSchema>
+
 export class GetDefenderParamsDTO extends createZodDto(GetDefenderParamsSchema) {}
 
 // POST /calculate-multi-type
@@ -102,28 +108,31 @@ export class CalculateMultiTypeBodyDTO extends createZodDto(
   CalculateMultiTypeBodySchema
 ) {}
 
+// A row with its attacker and defender types (detail, weaknesses, resistances)
+export const TypeEffectivenessWithTypesResItemSchema = z.object({
+  ...TypeEffectivenessSchema.shape,
+  attacker: z
+    .object({
+      id: z.number(),
+      type_name: z.string(),
+      display_name: z.unknown(),
+      color_hex: z.string()
+    })
+    .optional()
+    .nullable(),
+  defender: z
+    .object({
+      id: z.number(),
+      type_name: z.string(),
+      display_name: z.unknown(),
+      color_hex: z.string()
+    })
+    .optional()
+    .nullable()
+})
+
 export const GetTypeEffectivenessDetailResSchema = resSchema(
-  z.object({
-    ...TypeEffectivenessSchema.shape,
-    attacker: z
-      .object({
-        id: z.number(),
-        type_name: z.string(),
-        display_name: z.unknown(),
-        color_hex: z.string()
-      })
-      .optional()
-      .nullable(),
-    defender: z
-      .object({
-        id: z.number(),
-        type_name: z.string(),
-        display_name: z.unknown(),
-        color_hex: z.string()
-      })
-      .optional()
-      .nullable()
-  })
+  TypeEffectivenessWithTypesResItemSchema
 )
 
 export type GetTypeEffectivenessDetailRes = z.infer<
@@ -134,23 +143,40 @@ export class GetTypeEffectivenessDetailResDTO extends createZodDto(
   GetTypeEffectivenessDetailResSchema
 ) {}
 
-// Response Schema với thông tin attacker và defender
+export const TypeEffectivenessArrayResSchema = resSchema(
+  z.array(TypeEffectivenessWithTypesResItemSchema)
+)
 
-export const TypeEffectivenessResponseSchema = TypeEffectivenessSchema.extend({
-  attacker: z
-    .object({
-      id: z.number(),
-      type_name: z.string(),
-      display_name: z.unknown(),
-      color_hex: z.string()
-    })
-    .optional(),
-  defender: z
-    .object({
-      id: z.number(),
-      type_name: z.string(),
-      display_name: z.unknown(),
-      color_hex: z.string()
-    })
-    .optional()
-})
+export type TypeEffectivenessArrayRes = z.infer<typeof TypeEffectivenessArrayResSchema>
+
+export class TypeEffectivenessArrayResDTO extends createZodDto(
+  TypeEffectivenessArrayResSchema
+) {}
+
+// attacker type name -> defender type name -> multiplier
+export const TypeEffectivenessMatrixResSchema = resSchema(
+  z.record(z.string(), z.record(z.string(), z.number()))
+)
+
+export type TypeEffectivenessMatrixRes = z.infer<typeof TypeEffectivenessMatrixResSchema>
+
+export class TypeEffectivenessMatrixResDTO extends createZodDto(
+  TypeEffectivenessMatrixResSchema
+) {}
+
+// attacker type name -> combined multiplier, split by outcome
+const MultiplierByTypeSchema = z.record(z.string(), z.number())
+
+export const MultiTypeEffectivenessResSchema = resSchema(
+  z.object({
+    weaknesses: MultiplierByTypeSchema,
+    resistances: MultiplierByTypeSchema,
+    immunities: MultiplierByTypeSchema
+  })
+)
+
+export type MultiTypeEffectivenessRes = z.infer<typeof MultiTypeEffectivenessResSchema>
+
+export class MultiTypeEffectivenessResDTO extends createZodDto(
+  MultiTypeEffectivenessResSchema
+) {}

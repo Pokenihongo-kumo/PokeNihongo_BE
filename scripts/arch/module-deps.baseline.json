@@ -1,6 +1,6 @@
 {
   "metrics": {
-    "crossModuleRepoImports": 16,
+    "crossModuleRepoImports": 15,
     "moduleForeignRepoProviders": 1,
     "forwardRefModuleFiles": 8,
     "injectForwardRefFiles": 6,
@@ -10,9 +10,11 @@
     "httpSchemasInEntities": 0,
     "handWrittenEnvelopes": 2,
     "serviceEnvelopeFiles": 6,
+    "controllerTranslateFiles": 3,
     "prismaOutsideRepoCalls": 0,
     "serviceStatusCodes": 11,
-    "serviceMessages": 19
+    "serviceMessages": 19,
+    "controllerTranslateCalls": 3
   },
   "details": {
     "crossModuleRepoImports": [
@@ -26,11 +28,10 @@
       "modules/shop-purchase/shop-purchase.service.ts -> modules/shop-item/shop-item.repo.ts",
       "modules/shop-rarity-price/shop-rarity-price.service.ts -> modules/shop-banner/shop-banner.repo.ts",
       "modules/shop-rarity-price/shop-rarity-price.service.ts -> modules/shop-item/shop-item.repo.ts",
+      "modules/test/test-question-picker.service.ts -> modules/user-test-attempt/user-test-attempt.repo.ts",
+      "modules/test/test-question-picker.service.ts -> modules/user-test/user-test.repo.ts",
       "modules/test/test.module.ts -> modules/user-test-attempt/user-test-attempt.repo.ts",
-      "modules/test/test.service.ts -> modules/user-test-attempt/user-test-attempt.repo.ts",
-      "modules/test/test.service.ts -> modules/user-test/user-test.repo.ts",
       "modules/user-reward-history/user-reward-history.service.ts -> modules/reward/reward.repo.ts",
-      "modules/user-test-attempt/user-test-attempt.service.ts -> modules/test/test.repo.ts",
       "modules/user/user.service.ts -> modules/user-season-history/user-season-history.repo.ts"
     ],
     "moduleForeignRepoProviders": [
@@ -68,7 +69,12 @@
       "modules/payment/payment.service.ts",
       "modules/pokemon/pokemon.service.ts",
       "modules/upload/upload.service.ts",
-      "modules/vocabulary/vocabulary.service.ts"
+      "modules/vocabulary/vocabulary-import.service.ts"
+    ],
+    "controllerTranslateFiles": [
+      "modules/answer/answer.controller.ts",
+      "modules/question-bank/question-bank.controller.ts",
+      "modules/testset-questionbank/testset-questionbank.controller.ts"
     ]
   }
 }

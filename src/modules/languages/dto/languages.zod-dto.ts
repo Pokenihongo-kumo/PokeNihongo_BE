@@ -107,3 +107,14 @@ export const LanguagesListResSchema = paginatedResSchema(LanguagesSchema)
 export type LanguagesListRes = z.infer<typeof LanguagesListResSchema>
 
 export class LanguagesListResDTO extends createZodDto(LanguagesListResSchema) {}
+
+// GET /languages/check/:code has no success message today: message is optional
+export const LanguageSupportResSchema = resSchema(
+  z.object({ supported: z.boolean() })
+).partial({
+  message: true
+})
+
+export type LanguageSupportRes = z.infer<typeof LanguageSupportResSchema>
+
+export class LanguageSupportResDTO extends createZodDto(LanguageSupportResSchema) {}

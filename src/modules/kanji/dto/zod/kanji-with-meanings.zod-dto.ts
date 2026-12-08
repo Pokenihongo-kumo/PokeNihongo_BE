@@ -1,15 +1,18 @@
+import { z } from 'zod'
 import { createZodDto } from 'nestjs-zod'
 import {
   CreateKanjiWithMeaningsSchema,
-  KanjiWithMeaningsResponseSchema,
   KanjiWithMeaningsResSchema
 } from '../kanji-with-meanings.dto'
 
 // Zod DTOs - automatically validated
+
+export type CreateKanjiWithMeaningsBody = z.infer<typeof CreateKanjiWithMeaningsSchema>
+
 export class CreateKanjiWithMeaningsBodyDTO extends createZodDto(
   CreateKanjiWithMeaningsSchema
 ) {}
-export class KanjiWithMeaningsResponseDTO extends createZodDto(
-  KanjiWithMeaningsResponseSchema
-) {}
+
+export type KanjiWithMeaningsRes = z.infer<typeof KanjiWithMeaningsResSchema>
+
 export class KanjiWithMeaningsResDTO extends createZodDto(KanjiWithMeaningsResSchema) {}

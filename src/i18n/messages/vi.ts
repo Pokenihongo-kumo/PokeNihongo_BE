@@ -56,7 +56,8 @@ export const viMessages = {
     INVALID_TOKEN: 'Token xác thực không hợp lệ',
     UPDATE_LEVEL_JLPT_SUCCESS: 'Cập nhật cấp độ JLPT thành công',
     UPDATE_SUCCESS: 'Cập nhật thành công',
-    INVALID_EMAIL: 'Email không hợp lệ'
+    INVALID_EMAIL: 'Email không hợp lệ',
+    GOOGLE_LINK_SUCCESS: 'Lấy URL đăng nhập Google thành công'
   },
   reward: {
     CREATE_SUCCESS: 'Tạo phần thưởng thành công',
@@ -67,7 +68,8 @@ export const viMessages = {
     NOT_FOUND: 'Không tìm thấy phần thưởng',
     ALREADY_EXISTS: 'Phần thưởng đã tồn tại',
     INVALID_DATA: 'Dữ liệu phần thưởng không hợp lệ',
-    NAME_REQUIRED: 'Tên phần thưởng không được để trống'
+    NAME_REQUIRED: 'Tên phần thưởng không được để trống',
+    CONVERT_SUCCESS: 'Convert rewards successfully'
   },
   grammar: {
     CREATE_SUCCESS: 'Tạo ngữ pháp thành công',
@@ -468,7 +470,10 @@ export const viMessages = {
     INVALID_DATA: 'Dữ liệu từ vựng không hợp lệ',
     MEANING_ALREADY_EXISTS: 'Nghĩa này đã tồn tại trong hệ thống',
     JAPANESE_TEXT_INVALID: 'Từ vựng phải là tiếng Nhật thuần (Hiragana/Katakana/Kanji)',
-    INVALID_ID: 'ID từ vựng không hợp lệ'
+    INVALID_ID: 'ID từ vựng không hợp lệ',
+    IMPORT_XLSX_SUCCESS: 'Import từ vựng thành công: {created} mục, bỏ qua {skipped} mục',
+    IMPORT_TXT_SUCCESS: 'Import TXT thành công: {created} mục, bỏ qua {skipped} mục',
+    MEANING_ADDED: 'Thêm nghĩa mới thành công'
   },
   srs_review: {
     GET_SUCCESS: 'Lấy thông tin SRS thành công',
@@ -504,7 +509,11 @@ export const viMessages = {
     INVALID_PAGE: 'Trang phải là số nguyên dương',
     INVALID_PAGE_SIZE: 'Kích thước trang phải là số nguyên dương',
     INVALID_PERCENTAGE: 'Phần trăm tiến độ phải từ 0 đến 100',
-    INVALID_STATUS: 'Trạng thái tiến độ không hợp lệ'
+    INVALID_STATUS: 'Trạng thái tiến độ không hợp lệ',
+    INIT_NO_USERS: 'Không có user nào trong hệ thống',
+    INIT_NO_LESSONS: 'Không có lesson nào trong hệ thống',
+    INIT_USER_DONE: 'Khởi tạo UserProgress thành công',
+    INIT_ALL_DONE: 'Khởi tạo UserProgress cho tất cả user thành công'
   },
   user_answer_log: {
     GET_SUCCESS: 'Lấy thông tin log câu trả lời thành công',
@@ -1494,5 +1503,22 @@ export const viMessages = {
     WILL_START_IN: 'Sẽ bắt đầu trong',
     SECONDS: 'Giây',
     MATCH_COMPLETED_WITH_WINNER: 'Trận đấu kết thúc với người chiến thắng '
+  },
+  speech: {
+    TO_TEXT_SUCCESS: 'Chuyển đổi âm thanh thành văn bản thành công',
+    LANGUAGES_SUCCESS: 'Lấy danh sách ngôn ngữ thành công',
+    VOICES_SUCCESS: 'Lấy danh sách voice models tiếng Nhật thành công',
+    PREVIEW_SUCCESS: 'Tạo audio preview thành công',
+    AUDIO_REQUIRED: 'Không có file âm thanh được upload',
+    AUDIO_INVALID: 'File âm thanh không hợp lệ (rỗng, quá lớn hoặc quá ngắn)',
+    INVALID_ENCODING: 'Định dạng mã hóa không được hỗ trợ',
+    INVALID_LANGUAGE: 'Ngôn ngữ không được hỗ trợ',
+    INVALID_SAMPLE_RATE: 'Tần số lấy mẫu không được hỗ trợ',
+    INVALID_MODEL: 'Mô hình nhận dạng không được hỗ trợ',
+    INVALID_BOOLEAN: 'Giá trị phải là true hoặc false',
+    VOICE_NAME_INVALID: 'Tên giọng đọc không hợp lệ',
+    SAMPLE_TEXT_INVALID: 'Câu mẫu phải có từ 1 đến 200 ký tự',
+    NO_SPEECH_RESULTS: 'Không nhận dạng được giọng nói trong file âm thanh',
+    PROVIDER_FAILED: 'Dịch vụ giọng nói đang gặp lỗi, vui lòng thử lại'
   }
 }

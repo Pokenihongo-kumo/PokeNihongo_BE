@@ -4,7 +4,7 @@ import { Injectable } from '@nestjs/common'
 import { MatchStatus, MatchStatusType } from '@/common/constants/match.constant'
 import { parseQs } from '@/common/utils/qs-parser'
 import { PrismaClient } from '@prisma/client'
-import { PrismaService } from 'src/shared/services/prisma.service'
+import { PrismaService } from '@/shared/services/prisma.service'
 import { MatchParticipant } from '../match-participant/entities/match-participant.entity'
 import { CreateMatchBody, UpdateMatchBody } from './dto/match.zod-dto'
 import { MATCH_FIELDS, Match } from './entities/match.entity'
@@ -615,86 +615,6 @@ export class MatchRepo {
   }
 
   // ---- Completing a match (RoundQuestionTimeoutProcessor) ----
-
-  // As completeWithWinner, with the full winner row (the timeout path reads it so)
-  completeWithWinnerFull(
-    matchId: number,
-    winnerId: number | null,
-    prismaTx: PrismaClient
-  ) {
-    return prismaTx.match.update({
-      where: { id: matchId },
-      data: {
-        status: 'COMPLETED',
-        winnerId
-      },
-      include: {
-        winner: true,
-        participants: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                name: true,
-                email: true,
-                avatar: true,
-                eloscore: true
-              }
-            }
-          }
-        },
-        rounds: {
-          include: {
-            roundWinner: {
-              include: {
-                user: {
-                  select: {
-                    id: true,
-                    name: true,
-                    email: true,
-                    avatar: true,
-                    eloscore: true
-                  }
-                }
-              }
-            },
-            participants: {
-              include: {
-                matchParticipant: {
-                  include: {
-                    user: {
-                      select: {
-                        id: true,
-                        name: true,
-                        email: true,
-                        avatar: true,
-                        eloscore: true
-                      }
-                    }
-                  }
-                },
-                selectedUserPokemon: {
-                  include: {
-                    pokemon: {
-                      select: {
-                        id: true,
-                        pokedex_number: true,
-                        nameJp: true,
-                        nameTranslations: true,
-                        rarity: true,
-                        imageUrl: true
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          orderBy: { roundNumber: 'asc' }
-        }
-      }
-    })
-  }
 
   // ---- The pick flow (match-round-participant) ----
 

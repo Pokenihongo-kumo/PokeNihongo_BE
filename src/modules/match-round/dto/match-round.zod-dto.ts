@@ -78,6 +78,10 @@ export const GetMatchRoundDetailForUserResponseSchema = z.object({
   message: z.string()
 })
 
+export type GetMatchRoundDetailForUserRes = z.infer<
+  typeof GetMatchRoundDetailForUserResponseSchema
+>
+
 export class GetMatchRoundDetailForUserResDTO extends createZodDto(
   GetMatchRoundDetailForUserResponseSchema
 ) {}
@@ -93,8 +97,6 @@ export class CreateMatchRoundBodyDTO extends createZodDto(CreateMatchRoundBodySc
 
 export const CreateMatchRoundResSchema = resSchema(MatchRoundSchema)
 
-export class CreateMatchRoundResDTO extends createZodDto(CreateMatchRoundResSchema) {}
-
 export const UpdateMatchRoundBodySchema = CreateMatchRoundBodySchema.partial().strict()
 
 export type UpdateMatchRoundBody = z.infer<typeof UpdateMatchRoundBodySchema>
@@ -102,6 +104,8 @@ export type UpdateMatchRoundBody = z.infer<typeof UpdateMatchRoundBodySchema>
 export class UpdateMatchRoundBodyDTO extends createZodDto(UpdateMatchRoundBodySchema) {}
 
 export const UpdateMatchRoundResSchema = CreateMatchRoundResSchema
+
+export type UpdateMatchRoundRes = z.infer<typeof UpdateMatchRoundResSchema>
 
 export class UpdateMatchRoundResDTO extends createZodDto(UpdateMatchRoundResSchema) {}
 
@@ -114,12 +118,6 @@ export const GetMatchRoundParamsSchema = z
 export type GetMatchRoundParams = z.infer<typeof GetMatchRoundParamsSchema>
 
 export class GetMatchRoundParamsDTO extends createZodDto(GetMatchRoundParamsSchema) {}
-
-export const GetMatchRoundDetailWithAllLangResSchema = resSchema(MatchRoundSchema)
-
-export class GetMatchRoundDetailWithAllLangResDTO extends createZodDto(
-  GetMatchRoundDetailWithAllLangResSchema
-) {}
 
 export const GetMatchRoundDetailResSchema = resSchema(MatchRoundSchema)
 

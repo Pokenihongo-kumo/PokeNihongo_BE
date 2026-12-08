@@ -7,10 +7,7 @@ import { TranslationInputSchema } from '@/shared/models/translation-input.model'
 import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
-import {
-  GetLeaderboardWithRewardSeasonDetailSchema,
-  SubscriptionSchema
-} from '../entities/subscription.entity'
+import { SubscriptionSchema } from '../entities/subscription.entity'
 
 export const CreateSubscriptionBodyInputSchema = SubscriptionSchema.pick({
   tagName: true
@@ -39,6 +36,8 @@ export type CreateSubscriptionBody = z.infer<typeof CreateSubscriptionBodySchema
 
 export const CreateSubscriptionResSchema = resSchema(SubscriptionSchema)
 
+export type CreateSubscriptionRes = z.infer<typeof CreateSubscriptionResSchema>
+
 export class CreateSubscriptionResDTO extends createZodDto(CreateSubscriptionResSchema) {}
 
 export const UpdateSubscriptionBodyInputSchema =
@@ -59,6 +58,8 @@ export type UpdateSubscriptionBody = z.infer<typeof UpdateSubscriptionBodySchema
 
 export const UpdateSubscriptionResSchema = CreateSubscriptionResSchema
 
+export type UpdateSubscriptionRes = z.infer<typeof UpdateSubscriptionResSchema>
+
 export class UpdateSubscriptionResDTO extends createZodDto(UpdateSubscriptionResSchema) {}
 
 export const GetSubscriptionParamsSchema = z
@@ -70,39 +71,6 @@ export const GetSubscriptionParamsSchema = z
 export type GetSubscriptionParams = z.infer<typeof GetSubscriptionParamsSchema>
 
 export class GetSubscriptionParamsDTO extends createZodDto(GetSubscriptionParamsSchema) {}
-
-export const GetSubscriptionDetailWithAllLangResSchema = resSchema(
-  SubscriptionSchema.extend({
-    nameTranslations: z
-      .array(
-        z.object({
-          key: z.string(),
-          value: z.string()
-        })
-      )
-      .optional(),
-    descriptionTranslations: z
-      .array(
-        z.object({
-          key: z.string(),
-          value: z.string()
-        })
-      )
-      .optional()
-  })
-)
-
-export class GetSubscriptionDetailWithAllLangResDTO extends createZodDto(
-  GetSubscriptionDetailWithAllLangResSchema
-) {}
-
-export const GetLeaderboardWithRewardSeasonDetailResSchema = resSchema(
-  GetLeaderboardWithRewardSeasonDetailSchema
-)
-
-export class GetLeaderboardWithRewardSeasonDetailResDTO extends createZodDto(
-  GetLeaderboardWithRewardSeasonDetailResSchema
-) {}
 
 export const GetSubscriptionDetailResSchema = resSchema(
   SubscriptionSchema.extend({
@@ -189,11 +157,15 @@ export const GetMarketplaceListResSchema = resSchema(
   z.array(MarketplaceSubscriptionSchema)
 )
 
+export type GetMarketplaceListRes = z.infer<typeof GetMarketplaceListResSchema>
+
 export class GetMarketplaceListResDTO extends createZodDto(GetMarketplaceListResSchema) {}
 
 export const GetMarketplaceOptionsResSchema = resSchema(
   MarketplaceSubscriptionOptionsSchema
 )
+
+export type GetMarketplaceOptionsRes = z.infer<typeof GetMarketplaceOptionsResSchema>
 
 export class GetMarketplaceOptionsResDTO extends createZodDto(
   GetMarketplaceOptionsResSchema

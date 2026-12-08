@@ -50,6 +50,8 @@ export type CreateLeaderboardSeasonBody = z.infer<
 
 export const CreateLeaderboardSeasonResSchema = resSchema(LeaderboardSeasonSchema)
 
+export type CreateLeaderboardSeasonRes = z.infer<typeof CreateLeaderboardSeasonResSchema>
+
 export class CreateLeaderboardSeasonResDTO extends createZodDto(
   CreateLeaderboardSeasonResSchema
 ) {}
@@ -74,6 +76,8 @@ export type UpdateLeaderboardSeasonBody = z.infer<
 
 export const UpdateLeaderboardSeasonResSchema = CreateLeaderboardSeasonResSchema
 
+export type UpdateLeaderboardSeasonRes = z.infer<typeof UpdateLeaderboardSeasonResSchema>
+
 export class UpdateLeaderboardSeasonResDTO extends createZodDto(
   UpdateLeaderboardSeasonResSchema
 ) {}
@@ -90,26 +94,13 @@ export class GetLeaderboardSeasonParamsDTO extends createZodDto(
   GetLeaderboardSeasonParamsSchema
 ) {}
 
-export const GetLeaderboardSeasonDetailWithAllLangResSchema = resSchema(
-  LeaderboardSeasonSchema.extend({
-    nameTranslations: z
-      .array(
-        z.object({
-          key: z.string(),
-          value: z.string()
-        })
-      )
-      .optional()
-  })
-)
-
-export class GetLeaderboardSeasonDetailWithAllLangResDTO extends createZodDto(
-  GetLeaderboardSeasonDetailWithAllLangResSchema
-) {}
-
 export const GetLeaderboardWithRewardSeasonDetailResSchema = resSchema(
   GetLeaderboardWithRewardSeasonDetailSchema
 )
+
+export type GetLeaderboardWithRewardSeasonDetailRes = z.infer<
+  typeof GetLeaderboardWithRewardSeasonDetailResSchema
+>
 
 export class GetLeaderboardWithRewardSeasonDetailResDTO extends createZodDto(
   GetLeaderboardWithRewardSeasonDetailResSchema

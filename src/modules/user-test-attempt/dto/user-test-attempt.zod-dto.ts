@@ -74,6 +74,8 @@ export const UserTestAttemptTestParamsSchema = z
   .object({ id: checkIdSchema(M.INVALID_TEST_ID) })
   .strict()
 
+export type UserTestAttemptTestParams = z.infer<typeof UserTestAttemptTestParamsSchema>
+
 export class UserTestAttemptTestParamsDTO extends createZodDto(
   UserTestAttemptTestParamsSchema
 ) {}

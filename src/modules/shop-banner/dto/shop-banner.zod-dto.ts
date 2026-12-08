@@ -48,6 +48,8 @@ export type CreateShopBannerBody = z.infer<typeof CreateShopBannerBodySchema>
 
 export const CreateShopBannerResSchema = resSchema(ShopBannerSchema)
 
+export type CreateShopBannerRes = z.infer<typeof CreateShopBannerResSchema>
+
 export class CreateShopBannerResDTO extends createZodDto(CreateShopBannerResSchema) {}
 
 export const UpdateShopBannerBodyInputSchema =
@@ -64,6 +66,8 @@ export const UpdateShopBannerBodySchema = CreateShopBannerBodySchema.partial().s
 export type UpdateShopBannerBody = z.infer<typeof UpdateShopBannerBodySchema>
 
 export const UpdateShopBannerResSchema = CreateShopBannerResSchema
+
+export type UpdateShopBannerRes = z.infer<typeof UpdateShopBannerResSchema>
 
 export class UpdateShopBannerResDTO extends createZodDto(UpdateShopBannerResSchema) {}
 
@@ -103,6 +107,8 @@ export class GetShopBannerDetailResDTO extends createZodDto(
 ) {}
 
 export const GetShopBannerByTodayResSchema = resSchema(GetShopBannerDetailByUserSchema)
+
+export type GetShopBannerByTodayRes = z.infer<typeof GetShopBannerByTodayResSchema>
 
 export class GetShopBannerByTodayResDTO extends createZodDto(
   GetShopBannerByTodayResSchema

@@ -1,39 +1,53 @@
+import { z } from 'zod'
 import { createZodDto } from 'nestjs-zod'
 import {
-  CreateGachaItemBodySchema,
-  CreateGachaItemResSchema,
   CreateWithListItemBodySchema,
   CreateWithListItemResSchema,
   GetGachaItemDetailResSchema,
   GetGachaItemParamsSchema,
   GetRamdomAmountGachaItemsBodySchema,
   GetRandomGachaItemsResSchema,
-  UpdateGachaItemBodySchema,
-  UpdateGachaItemResSchema,
   UpdateWithListItemBodySchema,
   UpdateWithListItemResSchema
 } from './gacha-item.zod-dto'
 
-// Request DTOs
-export class CreateGachaItemBodyDTO extends createZodDto(CreateGachaItemBodySchema) {}
+export type CreateWithListItemBody = z.infer<typeof CreateWithListItemBodySchema>
+
 export class CreateWithListItemBodyDTO extends createZodDto(
   CreateWithListItemBodySchema
 ) {}
-export class UpdateGachaItemBodyDTO extends createZodDto(UpdateGachaItemBodySchema) {}
+
+export type UpdateWithListItemBody = z.infer<typeof UpdateWithListItemBodySchema>
+
 export class UpdateWithListItemBodyDTO extends createZodDto(
   UpdateWithListItemBodySchema
 ) {}
+
+export type GetGachaItemParams = z.infer<typeof GetGachaItemParamsSchema>
+
 export class GetGachaItemParamsDTO extends createZodDto(GetGachaItemParamsSchema) {}
+export type GetRamdomAmountGachaItemsBody = z.infer<
+  typeof GetRamdomAmountGachaItemsBodySchema
+>
+
 export class GetRamdomAmountGachaItemsBodyDTO extends createZodDto(
   GetRamdomAmountGachaItemsBodySchema
 ) {}
 
-// Response DTOs
-export class CreateGachaItemResDTO extends createZodDto(CreateGachaItemResSchema) {}
+export type CreateWithListItemRes = z.infer<typeof CreateWithListItemResSchema>
+
 export class CreateWithListItemResDTO extends createZodDto(CreateWithListItemResSchema) {}
-export class UpdateGachaItemResDTO extends createZodDto(UpdateGachaItemResSchema) {}
+
+export type UpdateWithListItemRes = z.infer<typeof UpdateWithListItemResSchema>
+
 export class UpdateWithListItemResDTO extends createZodDto(UpdateWithListItemResSchema) {}
+
+export type GetGachaItemDetailRes = z.infer<typeof GetGachaItemDetailResSchema>
+
 export class GetGachaItemDetailResDTO extends createZodDto(GetGachaItemDetailResSchema) {}
+
+export type GetRandomGachaItemsRes = z.infer<typeof GetRandomGachaItemsResSchema>
+
 export class GetRandomGachaItemsResDTO extends createZodDto(
   GetRandomGachaItemsResSchema
 ) {}

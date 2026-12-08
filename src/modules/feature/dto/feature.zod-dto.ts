@@ -29,6 +29,8 @@ export type CreateFeatureBody = z.infer<typeof CreateFeatureBodySchema>
 
 export const CreateFeatureResSchema = resSchema(FeatureSchema)
 
+export type CreateFeatureRes = z.infer<typeof CreateFeatureResSchema>
+
 export class CreateFeatureResDTO extends createZodDto(CreateFeatureResSchema) {}
 
 export const UpdateFeatureBodyInputSchema =
@@ -46,6 +48,8 @@ export type UpdateFeatureBody = z.infer<typeof UpdateFeatureBodySchema>
 
 export const UpdateFeatureResSchema = CreateFeatureResSchema
 
+export type UpdateFeatureRes = z.infer<typeof UpdateFeatureResSchema>
+
 export class UpdateFeatureResDTO extends createZodDto(UpdateFeatureResSchema) {}
 
 export const GetFeatureParamsSchema = z
@@ -57,23 +61,6 @@ export const GetFeatureParamsSchema = z
 export type GetFeatureParams = z.infer<typeof GetFeatureParamsSchema>
 
 export class GetFeatureParamsDTO extends createZodDto(GetFeatureParamsSchema) {}
-
-export const GetFeatureDetailWithAllLangResSchema = resSchema(
-  FeatureSchema.extend({
-    nameTranslations: z
-      .array(
-        z.object({
-          key: z.string(),
-          value: z.string()
-        })
-      )
-      .optional()
-  })
-)
-
-export class GetFeatureDetailWithAllLangResDTO extends createZodDto(
-  GetFeatureDetailWithAllLangResSchema
-) {}
 
 export const GetFeatureDetailResSchema = resSchema(
   FeatureSchema.extend({

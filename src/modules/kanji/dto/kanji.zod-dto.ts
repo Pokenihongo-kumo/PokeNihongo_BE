@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { KanjiSortField, SortOrder } from '@/common/enum/enum'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { KanjiMessage } from '@/i18n/message-keys'
@@ -62,8 +63,6 @@ export const GetKanjiByIdParamsSchema = z.object({
   id: checkIdSchema(KanjiMessage.INVALID_ID)
 })
 
-export type GetKanjiByIdParams = z.infer<typeof GetKanjiByIdParamsSchema>
-
 // Get Kanji list query schema (standardize on currentPage/pageSize + sortOrder)
 
 export const GetKanjiListQuerySchema = z.object({
@@ -110,13 +109,21 @@ export const KanjiListResponseSchema = z.object({
 
 export const KanjiResSchema = resSchema(KanjiSchema).strict()
 
-export type KanjiRes = z.infer<typeof KanjiResSchema>
-
 export const KanjiListResSchema = paginatedResSchema(KanjiSchema).strict()
-
-export type KanjiListRes = z.infer<typeof KanjiListResSchema>
 
 export const KanjiManagementListResSchema =
   paginatedResSchema(KanjiManagementSchema).strict()
 
-export type KanjiManagementListRes = z.infer<typeof KanjiManagementListResSchema>
+// GET /kanji/stats has no success message today: message is optional
+export const KanjiStatsResSchema = resSchema(
+  z.object({
+    totalKanji: z.number(),
+    byJlptLevel: z.array(
+      z.object({ jlptLevel: z.number().nullable(), count: z.number() })
+    )
+  })
+).partial({ message: true })
+
+export type KanjiStatsRes = z.infer<typeof KanjiStatsResSchema>
+
+export class KanjiStatsResDTO extends createZodDto(KanjiStatsResSchema) {}

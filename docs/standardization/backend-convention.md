@@ -25,7 +25,7 @@ src/modules/<feature>/
 
 - Bố cục theo [schema-dto-layout-plan](schema-dto-layout-plan.md) (giai đoạn 7, mẫu: module **level**):
   - `entities/` chỉ giữ hình dạng dữ liệu dùng lại ở nhiều response hoặc trong service/repo. Không có schema request/response, không có envelope.
-  - Mọi schema thuộc HTTP (body, query, params, response) nằm trong `dto/<feature>.zod-dto.ts`, đặt theo thứ tự schema, type, class: phụ thuộc một chiều `dto → entity`. File quá lớn thì tách theo use case trong `dto/`.
+  - Mọi schema thuộc HTTP (body, query, params, response) nằm trong `dto/<feature>.zod-dto.ts`, mỗi schema kèm ngay bên dưới type suy ra (`export type X = z.infer<typeof XSchema>`) rồi class DTO (`class XDTO extends createZodDto(XSchema)`), không gom type/class xuống cuối file; schema có class DTO thì luôn có type (giữ cả khi chưa ai dùng; script dọn code chết bỏ qua chúng) — `npm run arch:dto` kiểm tra; phụ thuộc một chiều `dto → entity`. File quá lớn thì tách theo use case trong `dto/`.
   - Tên: `XSchema` (giá trị Zod), `X` (type suy ra, **không hậu tố** `Type`), `XDTO` (class). Ví dụ `CreateLevelBodySchema`, `CreateLevelBody`, `CreateLevelBodyDTO`. Trong repo cần cả type dòng Prisma cùng tên thì import Prisma với alias `PrismaX`.
   - Service/repo dùng type suy ra từ schema HTTP (`CreateLevelBody`), import từ `dto/`; không thêm lớp input riêng chỉ để map 1–1.
   - `arch:deps` chặn tái phát: `httpSchemasInEntities` = 0, `handWrittenEnvelopes` chỉ còn 2 ngoại lệ đã ghi trong baseline.
@@ -67,18 +67,32 @@ src/modules/<feature>/
 ## 5. Service
 
 - Service trả kết quả nghiệp vụ có type (entity, `{ results, pagination }`, `void`) và ném exception khi lỗi; không dựng `{ statusCode, message, data }`, không nhận `lang` chỉ để dịch message (giai đoạn 5; mẫu: Level, WordType). `lang` chỉ còn khi dữ liệu trả về phụ thuộc ngôn ngữ (WordType `findAll` dịch `name`).
-- Controller dịch message thành công bằng `I18nService.translate(key, lang)`, `lang` từ `@I18nLang()` (cùng `resolveLanguage` với filter), và trả `{ message, data }`; route chỉ có message trả `{ message }` (hoặc `data: null` khi snapshot cũ có `data: null`). `TransformInterceptor` đặt `statusCode` = HTTP status; `ZodSerializerInterceptor` (đăng ký trước, bọc ngoài) kiểm envelope sau đó. Wire format không đổi: contract snapshot phải giữ nguyên.
+- Message thành công do `TransformInterceptor` dịch, ở một chỗ (P5d), theo `Accept-Language` của request (cùng `resolveLanguage` với filter). Key có kiểu `MessageKey` (`src/i18n/response-message.ts`), gõ sai thì tsc báo. Controller không gọi `translate`; `arch:deps` đếm `controllerTranslateFiles`/`controllerTranslateCalls` và không cho tăng. `@I18nLang()` chỉ còn ở route truyền `lang` vào service (dữ liệu dịch theo ngôn ngữ). `TransformInterceptor` đặt `statusCode` = HTTP status; `ZodSerializerInterceptor` (đăng ký trước, bọc ngoài) kiểm envelope sau đó, lúc message đã là chuỗi. Wire format không đổi: contract snapshot phải giữ nguyên.
+  - Message cố định: `@ResponseMessage(KEY)` trên handler, handler trả dữ liệu (trả `undefined`/`null` thì `data: null`).
+  - Message handler chọn hoặc có tham số: trả `{ message: msg(KEY, args?), data }` (hoặc `{ message: msg(KEY) }` khi không có dữ liệu). `msg()` chỉ nhận key; chọn key nào là việc của handler.
+  - Không viết chuỗi message cứng trong controller: thêm key và câu ở cả vi/en/ja (`message-keys.spec` kiểm đủ ba thứ tiếng).
 
   ```ts
   @Get(':id')
-  @ZodSerializerDto(WordTypeResDTO)
-  async findById(@Param() params: GetWordTypeByIdParamsDTO, @I18nLang() lang: string) {
+  @ZodSerializerDto(VocabularyResDTO)
+  @ResponseMessage(VocabularyMessage.GET_SUCCESS)
+  findOne(@Param() params: GetVocabularyByIdParamsDTO, @I18nLang() lang: string) {
+    return this.vocabularyService.findOne(params.id, lang) // lang dịch nghĩa của từ
+  }
+
+  @Post('full')
+  async createFull(...) {
+    const result = await this.vocabularyService.createFullVocabularyWithFiles(...)
+    // từ đã có thì chỉ thêm nghĩa: handler chọn key
     return {
-      message: this.i18nService.translate(WordTypeMessage.GET_SUCCESS, lang),
-      data: await this.wordTypeService.findById(params.id)
+      data: result.data,
+      message: msg(result.meaningAdded ? M.ADD_MEANING_SUCCESS : M.CREATE_FULL_SUCCESS)
     }
   }
   ```
+
+  Module chưa chuyển P5d vẫn tự `translate` ở controller (interceptor nhận cả hai).
+  Chuyển một nhóm: `node scripts/codemods/p5d-response-message.mjs <module>...` (TypeScript AST): route có đúng một `return` với key cố định → `@ResponseMessage`, còn lại → `msg()` tại chỗ; bỏ `@I18nLang() lang` không còn dùng và `I18nService` thừa; liệt kê chỗ dịch theo ngôn ngữ khác `lang` hoặc envelope có field khác để sửa tay.
 
 - Route mà status là kết quả nghiệp vụ (ghi từng phần: 201/207/400) dùng `@Res()`: service trả dữ liệu kèm số đếm, controller chọn status + message và gửi `{ statusCode, data, message }` (mẫu: `POST /answer/multiple`).
 - Chuyển một nhóm: `node scripts/codemods/p5-envelope-to-controller.mjs <module>...`, rồi `node scripts/codemods/p5-drop-envelope-data.mjs` tới khi tsc sạch, sửa tay các method nó liệt kê, grep `.data` trên kết quả đọc qua `any` ở các module gọi tới (tsc không thấy), chạy contract snapshot.
@@ -155,9 +169,9 @@ Kiểm tra: `npm run arch:deps` đo các chỉ số trong `scripts/arch/module-d
 
 | Chỉ số | Mục | Lý do |
 | --- | --- | --- |
-| Repo chéo module (16) | shop: banner ↔ item, item ↔ rarity price, banner ↔ purchase, rarity price → item/banner (8) | Use case tạo/random item và đổi giá gọi chéo nhau; gỡ cần dời use case lên module trên (giai đoạn 6) |
+| Repo chéo module (15) | shop: banner ↔ item, item ↔ rarity price, banner ↔ purchase, rarity price → item/banner (8) | Use case tạo/random item và đổi giá gọi chéo nhau; gỡ cần dời use case lên module trên (giai đoạn 6) |
 | | gacha: item ↔ banner (2) | Như shop |
-| | test ↔ user-test-attempt: `test.module` cung cấp `UserTestAttemptRepo`, test đọc `UserTestRepo`/`UserTestAttemptRepo`, attempt đọc `TestRepo` (4) | `UserTestAttemptModule` import `TestModule`; import ngược là vòng; gỡ khi tách test/attempt |
+| | test → user-test-attempt: `test.module` cung cấp `UserTestAttemptRepo`, `TestQuestionPicker` đọc `UserTestRepo`/`UserTestAttemptRepo` (3; chiều attempt → `TestRepo` đã gỡ ở X3, attempt đọc đề qua `TestService`) | `UserTestAttemptModule` import `TestModule`; import ngược là vòng; còn lại là chọn câu placement/lesson review đọc lịch sử làm bài |
 | | `UserService` → `UserSeasonHistoryRepo` | Inject service khép vòng user → season history → reward → user (Nest không dựng được) |
 | | `UserRewardHistoryService` → `RewardRepo` | Ghi lịch sử chụp reward vào `meta` (là ghi, không dùng R4); reward gọi lại user-reward-history |
 | `forwardRef` (8 module, 6 inject) | shop, gacha, reward ↔ user-reward-history, match-participant/match, processor round-question | Cùng các vòng trên; battle: luồng trận là một quy trình trải trên nhiều module |

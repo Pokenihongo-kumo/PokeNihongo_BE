@@ -1,40 +1,35 @@
+import { z } from 'zod'
 import { createZodDto } from 'nestjs-zod'
 import {
-  CreateUserSeasonHistoryBodySchema,
-  CreateUserSeasonHistoryResSchema,
-  GetRewardByLeaderboardParamsSchema,
   GetUserSeasonHistoryDetailResSchema,
   GetUserSeasonHistoryParamsSchema,
   UpdateUserSeasonHistoryBodySchema,
-  UpdateUserSeasonHistoryResSchema,
-  UpdateWithListItemResSchema
+  UpdateUserSeasonHistoryResSchema
 } from './user-season-history.zod-dto'
 
-// Request DTOs
-export class CreateUserSeasonHistoryBodyDTO extends createZodDto(
-  CreateUserSeasonHistoryBodySchema
-) {}
+export type UpdateUserSeasonHistoryBody = z.infer<
+  typeof UpdateUserSeasonHistoryBodySchema
+>
 
 export class UpdateUserSeasonHistoryBodyDTO extends createZodDto(
   UpdateUserSeasonHistoryBodySchema
 ) {}
 
+export type GetUserSeasonHistoryParams = z.infer<typeof GetUserSeasonHistoryParamsSchema>
+
 export class GetUserSeasonHistoryParamsDTO extends createZodDto(
   GetUserSeasonHistoryParamsSchema
 ) {}
 
-export class GetRewardByLeaderboardParamsDTO extends createZodDto(
-  GetRewardByLeaderboardParamsSchema
-) {}
+export type UpdateUserSeasonHistoryRes = z.infer<typeof UpdateUserSeasonHistoryResSchema>
 
-// Response DTOs
-export class CreateUserSeasonHistoryResDTO extends createZodDto(
-  CreateUserSeasonHistoryResSchema
-) {}
 export class UpdateUserSeasonHistoryResDTO extends createZodDto(
   UpdateUserSeasonHistoryResSchema
 ) {}
-export class UpdateWithListItemResDTO extends createZodDto(UpdateWithListItemResSchema) {}
+export type GetUserSeasonHistoryDetailRes = z.infer<
+  typeof GetUserSeasonHistoryDetailResSchema
+>
+
 export class GetUserSeasonHistoryDetailResDTO extends createZodDto(
   GetUserSeasonHistoryDetailResSchema
 ) {}

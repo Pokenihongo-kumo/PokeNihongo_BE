@@ -4,11 +4,7 @@ import { UserSchema } from '@/shared/models/shared-user.model'
 import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
-import {
-  GetListMatchHisByUserSchema,
-  GetStatsUserSeasonSchema,
-  UserWithoutPasswordSchema
-} from '../entities/user.entity'
+import { UserWithoutPasswordSchema } from '../entities/user.entity'
 
 export const CreateUserBodySchema = UserSchema.pick({
   email: true,
@@ -27,6 +23,8 @@ export type CreateUserBody = z.infer<typeof CreateUserBodySchema>
 export class CreateUserBodyDTO extends createZodDto(CreateUserBodySchema) {}
 
 export const CreateUserResSchema = resSchema(UserSchema.omit({ password: true }))
+
+export type CreateUserRes = z.infer<typeof CreateUserResSchema>
 
 export class CreateUserResDTO extends createZodDto(CreateUserResSchema) {}
 
@@ -49,6 +47,8 @@ export class UpdateUserBodyDTO extends createZodDto(UpdateUserBodySchema) {}
 
 export const UpdateUserResSchema = CreateUserResSchema
 
+export type UpdateUserRes = z.infer<typeof UpdateUserResSchema>
+
 export class UpdateUserResDTO extends createZodDto(UpdateUserResSchema) {}
 
 export const GetUserParamsSchema = z
@@ -60,18 +60,6 @@ export const GetUserParamsSchema = z
 export type GetUserParams = z.infer<typeof GetUserParamsSchema>
 
 export class GetUserParamsDTO extends createZodDto(GetUserParamsSchema) {}
-
-export const GetUserStatsSeasonResSchema = resSchema(GetStatsUserSeasonSchema)
-
-export class GetStatsUserSeasonResDTO extends createZodDto(GetUserStatsSeasonResSchema) {}
-
-export const GetListMatchHisByUserResSchema = resSchema(
-  z.array(GetListMatchHisByUserSchema)
-)
-
-export class GetListMatchHisByUserResDTO extends createZodDto(
-  GetListMatchHisByUserResSchema
-) {}
 
 export const GetUserDetailResSchema = resSchema(UserWithoutPasswordSchema)
 

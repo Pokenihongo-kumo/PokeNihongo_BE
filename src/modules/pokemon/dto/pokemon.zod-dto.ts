@@ -131,13 +131,14 @@ export const CreatePokemonFormDataSchema = z
 
 export type CreatePokemonFormData = z.infer<typeof CreatePokemonFormDataSchema>
 
-export class CreatePokemonFormDataDTO extends createZodDto(CreatePokemonFormDataSchema) {}
-
 export const CreatePokemonResSchema = resSchema(
   PokemonSchema.omit({ nextPokemonsId: true })
 )
 
 // Response DTOs
+
+export type CreatePokemonRes = z.infer<typeof CreatePokemonResSchema>
+
 export class CreatePokemonResDTO extends createZodDto(CreatePokemonResSchema) {}
 
 // Update Schema
@@ -276,9 +277,9 @@ export const UpdatePokemonFormDataSchema = z
 
 export type UpdatePokemonFormData = z.infer<typeof UpdatePokemonFormDataSchema>
 
-export class UpdatePokemonFormDataDTO extends createZodDto(UpdatePokemonFormDataSchema) {}
-
 export const UpdatePokemonResSchema = CreatePokemonResSchema
+
+export type UpdatePokemonRes = z.infer<typeof UpdatePokemonResSchema>
 
 export class UpdatePokemonResDTO extends createZodDto(UpdatePokemonResSchema) {}
 
@@ -293,6 +294,8 @@ export type GetPokemonParams = z.infer<typeof GetPokemonParamsSchema>
 export class GetPokemonParamsDTO extends createZodDto(GetPokemonParamsSchema) {}
 
 export const GetPokemonResSchema = resSchema(z.array(PokemonSchema))
+
+export type GetPokemonRes = z.infer<typeof GetPokemonResSchema>
 
 export class GetPokemonResDTO extends createZodDto(GetPokemonResSchema) {}
 
@@ -396,10 +399,6 @@ export const AssignPokemonTypesBodySchema = z
   .strict()
 
 export type AssignPokemonTypesBody = z.infer<typeof AssignPokemonTypesBodySchema>
-
-export class AssignPokemonTypesBodyDTO extends createZodDto(
-  AssignPokemonTypesBodySchema
-) {}
 
 // Evolution Schema
 

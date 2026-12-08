@@ -7,14 +7,8 @@ import { z } from 'zod'
 import { KanjiSchema } from '../entities/kanji.entity'
 
 extendZodWithOpenApi(z)
+
 patchNestJsSwagger()
-
-// --- Zod Schemas ---
-
-export const TranslationForMeaningUpdateSchema = z.object({
-  languageCode: z.string().min(2).max(10),
-  value: z.string().min(1).max(2000)
-})
 
 export const MeaningForKanjiUpdateSchema = z.object({
   id: z.number().optional(), // Nếu có id thì update, không có thì tạo mới
@@ -37,6 +31,8 @@ export const UpdateKanjiWithMeaningsSchema = z.object({
     .optional(),
   meanings: z.array(MeaningForKanjiUpdateSchema).optional()
 })
+
+export type UpdateKanjiWithMeaningsBody = z.infer<typeof UpdateKanjiWithMeaningsSchema>
 
 export const UpdateKanjiWithMeaningsResponseSchema = z.object({
   kanji: KanjiSchema.optional(),
@@ -210,10 +206,3 @@ export class UpdateKanjiWithMeaningsResponseSwaggerDTO {
   })
   meanings?: MeaningResponseSwaggerDTO[]
 }
-
-// Type exports
-export type UpdateKanjiWithMeaningsBody = z.infer<typeof UpdateKanjiWithMeaningsSchema>
-export type UpdateKanjiWithMeaningsResponse = z.infer<
-  typeof UpdateKanjiWithMeaningsResponseSchema
->
-export type UpdateKanjiWithMeaningsRes = z.infer<typeof UpdateKanjiWithMeaningsResSchema>

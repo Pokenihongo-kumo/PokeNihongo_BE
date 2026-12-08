@@ -1,40 +1,33 @@
+import { z } from 'zod'
 import { createZodDto } from 'nestjs-zod'
 import {
-  CreateSubscriptionFeatureBodySchema,
-  CreateSubscriptionFeatureResSchema,
   GetSubscriptionFeatureDetailResSchema,
   GetSubscriptionFeatureParamsSchema,
-  UpdateSubscriptionFeatureBodySchema,
-  UpdateSubscriptionFeatureResSchema,
   UpdateWithListItemBodySchema,
   UpdateWithListItemResSchema
 } from './subscription-feature.zod-dto'
 
-// Request DTOs
-export class CreateSubscriptionFeatureBodyDTO extends createZodDto(
-  CreateSubscriptionFeatureBodySchema
-) {}
-
-export class UpdateSubscriptionFeatureBodyDTO extends createZodDto(
-  UpdateSubscriptionFeatureBodySchema
-) {}
+export type UpdateWithListItemBody = z.infer<typeof UpdateWithListItemBodySchema>
 
 export class UpdateWithListItemBodyDTO extends createZodDto(
   UpdateWithListItemBodySchema
 ) {}
 
+export type GetSubscriptionFeatureParams = z.infer<
+  typeof GetSubscriptionFeatureParamsSchema
+>
+
 export class GetSubscriptionFeatureParamsDTO extends createZodDto(
   GetSubscriptionFeatureParamsSchema
 ) {}
 
-// Response DTOs
-export class CreateSubscriptionFeatureResDTO extends createZodDto(
-  CreateSubscriptionFeatureResSchema
-) {}
-export class UpdateSubscriptionFeatureResDTO extends createZodDto(
-  UpdateSubscriptionFeatureResSchema
-) {}
+export type UpdateWithListItemRes = z.infer<typeof UpdateWithListItemResSchema>
+
 export class UpdateWithListItemResDTO extends createZodDto(UpdateWithListItemResSchema) {}
+export type GetSubscriptionFeatureDetailRes = z.infer<
+  typeof GetSubscriptionFeatureDetailResSchema
+>
+
 export class GetSubscriptionFeatureDetailResDTO extends createZodDto(
   GetSubscriptionFeatureDetailResSchema
 ) {}

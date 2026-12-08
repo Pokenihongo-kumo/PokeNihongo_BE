@@ -34,6 +34,8 @@ export type CreateAchievementGroupBody = z.infer<typeof CreateAchievementGroupBo
 
 export const CreateAchievementGroupResSchema = resSchema(AchievementGroupSchema)
 
+export type CreateAchievementGroupRes = z.infer<typeof CreateAchievementGroupResSchema>
+
 export class CreateAchievementGroupResDTO extends createZodDto(
   CreateAchievementGroupResSchema
 ) {}
@@ -54,6 +56,8 @@ export const UpdateAchievementGroupBodySchema = CreateAchievementGroupBodySchema
 export type UpdateAchievementGroupBody = z.infer<typeof UpdateAchievementGroupBodySchema>
 
 export const UpdateAchievementGroupResSchema = CreateAchievementGroupResSchema
+
+export type UpdateAchievementGroupRes = z.infer<typeof UpdateAchievementGroupResSchema>
 
 export class UpdateAchievementGroupResDTO extends createZodDto(
   UpdateAchievementGroupResSchema

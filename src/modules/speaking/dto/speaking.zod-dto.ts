@@ -5,7 +5,7 @@ import { z } from 'zod'
 import {
   SpeakingStatisticsSchema,
   UserSpeakingAttemptSchema
-} from '../entities/speaking.entities'
+} from '../entities/speaking.entity'
 
 // Create UserSpeakingAttempt Schema
 
@@ -45,9 +45,10 @@ export class UpdateUserSpeakingAttemptDTO extends createZodDto(
 
 export const UserSpeakingAttemptResSchema = resSchema(UserSpeakingAttemptSchema).strict()
 
+// UserSpeakingAttempt Response DTO
+
 export type UserSpeakingAttemptRes = z.infer<typeof UserSpeakingAttemptResSchema>
 
-// UserSpeakingAttempt Response DTO
 export class UserSpeakingAttemptResDTO extends createZodDto(
   UserSpeakingAttemptResSchema
 ) {}
@@ -58,9 +59,10 @@ export const UserSpeakingAttemptListResSchema = paginatedResSchema(
   UserSpeakingAttemptSchema
 ).strict()
 
+// UserSpeakingAttempt List Response DTO
+
 export type UserSpeakingAttemptListRes = z.infer<typeof UserSpeakingAttemptListResSchema>
 
-// UserSpeakingAttempt List Response DTO
 export class UserSpeakingAttemptListResDTO extends createZodDto(
   UserSpeakingAttemptListResSchema
 ) {}
@@ -73,11 +75,11 @@ export const GetUserSpeakingAttemptByIdParamsSchema = z
   })
   .strict()
 
+// Get UserSpeakingAttempt by ID Params DTO
 export type GetUserSpeakingAttemptByIdParams = z.infer<
   typeof GetUserSpeakingAttemptByIdParamsSchema
 >
 
-// Get UserSpeakingAttempt by ID Params DTO
 export class GetUserSpeakingAttemptByIdParamsDTO extends createZodDto(
   GetUserSpeakingAttemptByIdParamsSchema
 ) {}
@@ -162,16 +164,18 @@ export const EvaluateSpeakingResponseSchema = resSchema(
   })
 ).strict()
 
+// Evaluate Speaking Response DTO
+
 export type EvaluateSpeakingResponse = z.infer<typeof EvaluateSpeakingResponseSchema>
 
-// Evaluate Speaking Response DTO
 export class EvaluateSpeakingResponseDTO extends createZodDto(
   EvaluateSpeakingResponseSchema
 ) {}
 
 export const SpeakingStatisticsResSchema = resSchema(SpeakingStatisticsSchema).strict()
 
+// Speaking Statistics Response DTO
+
 export type SpeakingStatisticsRes = z.infer<typeof SpeakingStatisticsResSchema>
 
-// Speaking Statistics Response DTO
 export class SpeakingStatisticsResDTO extends createZodDto(SpeakingStatisticsResSchema) {}

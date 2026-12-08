@@ -1,3 +1,4 @@
+import { paginatedResSchema } from '@/shared/utils/pagination'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { AIConversationRoomMessage as M } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
@@ -23,10 +24,6 @@ export const CreateAIConversationRoomBodySchema = z
   })
   .strict()
 
-export type CreateAIConversationRoomBody = z.infer<
-  typeof CreateAIConversationRoomBodySchema
->
-
 export class CreateAIConversationRoomBodyDTO extends createZodDto(
   CreateAIConversationRoomBodySchema
 ) {}
@@ -45,10 +42,6 @@ export const UpdateAIConversationRoomBodySchema = z
     voiceName: voiceSchema
   })
   .strict()
-
-export type UpdateAIConversationRoomBody = z.infer<
-  typeof UpdateAIConversationRoomBodySchema
->
 
 export class UpdateAIConversationRoomBodyDTO extends createZodDto(
   UpdateAIConversationRoomBodySchema
@@ -85,6 +78,10 @@ export const GetAIConversationRoomByIdParamsSchema = z
   .object({ id: z.string().trim().min(1, M.INVALID_ID).max(100, M.INVALID_ID) })
   .strict()
 
+export type GetAIConversationRoomByIdParams = z.infer<
+  typeof GetAIConversationRoomByIdParamsSchema
+>
+
 export class GetAIConversationRoomByIdParamsDTO extends createZodDto(
   GetAIConversationRoomByIdParamsSchema
 ) {}
@@ -99,10 +96,26 @@ export const GetAIConversationRoomByConversationParamsSchema = z
   })
   .strict()
 
+export type GetAIConversationRoomByConversationParams = z.infer<
+  typeof GetAIConversationRoomByConversationParamsSchema
+>
+
 export class GetAIConversationRoomByConversationParamsDTO extends createZodDto(
   GetAIConversationRoomByConversationParamsSchema
 ) {}
 
 export const AIConversationRoomResSchema = resSchema(AIConversationRoomSchema)
 
+export type AIConversationRoomRes = z.infer<typeof AIConversationRoomResSchema>
+
 export class AIConversationRoomResDTO extends createZodDto(AIConversationRoomResSchema) {}
+
+export const AIConversationRoomListResSchema = paginatedResSchema(
+  AIConversationRoomSchema
+)
+
+export type AIConversationRoomListRes = z.infer<typeof AIConversationRoomListResSchema>
+
+export class AIConversationRoomListResDTO extends createZodDto(
+  AIConversationRoomListResSchema
+) {}

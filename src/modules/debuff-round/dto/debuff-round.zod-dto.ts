@@ -31,6 +31,8 @@ export type CreateDebuffRoundBody = z.infer<typeof CreateDebuffRoundBodySchema>
 
 export const CreateDebuffRoundResSchema = resSchema(DebuffRoundSchema)
 
+export type CreateDebuffRoundRes = z.infer<typeof CreateDebuffRoundResSchema>
+
 export class CreateDebuffRoundResDTO extends createZodDto(CreateDebuffRoundResSchema) {}
 
 export const UpdateDebuffRoundBodyInputSchema =
@@ -48,6 +50,8 @@ export type UpdateDebuffRoundBody = z.infer<typeof UpdateDebuffRoundBodySchema>
 
 export const UpdateDebuffRoundResSchema = CreateDebuffRoundResSchema
 
+export type UpdateDebuffRoundRes = z.infer<typeof UpdateDebuffRoundResSchema>
+
 export class UpdateDebuffRoundResDTO extends createZodDto(UpdateDebuffRoundResSchema) {}
 
 export const GetDebuffRoundParamsSchema = z
@@ -59,23 +63,6 @@ export const GetDebuffRoundParamsSchema = z
 export type GetDebuffRoundParams = z.infer<typeof GetDebuffRoundParamsSchema>
 
 export class GetDebuffRoundParamsDTO extends createZodDto(GetDebuffRoundParamsSchema) {}
-
-export const GetDebuffRoundDetailWithAllLangResSchema = resSchema(
-  DebuffRoundSchema.extend({
-    nameTranslations: z
-      .array(
-        z.object({
-          key: z.string(),
-          value: z.string()
-        })
-      )
-      .optional()
-  })
-)
-
-export class GetDebuffRoundDetailWithAllLangResDTO extends createZodDto(
-  GetDebuffRoundDetailWithAllLangResSchema
-) {}
 
 export const GetDebuffRoundDetailResSchema = resSchema(
   DebuffRoundSchema.extend({

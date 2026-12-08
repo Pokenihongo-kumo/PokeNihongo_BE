@@ -48,6 +48,8 @@ export type CreateAchievementBody = z.infer<typeof CreateAchievementBodySchema>
 
 export const CreateAchievementResSchema = resSchema(AchievementSchema)
 
+export type CreateAchievementRes = z.infer<typeof CreateAchievementResSchema>
+
 export class CreateAchievementResDTO extends createZodDto(CreateAchievementResSchema) {}
 
 export const UpdateAchievementBodyInputSchema = CreateAchievementBodyInputSchema.partial()
@@ -63,6 +65,8 @@ export const UpdateAchievementBodySchema = CreateAchievementBodySchema.partial()
 export type UpdateAchievementBody = z.infer<typeof UpdateAchievementBodySchema>
 
 export const UpdateAchievementResSchema = CreateAchievementResSchema
+
+export type UpdateAchievementRes = z.infer<typeof UpdateAchievementResSchema>
 
 export class UpdateAchievementResDTO extends createZodDto(UpdateAchievementResSchema) {}
 

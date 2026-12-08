@@ -1,12 +1,6 @@
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
-import { LessonContentWithRelationsSchema } from '../entities/lesson-content.entities'
-
-// Response DTOs
-export const LessonContentResponseSchema = z.object({
-  data: LessonContentWithRelationsSchema,
-  message: z.string()
-})
+import { LessonContentWithRelationsSchema } from '../entities/lesson-content.entity'
 
 export const LessonContentListResponseSchema = z.object({
   data: z.array(LessonContentWithRelationsSchema),
@@ -17,8 +11,8 @@ export const LessonContentListResponseSchema = z.object({
   message: z.string()
 })
 
-// DTO Classes
-export class LessonContentResponseDTO extends createZodDto(LessonContentResponseSchema) {}
+export type LessonContentListResponse = z.infer<typeof LessonContentListResponseSchema>
+
 export class LessonContentListResponseDTO extends createZodDto(
   LessonContentListResponseSchema
 ) {}

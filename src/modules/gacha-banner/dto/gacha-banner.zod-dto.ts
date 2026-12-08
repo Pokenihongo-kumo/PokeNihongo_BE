@@ -60,6 +60,8 @@ export type CreateGachaBannerBody = z.infer<typeof CreateGachaBannerBodySchema>
 
 export const CreateGachaBannerResSchema = resSchema(GachaBannerSchema)
 
+export type CreateGachaBannerRes = z.infer<typeof CreateGachaBannerResSchema>
+
 export class CreateGachaBannerResDTO extends createZodDto(CreateGachaBannerResSchema) {}
 
 export const UpdateGachaBannerBodyInputSchema =
@@ -76,6 +78,8 @@ export const UpdateGachaBannerBodySchema = CreateGachaBannerBodySchema.partial()
 export type UpdateGachaBannerBody = z.infer<typeof UpdateGachaBannerBodySchema>
 
 export const UpdateGachaBannerResSchema = CreateGachaBannerResSchema
+
+export type UpdateGachaBannerRes = z.infer<typeof UpdateGachaBannerResSchema>
 
 export class UpdateGachaBannerResDTO extends createZodDto(UpdateGachaBannerResSchema) {}
 
@@ -123,6 +127,8 @@ export class GetGachaBannerDetailResDTO extends createZodDto(
 export const GetGachaBannerByTodayResSchema = resSchema(
   z.array(GetGachaBannerDetailByUserSchema)
 )
+
+export type GetGachaBannerByTodayRes = z.infer<typeof GetGachaBannerByTodayResSchema>
 
 export class GetGachaBannerByTodayResDTO extends createZodDto(
   GetGachaBannerByTodayResSchema

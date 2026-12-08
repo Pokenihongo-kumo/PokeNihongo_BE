@@ -112,6 +112,9 @@ export class GetLessonListQueryDTO extends createZodDto(GetLessonListQuerySchema
 export const LessonResSchema = resSchema(LessonWithRelationsSchema)
 
 // Response serializers (they strip unknown fields)
+
+export type LessonRes = z.infer<typeof LessonResSchema>
+
 export class LessonResDTO extends createZodDto(LessonResSchema) {}
 
 export const LessonListResSchema = paginatedResSchema(LessonWithRelationsSchema)

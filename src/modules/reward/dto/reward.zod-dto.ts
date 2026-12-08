@@ -1,6 +1,6 @@
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { RewardMessage } from '@/i18n/message-keys'
-import { UserRewardSourceTypeSchema } from '@/modules/user-reward-history/entities/user-reward-history.entities'
+import { UserRewardSourceTypeSchema } from '@/modules/user-reward-history/entities/user-reward-history.entity'
 import { TranslationInputSchema } from '@/shared/models/translation-input.model'
 import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
@@ -34,6 +34,8 @@ export type CreateRewardBody = z.infer<typeof CreateRewardBodySchema>
 
 export const CreateRewardResSchema = resSchema(RewardSchema)
 
+export type CreateRewardRes = z.infer<typeof CreateRewardResSchema>
+
 export class CreateRewardResDTO extends createZodDto(CreateRewardResSchema) {}
 
 export const UpdateRewardBodyInputSchema = CreateRewardBodyInputSchema.partial().strict()
@@ -47,6 +49,8 @@ export const UpdateRewardBodySchema = CreateRewardBodySchema.partial().strict()
 export type UpdateRewardBody = z.infer<typeof UpdateRewardBodySchema>
 
 export const UpdateRewardResSchema = CreateRewardResSchema
+
+export type UpdateRewardRes = z.infer<typeof UpdateRewardResSchema>
 
 export class UpdateRewardResDTO extends createZodDto(UpdateRewardResSchema) {}
 
@@ -72,6 +76,10 @@ export const GetRewardDetailWithAllLangResSchema = resSchema(
       .optional()
   })
 )
+
+export type GetRewardDetailWithAllLangRes = z.infer<
+  typeof GetRewardDetailWithAllLangResSchema
+>
 
 export class GetRewardDetailWithAllLangResDTO extends createZodDto(
   GetRewardDetailWithAllLangResSchema

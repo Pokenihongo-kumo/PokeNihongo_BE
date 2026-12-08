@@ -87,6 +87,10 @@ export const UserExerciseAttemptLessonParamsSchema = z
   .object({ lessonId: checkIdSchema(M.INVALID_LESSON_ID) })
   .strict()
 
+export type UserExerciseAttemptLessonParams = z.infer<
+  typeof UserExerciseAttemptLessonParamsSchema
+>
+
 export class UserExerciseAttemptLessonParamsDTO extends createZodDto(
   UserExerciseAttemptLessonParamsSchema
 ) {}

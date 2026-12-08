@@ -1,3 +1,4 @@
+import { SpeechRecognitionError } from './dto/speech.error'
 import { SpeechToText } from '@/infrastructure/integrations/speech/speech-to-text.port'
 import { Injectable, Logger } from '@nestjs/common'
 import {
@@ -106,7 +107,10 @@ export class SpeechToTextService {
 
       const recognized = await this.speechToText.recognize({ audio: audioBuffer, config })
       if (!recognized) {
-        throw new Error(SPEECH_CONFIG.ERROR_MESSAGES.NO_SPEECH_RESULTS)
+        throw new SpeechRecognitionError(
+          SPEECH_CONFIG.ERROR_MESSAGES.NO_SPEECH_RESULTS,
+          'no-result'
+        )
       }
 
       const processingTime = Date.now() - startTime
@@ -119,8 +123,10 @@ export class SpeechToTextService {
       }
     } catch (error) {
       this.logger.error('Speech-to-Text conversion failed:', error)
-      throw new Error(
-        `${SPEECH_CONFIG.ERROR_MESSAGES.SPEECH_RECOGNITION_FAILED}: ${error.message}`
+      // same message as before; reason: nothing recognized, or the provider failed
+      throw new SpeechRecognitionError(
+        `${SPEECH_CONFIG.ERROR_MESSAGES.SPEECH_RECOGNITION_FAILED}: ${error.message}`,
+        error instanceof SpeechRecognitionError ? error.reason : 'failed'
       )
     }
   }

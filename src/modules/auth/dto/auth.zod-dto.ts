@@ -5,22 +5,15 @@ import { UserSchema } from '@/shared/models/shared-user.model'
 import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
-import { VerificationCodeSchema, emailSchema } from '../entities/auth.entities'
-
-export const SendOTPBodySchema = VerificationCodeSchema.pick({
-  email: true,
-  type: true
-}).strict()
-
-export type SendOTPBody = z.infer<typeof SendOTPBodySchema>
-
-export class SendOTPBodyDTO extends createZodDto(SendOTPBodySchema) {}
+import { VerificationCodeSchema, emailSchema } from '../entities/auth.entity'
 
 // GET /auth/check-email/:email (any string used to be taken as a new email)
 
 export const CheckEmailParamsSchema = z
   .object({ email: z.string().trim().toLowerCase().email(AuthMessage.INVALID_EMAIL) })
   .strict()
+
+export type CheckEmailParams = z.infer<typeof CheckEmailParamsSchema>
 
 export class CheckEmailParamsDTO extends createZodDto(CheckEmailParamsSchema) {}
 
@@ -33,14 +26,6 @@ export const VerifyOTPBodySchema = VerificationCodeSchema.pick({
 export type VerifyOTPBody = z.infer<typeof VerifyOTPBodySchema>
 
 export class VerifyOTPBodyDTO extends createZodDto(VerifyOTPBodySchema) {}
-
-export const VerifyOTPResSchema = resSchema(
-  z.object({
-    message: z.string()
-  })
-).strict()
-
-export class VerifyOTPResDTO extends createZodDto(VerifyOTPResSchema) {}
 
 export const LoginBodySchema = z
   .object({ email: emailSchema, password: UserSchema.shape.password })
@@ -120,9 +105,13 @@ export class RefreshTokenBodyDTO extends createZodDto(RefreshTokenBodySchema) {}
 
 export const RefreshTokenResSchema = LoginResSchema
 
+export type RefreshTokenRes = z.infer<typeof RefreshTokenResSchema>
+
 export class RefreshTokenResDTO extends createZodDto(RefreshTokenResSchema) {}
 
 export const LogoutBodySchema = RefreshTokenBodySchema
+
+export type LogoutBody = z.infer<typeof LogoutBodySchema>
 
 export class LogoutBodyDTO extends createZodDto(LogoutBodySchema) {}
 
@@ -172,6 +161,8 @@ export const GoogleExchangeResSchema = resSchema(
   z.object({ accessToken: z.string(), refreshToken: z.string() })
 )
 
+export type GoogleExchangeRes = z.infer<typeof GoogleExchangeResSchema>
+
 export class GoogleExchangeResDTO extends createZodDto(GoogleExchangeResSchema) {}
 
 export const ForgotPasswordBodySchema = z
@@ -183,31 +174,6 @@ export const ForgotPasswordBodySchema = z
 export type ForgotPasswordBody = z.infer<typeof ForgotPasswordBodySchema>
 
 export class ForgotPasswordBodyDTO extends createZodDto(ForgotPasswordBodySchema) {}
-
-export const verifyForgotPasswordBodySchema = z
-  .object({
-    email: emailSchema,
-    code: z.string().length(6)
-  })
-  .strict()
-
-export type verifyForgotPasswordBody = z.infer<typeof verifyForgotPasswordBodySchema>
-
-export class verifyForgotPasswordBodyDTO extends createZodDto(
-  verifyForgotPasswordBodySchema
-) {}
-
-export const verifyForgotPasswordResSchema = resSchema(
-  z.object({
-    accessToken: z.string()
-  })
-).strict()
-
-export type verifyForgotPasswordRes = z.infer<typeof verifyForgotPasswordResSchema>
-
-export class verifyForgotPasswordResDTO extends createZodDto(
-  verifyForgotPasswordResSchema
-) {}
 
 export const ResetPasswordBodySchema = z
   .object({
@@ -258,11 +224,15 @@ export const UpdateLevelJLPTBodySchema = z
   })
   .strict()
 
+export type UpdateLevelJLPTBody = z.infer<typeof UpdateLevelJLPTBodySchema>
+
 export class UpdateLevelJLPTBodyDTO extends createZodDto(UpdateLevelJLPTBodySchema) {}
 
 export const UpdateLevelJLPTResSchema = resSchema(
   UserSchema.omit({ password: true })
 ).strict()
+
+export type UpdateLevelJLPTRes = z.infer<typeof UpdateLevelJLPTResSchema>
 
 export class UpdateLevelJLPTResDTO extends createZodDto(UpdateLevelJLPTResSchema) {}
 
@@ -284,6 +254,8 @@ export const UpdateFcmTokenDeviceBodySchema = z
   })
   .strict()
 
+export type UpdateFcmTokenDeviceBody = z.infer<typeof UpdateFcmTokenDeviceBodySchema>
+
 export class UpdateFcmTokenDeviceBodyDTO extends createZodDto(
   UpdateFcmTokenDeviceBodySchema
 ) {}
@@ -296,16 +268,6 @@ export const AccountResSchema = z.object({
 export type AccountRes = z.infer<typeof AccountResSchema>
 
 export class AccountResDTO extends createZodDto(AccountResSchema) {}
-
-export const VerifyEmailBodySchema = UserSchema.pick({
-  email: true
-}).strict()
-
-//type
-
-export type VerifyEmailBody = z.infer<typeof VerifyEmailBodySchema>
-
-export class VerifyEmailBodyDTO extends createZodDto(VerifyEmailBodySchema) {}
 
 export const GetAccountProfileResSchema = resSchema(
   z.object({
@@ -333,6 +295,11 @@ export type GetAccountProfileRes = z.infer<typeof GetAccountProfileResSchema>
 
 export class GetAccountProfileResDTO extends createZodDto(GetAccountProfileResSchema) {}
 
-export type RefreshTokenResType = LoginRes
+// Check email: what the app does next (REGISTER, or LOGIN with or without OTP)
+export const CheckEmailResSchema = resSchema(
+  z.object({ type: z.string(), requiresOtp: z.boolean() })
+)
 
-export type LogoutBodyType = RefreshTokenBody
+export type CheckEmailRes = z.infer<typeof CheckEmailResSchema>
+
+export class CheckEmailResDTO extends createZodDto(CheckEmailResSchema) {}

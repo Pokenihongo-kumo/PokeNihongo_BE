@@ -6,7 +6,6 @@ import {
   FlashcardCardStatusEnum,
   FlashcardContentTypeEnum,
   FlashcardDeckStatusEnum,
-  FlashcardImportContentTypeEnum,
   FlashcardImportItemSchema,
   JsonRecordSchema
 } from '../entities/flashcard.entity'
@@ -53,16 +52,6 @@ export const FlashcardDeckParamsSchema = z.object({
 export type FlashcardDeckParams = z.infer<typeof FlashcardDeckParamsSchema>
 
 export class FlashcardDeckParamsDTO extends createZodDto(FlashcardDeckParamsSchema) {}
-
-export const FlashcardDeckCardParamsSchema = FlashcardDeckParamsSchema.extend({
-  cardId: checkIdSchema(M.INVALID_CARD_ID)
-})
-
-export type FlashcardDeckCardParams = z.infer<typeof FlashcardDeckCardParamsSchema>
-
-export class FlashcardDeckCardParamsDTO extends createZodDto(
-  FlashcardDeckCardParamsSchema
-) {}
 
 export const CreateFlashcardCardBodySchema = z
   .object({
@@ -160,23 +149,6 @@ export type GetFlashcardCardListQuery = z.infer<typeof GetFlashcardCardListQuery
 
 export class GetFlashcardCardListQueryDTO extends createZodDto(
   GetFlashcardCardListQuerySchema
-) {}
-
-export const FlashcardLibrarySearchQuerySchema = z.object({
-  type: FlashcardImportContentTypeEnum.default('VOCABULARY'),
-  currentPage: checkIdSchema(M.INVALID_PAGE).default(1),
-  pageSize: checkIdSchema(M.INVALID_PAGE_SIZE).max(100, M.INVALID_PAGE_SIZE).default(10),
-  search: z.string().trim().optional(),
-  jlptLevel: z.coerce.number().int().min(1).max(5).optional(),
-  level: z.string().trim().optional()
-})
-
-export type FlashcardLibrarySearchQuery = z.infer<
-  typeof FlashcardLibrarySearchQuerySchema
->
-
-export class FlashcardLibrarySearchQueryDTO extends createZodDto(
-  FlashcardLibrarySearchQuerySchema
 ) {}
 
 export const ImportFlashcardCardsBodySchema = z.object({

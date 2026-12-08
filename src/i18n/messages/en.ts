@@ -57,7 +57,8 @@ export const enMessages = {
     INVALID_TOKEN: 'Invalid authentication token',
     UPDATE_LEVEL_JLPT_SUCCESS: 'JLPT level updated successfully',
     UPDATE_SUCCESS: 'Update successful',
-    INVALID_EMAIL: 'Invalid email'
+    INVALID_EMAIL: 'Invalid email',
+    GOOGLE_LINK_SUCCESS: 'Google sign-in URL created'
   },
   reward: {
     CREATE_SUCCESS: 'Reward created successfully',
@@ -68,7 +69,8 @@ export const enMessages = {
     NOT_FOUND: 'Reward not found',
     ALREADY_EXISTS: 'Reward already exists',
     INVALID_DATA: 'Invalid reward data',
-    NAME_REQUIRED: 'Reward name is required'
+    NAME_REQUIRED: 'Reward name is required',
+    CONVERT_SUCCESS: 'Convert rewards successfully'
   },
   grammar: {
     CREATE_SUCCESS: 'Grammar created successfully',
@@ -455,7 +457,10 @@ export const enMessages = {
     INVALID_DATA: 'Invalid word data',
     MEANING_ALREADY_EXISTS: 'This meaning already exists',
     JAPANESE_TEXT_INVALID: 'The word must be Japanese (Hiragana/Katakana/Kanji)',
-    INVALID_ID: 'Invalid word ID'
+    INVALID_ID: 'Invalid word ID',
+    IMPORT_XLSX_SUCCESS: 'Words imported: {created} added, {skipped} skipped',
+    IMPORT_TXT_SUCCESS: 'TXT imported: {created} added, {skipped} skipped',
+    MEANING_ADDED: 'New meaning added'
   },
   srs_review: {
     GET_SUCCESS: 'Review retrieved successfully',
@@ -491,7 +496,11 @@ export const enMessages = {
     INVALID_PAGE: 'Page must be a positive integer',
     INVALID_PAGE_SIZE: 'Page size must be a positive integer',
     INVALID_PERCENTAGE: 'Progress percentage must be from 0 to 100',
-    INVALID_STATUS: 'Invalid progress status'
+    INVALID_STATUS: 'Invalid progress status',
+    INIT_NO_USERS: 'There are no users',
+    INIT_NO_LESSONS: 'There are no lessons',
+    INIT_USER_DONE: 'User progress initialized',
+    INIT_ALL_DONE: 'User progress initialized for every user'
   },
   user_answer_log: {
     GET_SUCCESS: 'Answer retrieved successfully',
@@ -1489,5 +1498,22 @@ export const enMessages = {
     WILL_START_IN: 'Starts in',
     SECONDS: 'seconds',
     MATCH_COMPLETED_WITH_WINNER: 'The match has ended. Winner: '
+  },
+  speech: {
+    TO_TEXT_SUCCESS: 'Speech converted to text',
+    LANGUAGES_SUCCESS: 'Supported languages retrieved',
+    VOICES_SUCCESS: 'Japanese voices retrieved',
+    PREVIEW_SUCCESS: 'Voice preview created',
+    AUDIO_REQUIRED: 'An audio file is required',
+    AUDIO_INVALID: 'Invalid audio file (empty, too large or too short)',
+    INVALID_ENCODING: 'Unsupported audio encoding',
+    INVALID_LANGUAGE: 'Unsupported language',
+    INVALID_SAMPLE_RATE: 'Unsupported sample rate',
+    INVALID_MODEL: 'Unsupported recognition model',
+    INVALID_BOOLEAN: 'Must be true or false',
+    VOICE_NAME_INVALID: 'Invalid voice name',
+    SAMPLE_TEXT_INVALID: 'The sample text must be 1 to 200 characters',
+    NO_SPEECH_RESULTS: 'No speech was recognized in the audio',
+    PROVIDER_FAILED: 'The speech service failed, please try again'
   }
 }

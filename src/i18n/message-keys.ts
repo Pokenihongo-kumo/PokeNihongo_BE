@@ -51,7 +51,8 @@ export const AuthMessage = {
   UPDATE_LEVEL_JLPT_SUCCESS: 'auth.UPDATE_LEVEL_JLPT_SUCCESS',
   UPDATE_SUCCESS: 'auth.UPDATE_SUCCESS',
   MISSING_ACCESS_TOKEN: 'auth.MISSING_ACCESS_TOKEN',
-  INVALID_EMAIL: 'auth.INVALID_EMAIL'
+  INVALID_EMAIL: 'auth.INVALID_EMAIL',
+  GOOGLE_LINK_SUCCESS: 'auth.GOOGLE_LINK_SUCCESS'
 } as const
 
 export const RewardMessage = {
@@ -63,7 +64,8 @@ export const RewardMessage = {
   NOT_FOUND: 'reward.NOT_FOUND',
   ALREADY_EXISTS: 'reward.ALREADY_EXISTS',
   INVALID_DATA: 'reward.INVALID_DATA',
-  NAME_REQUIRED: 'reward.NAME_REQUIRED'
+  NAME_REQUIRED: 'reward.NAME_REQUIRED',
+  CONVERT_SUCCESS: 'reward.CONVERT_SUCCESS'
 } as const
 
 export const GrammarMessage = {
@@ -438,7 +440,10 @@ export const VocabularyMessage = {
   INVALID_DATA: 'vocabulary.INVALID_DATA',
   MEANING_ALREADY_EXISTS: 'vocabulary.MEANING_ALREADY_EXISTS',
   JAPANESE_TEXT_INVALID: 'vocabulary.JAPANESE_TEXT_INVALID',
-  INVALID_ID: 'vocabulary.INVALID_ID'
+  INVALID_ID: 'vocabulary.INVALID_ID',
+  IMPORT_XLSX_SUCCESS: 'vocabulary.IMPORT_XLSX_SUCCESS',
+  IMPORT_TXT_SUCCESS: 'vocabulary.IMPORT_TXT_SUCCESS',
+  MEANING_ADDED: 'vocabulary.MEANING_ADDED'
 } as const
 
 export const SrsReviewMessage = {
@@ -476,7 +481,11 @@ export const UserProgressMessage = {
   INVALID_PAGE: 'user_progress.INVALID_PAGE',
   INVALID_PAGE_SIZE: 'user_progress.INVALID_PAGE_SIZE',
   INVALID_PERCENTAGE: 'user_progress.INVALID_PERCENTAGE',
-  INVALID_STATUS: 'user_progress.INVALID_STATUS'
+  INVALID_STATUS: 'user_progress.INVALID_STATUS',
+  INIT_NO_USERS: 'user_progress.INIT_NO_USERS',
+  INIT_NO_LESSONS: 'user_progress.INIT_NO_LESSONS',
+  INIT_USER_DONE: 'user_progress.INIT_USER_DONE',
+  INIT_ALL_DONE: 'user_progress.INIT_ALL_DONE'
 } as const
 
 export const UserAnswerLogMessage = {
@@ -918,16 +927,6 @@ export const AchievementMessage = {
   NOT_FOUND: 'achievement.NOT_FOUND',
   ALREADY_EXISTS: 'achievement.ALREADY_EXISTS',
   INVALID_DATA: 'achievement.INVALID_DATA'
-} as const
-
-export const DailyRequestCategoryMessage = {
-  CREATE_SUCCESS: 'daily_request_category.CREATE_SUCCESS',
-  UPDATE_SUCCESS: 'daily_request_category.UPDATE_SUCCESS',
-  DELETE_SUCCESS: 'daily_request_category.DELETE_SUCCESS',
-  GET_SUCCESS: 'daily_request_category.GET_SUCCESS',
-  GET_LIST_SUCCESS: 'daily_request_category.GET_LIST_SUCCESS',
-  NOT_FOUND: 'daily_request_category.NOT_FOUND',
-  ALREADY_EXISTS: 'daily_request_category.ALREADY_EXISTS'
 } as const
 
 export const AttendenceConfigMessage = {
@@ -1510,4 +1509,22 @@ export const MatchingSocketMessage = {
   WILL_START_IN: 'matching_socket.WILL_START_IN',
   SECONDS: 'matching_socket.SECONDS',
   MATCH_COMPLETED_WITH_WINNER: 'matching_socket.MATCH_COMPLETED_WITH_WINNER'
+} as const
+
+export const SpeechMessage = {
+  TO_TEXT_SUCCESS: 'speech.TO_TEXT_SUCCESS',
+  LANGUAGES_SUCCESS: 'speech.LANGUAGES_SUCCESS',
+  VOICES_SUCCESS: 'speech.VOICES_SUCCESS',
+  PREVIEW_SUCCESS: 'speech.PREVIEW_SUCCESS',
+  AUDIO_REQUIRED: 'speech.AUDIO_REQUIRED',
+  AUDIO_INVALID: 'speech.AUDIO_INVALID',
+  INVALID_ENCODING: 'speech.INVALID_ENCODING',
+  INVALID_LANGUAGE: 'speech.INVALID_LANGUAGE',
+  INVALID_SAMPLE_RATE: 'speech.INVALID_SAMPLE_RATE',
+  INVALID_MODEL: 'speech.INVALID_MODEL',
+  INVALID_BOOLEAN: 'speech.INVALID_BOOLEAN',
+  VOICE_NAME_INVALID: 'speech.VOICE_NAME_INVALID',
+  SAMPLE_TEXT_INVALID: 'speech.SAMPLE_TEXT_INVALID',
+  NO_SPEECH_RESULTS: 'speech.NO_SPEECH_RESULTS',
+  PROVIDER_FAILED: 'speech.PROVIDER_FAILED'
 } as const
