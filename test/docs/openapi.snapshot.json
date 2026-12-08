@@ -2563,9 +2563,6 @@
                 }
               }
             }
-          },
-          "400": {
-            "description": "Dữ liệu âm thanh không hợp lệ"
           }
         },
         "security": [
@@ -2620,9 +2617,6 @@
                 }
               }
             }
-          },
-          "500": {
-            "description": "Lỗi khi lấy danh sách voice models"
           }
         },
         "security": [
@@ -2645,7 +2639,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PreviewVoiceRequestDTO"
+                "$ref": "#/components/schemas/PreviewVoiceBodyDTO"
               }
             }
           }
@@ -2660,9 +2654,6 @@
                 }
               }
             }
-          },
-          "400": {
-            "description": "Dữ liệu không hợp lệ"
           }
         },
         "security": [
@@ -19880,23 +19871,19 @@
           "message"
         ]
       },
-      "PreviewVoiceRequestDTO": {
+      "PreviewVoiceBodyDTO": {
         "type": "object",
         "properties": {
           "voiceName": {
             "type": "string",
-            "example": "ja-JP-Wavenet-A",
-            "description": "Tên voice model để preview"
+            "pattern": "^[a-z]{2,3}-[A-Z]{2}-[A-Za-z0-9-]+$"
           },
           "sampleText": {
             "type": "string",
-            "example": "こんにちは。今日はいい天気ですね。",
-            "description": "Text mẫu để phát âm (mặc định: câu mẫu tiếng Nhật)"
+            "minLength": 1,
+            "maxLength": 200
           }
-        },
-        "required": [
-          "voiceName"
-        ]
+        }
       },
       "PreviewVoiceResponseDTO": {
         "type": "object",

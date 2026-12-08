@@ -1,4 +1,7 @@
 import { AppModule } from '@/app.module'
+import { SpeechRecognitionError } from '@/modules/speech/dto/speech.error'
+import { SpeechToTextService } from '@/modules/speech/speech-to-text.service'
+import { TextToSpeechService } from '@/modules/speech/text-to-speech.service'
 import { INestApplication, VersioningType } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
 import request from 'supertest'
@@ -83,7 +86,32 @@ describe('Speech contract (e2e)', () => {
       noAudio: await both((l) => toText(l, null)),
       tooShort: await both((l) => toText(l, Buffer.alloc(100, 1))),
       badEncoding: await both((l) => toText(l, oneSecond, { encoding: 'MP3' })),
-      badLanguage: await both((l) => toText(l, oneSecond, { languageCode: 'xx-XX' }))
+      badLanguage: await both((l) => toText(l, oneSecond, { languageCode: 'xx-XX' })),
+      previewTooLong: await both((l) =>
+        http(l)
+          .post('/speech/preview-voice')
+          .send({ sampleText: 'あ'.repeat(201) })
+      ),
+      previewBadVoice: await both((l) =>
+        http(l).post('/speech/preview-voice').send({ voiceName: 'not a voice' })
+      )
     }).toMatchSnapshot()
+  })
+
+  it('provider answers: nothing recognized (422), provider down (502)', async () => {
+    const stt = jest.spyOn(SpeechToTextService.prototype, 'convertAudioToText')
+    stt.mockRejectedValueOnce(new SpeechRecognitionError('none', 'no-result'))
+    stt.mockRejectedValueOnce(new SpeechRecognitionError('none', 'no-result'))
+    const noResult = await both((l) => toText(l, oneSecond))
+    stt.mockRejectedValueOnce(new SpeechRecognitionError('down', 'failed'))
+    stt.mockRejectedValueOnce(new SpeechRecognitionError('down', 'failed'))
+    const sttDown = await both((l) => toText(l, oneSecond))
+    const voices = jest
+      .spyOn(TextToSpeechService.prototype, 'getJapaneseVoices')
+      .mockRejectedValue(new Error('down'))
+    const voicesDown = await both((l) => http(l).get('/speech/voices/ja-JP'))
+    voices.mockRestore()
+    stt.mockRestore()
+    expect({ noResult, sttDown, voicesDown }).toMatchSnapshot()
   })
 })

@@ -5,73 +5,228 @@ exports[`Speech contract (e2e) errors 1`] = `
   "badEncoding": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Unsupported audio encoding",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Định dạng mã hóa không được hỗ trợ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
   },
   "badLanguage": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Unsupported language",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Ngôn ngữ không được hỗ trợ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
   },
   "noAudio": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "This field is required",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Trường này là bắt buộc",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
+    },
+  },
+  "previewBadVoice": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid voice name",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Tên giọng đọc không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "previewTooLong": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "The sample text must be 1 to 200 characters",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Câu mẫu phải có từ 1 đến 200 ký tự",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
     },
   },
   "tooShort": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Invalid audio file (empty, too large or too short)",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "File âm thanh không hợp lệ (rỗng, quá lớn hoặc quá ngắn)",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
+    },
+  },
+}
+`;
+
+exports[`Speech contract (e2e) provider answers: nothing recognized (422), provider down (502) 1`] = `
+{
+  "noResult": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "No speech was recognized in the audio",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Không nhận dạng được giọng nói trong file âm thanh",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "sttDown": {
+    "en": {
+      "body": {
+        "error": "BAD_GATEWAY",
+        "message": "The speech service failed, please try again",
+        "statusCode": 502,
+      },
+      "httpStatus": 502,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_GATEWAY",
+        "message": "Dịch vụ giọng nói đang gặp lỗi, vui lòng thử lại",
+        "statusCode": 502,
+      },
+      "httpStatus": 502,
+    },
+  },
+  "voicesDown": {
+    "en": {
+      "body": {
+        "error": "BAD_GATEWAY",
+        "message": "The speech service failed, please try again",
+        "statusCode": 502,
+      },
+      "httpStatus": 502,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_GATEWAY",
+        "message": "Dịch vụ giọng nói đang gặp lỗi, vui lòng thử lại",
+        "statusCode": 502,
+      },
+      "httpStatus": 502,
     },
   },
 }
@@ -108,7 +263,7 @@ exports[`Speech contract (e2e) to text, languages, voices, preview (then from th
         "audio": "string",
         "audioFormat": "string",
       },
-      "message": "Tạo audio preview thành công (từ cache)",
+      "message": "Tạo audio preview thành công",
       "statusCode": 201,
     },
     "httpStatus": 201,
@@ -127,11 +282,15 @@ exports[`Speech contract (e2e) to text, languages, voices, preview (then from th
   },
   "toTextWithRate": {
     "body": {
-      "error": "INTERNAL_SERVER_ERROR",
-      "message": "Đã xảy ra lỗi",
-      "statusCode": 500,
+      "data": {
+        "confidence": "number",
+        "languageCode": "string",
+        "transcript": "string",
+      },
+      "message": "Chuyển đổi âm thanh thành văn bản thành công",
+      "statusCode": 201,
     },
-    "httpStatus": 500,
+    "httpStatus": 201,
   },
   "voices": {
     "body": {

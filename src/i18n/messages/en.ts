@@ -1498,5 +1498,22 @@ export const enMessages = {
     WILL_START_IN: 'Starts in',
     SECONDS: 'seconds',
     MATCH_COMPLETED_WITH_WINNER: 'The match has ended. Winner: '
+  },
+  speech: {
+    TO_TEXT_SUCCESS: 'Speech converted to text',
+    LANGUAGES_SUCCESS: 'Supported languages retrieved',
+    VOICES_SUCCESS: 'Japanese voices retrieved',
+    PREVIEW_SUCCESS: 'Voice preview created',
+    AUDIO_REQUIRED: 'An audio file is required',
+    AUDIO_INVALID: 'Invalid audio file (empty, too large or too short)',
+    INVALID_ENCODING: 'Unsupported audio encoding',
+    INVALID_LANGUAGE: 'Unsupported language',
+    INVALID_SAMPLE_RATE: 'Unsupported sample rate',
+    INVALID_MODEL: 'Unsupported recognition model',
+    INVALID_BOOLEAN: 'Must be true or false',
+    VOICE_NAME_INVALID: 'Invalid voice name',
+    SAMPLE_TEXT_INVALID: 'The sample text must be 1 to 200 characters',
+    NO_SPEECH_RESULTS: 'No speech was recognized in the audio',
+    PROVIDER_FAILED: 'The speech service failed, please try again'
   }
 }

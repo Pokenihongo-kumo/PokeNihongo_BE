@@ -4,9 +4,9 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 
 ## 1. Tổng quan
 
-- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 696 file code (không tính spec), 109398 dòng.
+- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 698 file code (không tính spec), 109383 dòng.
 - Bucket ngoài modules: `app.module.ts`, `common`, `config`, `cronjobs`, `i18n`, `infrastructure`, `main.ts`, `shared`, `websockets`.
-- Trạng thái: inventoried 85/85 · contract-covered 68 (+1 module không có route) · standardized 49 (+21 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 57.
+- Trạng thái: inventoried 85/85 · contract-covered 69 (+1 module không có route) · standardized 50 (+21 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 58.
 - Tín hiệu toàn modules: `console.*` 0, `any` 1131, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
 
 ## 2. Quy tắc trạng thái
@@ -131,7 +131,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | gemini | 7 | 1 | 0 | 1 | gemini.service.ts (1276) | 72 | ✓ | ✗ | ✗ I5 dở: tách GeminiService | ✗ | thiếu zod-dto; serializer thiếu 6 |
 | mail | 0 | 0 | 0 | 0 | mail.service.ts (114) | 1 | — | ✓ | không cần | ✗ |  |
-| speech | 4 | 0 | 1 | 0 | dto/speech.dto.ts (324) | 6 | ✗ | ✗ | không cần | ✗ | thiếu zod-dto; serializer thiếu 4 |
+| speech | 4 | 4 | 1 | 1 | dto/speech.dto.ts (228) | 6 | ✓ | ✓ | không cần | ✓ |  |
 | upload | 7 | 2 | 1 | 1 | upload.controller.ts (465) | 2 | ✓ | ✗ | không cần | ✗ | thiếu zod-dto; serializer thiếu 5 |
 
 ## 4. Ngoài `src/modules`
@@ -142,7 +142,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | common | 47 | 1778 | src/common/constants/promt.constant.ts (229) | 0 | 14 | 0 | 0 |
 | config | 2 | 179 | src/config/env.config.ts (135) | 0 | 0 | 0 | 0 |
 | cronjobs | 3 | 1024 | src/cronjobs/handle-leaderboard-season.cronjob.ts (492) | 0 | 9 | 0 | 0 |
-| i18n | 9 | 6156 | src/i18n/message-keys.ts (1513) | 0 | 1 | 0 | 0 |
+| i18n | 9 | 6225 | src/i18n/message-keys.ts (1531) | 0 | 1 | 0 | 0 |
 | infrastructure | 29 | 1353 | src/infrastructure/integrations/storage/cloudinary-file-storage.adapter.ts (110) | 0 | 1 | 0 | 0 |
 | main.ts | 1 | 75 | src/main.ts (75) | 0 | 0 | 0 | 0 |
 | shared | 24 | 1315 | src/shared/services/firebase.service.ts (248) | 0 | 16 | 0 | 1 |

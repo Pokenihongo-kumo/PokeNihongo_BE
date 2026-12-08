@@ -22,14 +22,30 @@ import { createHash } from 'crypto'
 import { SpeechToTextService, SpeechToTextOptions } from './speech-to-text.service'
 import { TextToSpeechService } from './text-to-speech.service'
 import {
-  SpeechToTextRequestDTO,
   SpeechToTextMultipartDTO,
   SpeechToTextApiResponseDTO,
   SupportedLanguagesApiResponseDTO,
   JapaneseVoicesApiResponseDTO,
-  PreviewVoiceRequestDTO,
   PreviewVoiceApiResponseDTO
 } from './dto/speech.dto'
+import {
+  JapaneseVoicesResDTO,
+  PreviewVoiceBodyDTO,
+  PreviewVoiceResDTO,
+  SpeechToTextBodyDTO,
+  SpeechToTextResDTO,
+  SupportedLanguagesResDTO
+} from './dto/speech.zod-dto'
+import {
+  SpeechAudioInvalidException,
+  SpeechAudioRequiredException,
+  SpeechNoResultException,
+  SpeechProviderException,
+  SpeechRecognitionError
+} from './dto/speech.error'
+import { ZodSerializerDto } from 'nestjs-zod'
+import { ResponseMessage } from '@/i18n/response-message'
+import { SpeechMessage } from '@/i18n/message-keys'
 import { SPEECH_CONFIG } from './config/speech.config'
 import { AuthenticationGuard } from '@/common/guards/authentication.guard'
 
@@ -61,54 +77,25 @@ export class SpeechController {
     description: 'Chuyển đổi thành công',
     type: SpeechToTextApiResponseDTO
   })
-  @ApiResponse({
-    status: 400,
-    description: 'Dữ liệu âm thanh không hợp lệ'
-  })
+  @ZodSerializerDto(SpeechToTextResDTO)
+  @ResponseMessage(SpeechMessage.TO_TEXT_SUCCESS)
   async convertToText(
-    @UploadedFile() audioFile: Express.Multer.File,
-    @Body() options: SpeechToTextRequestDTO
+    @UploadedFile() audioFile: Express.Multer.File | undefined,
+    @Body() options: SpeechToTextBodyDTO
   ) {
+    if (!audioFile) throw new SpeechAudioRequiredException()
+    const encoding = options.encoding || SPEECH_CONFIG.DEFAULT_ENCODING
+    if (!this.speechToTextService.validateAudioFormat(audioFile.buffer, encoding)) {
+      throw new SpeechAudioInvalidException()
+    }
     try {
-      this.logger.log(`Processing audio file: ${audioFile.originalname}`)
-
-      if (!audioFile) {
-        throw new Error(SPEECH_CONFIG.ERROR_MESSAGES.MISSING_AUDIO_FILE)
-      }
-
-      // Validate audio format
-      const encoding = options.encoding || SPEECH_CONFIG.DEFAULT_ENCODING
-      const isValid = this.speechToTextService.validateAudioFormat(
-        audioFile.buffer,
-        encoding
-      )
-
-      if (!isValid) {
-        throw new Error(SPEECH_CONFIG.ERROR_MESSAGES.INVALID_AUDIO_FORMAT)
-      }
-
-      // Convert audio to text
-      const result = await this.speechToTextService.convertAudioToText(audioFile.buffer, {
-        languageCode: options.languageCode,
-        sampleRateHertz: options.sampleRateHertz,
-        encoding: options.encoding,
-        enableAutomaticPunctuation: options.enableAutomaticPunctuation,
-        enableWordTimeOffsets: options.enableWordTimeOffsets,
-        model: options.model
-      })
-
-      this.logger.log(
-        `Speech-to-Text result: "${result.transcript}" (confidence: ${result.confidence})`
-      )
-
-      return {
-        statusCode: 200,
-        data: result,
-        message: SPEECH_CONFIG.SUCCESS_MESSAGES.SPEECH_TO_TEXT_SUCCESS
-      }
+      return await this.speechToTextService.convertAudioToText(audioFile.buffer, options)
     } catch (error) {
-      this.logger.error('Speech-to-Text conversion failed:', error)
-      throw new Error(`Chuyển đổi âm thanh thất bại: ${error.message}`)
+      this.logger.error('Speech-to-Text conversion failed', error)
+      if (error instanceof SpeechRecognitionError && error.reason === 'no-result') {
+        throw new SpeechNoResultException()
+      }
+      throw new SpeechProviderException()
     }
   }
 
@@ -119,19 +106,10 @@ export class SpeechController {
     description: 'Lấy danh sách ngôn ngữ thành công',
     type: SupportedLanguagesApiResponseDTO
   })
+  @ZodSerializerDto(SupportedLanguagesResDTO)
+  @ResponseMessage(SpeechMessage.LANGUAGES_SUCCESS)
   async getSupportedLanguages() {
-    try {
-      const languages = await this.speechToTextService.getSupportedLanguages()
-
-      return {
-        statusCode: 200,
-        data: { languages },
-        message: SPEECH_CONFIG.SUCCESS_MESSAGES.LANGUAGES_RETRIEVED_SUCCESS
-      }
-    } catch (error) {
-      this.logger.error('Failed to get supported languages:', error)
-      throw new Error('Không thể lấy danh sách ngôn ngữ')
-    }
+    return { languages: await this.speechToTextService.getSupportedLanguages() }
   }
 
   @Get('voices/ja-JP')
@@ -141,25 +119,15 @@ export class SpeechController {
     description: 'Lấy danh sách voice models tiếng Nhật thành công',
     type: JapaneseVoicesApiResponseDTO
   })
-  @ApiResponse({
-    status: 500,
-    description: 'Lỗi khi lấy danh sách voice models'
-  })
+  @ZodSerializerDto(JapaneseVoicesResDTO)
+  @ResponseMessage(SpeechMessage.VOICES_SUCCESS)
   async getJapaneseVoices() {
     try {
       const voices = await this.textToSpeechService.getJapaneseVoices()
-
-      return {
-        statusCode: 200,
-        data: {
-          voices,
-          total: voices.length
-        },
-        message: 'Lấy danh sách voice models tiếng Nhật thành công'
-      }
+      return { voices, total: voices.length }
     } catch (error) {
-      this.logger.error('Failed to get Japanese voices:', error)
-      throw new Error(`Không thể lấy danh sách voice models tiếng Nhật: ${error.message}`)
+      this.logger.error('Failed to get Japanese voices', error)
+      throw new SpeechProviderException()
     }
   }
 
@@ -170,79 +138,44 @@ export class SpeechController {
     description: 'Tạo audio preview thành công',
     type: PreviewVoiceApiResponseDTO
   })
-  @ApiResponse({
-    status: 400,
-    description: 'Dữ liệu không hợp lệ'
-  })
-  async previewVoice(@Body() body: PreviewVoiceRequestDTO) {
+  @ZodSerializerDto(PreviewVoiceResDTO)
+  @ResponseMessage(SpeechMessage.PREVIEW_SUCCESS)
+  async previewVoice(@Body() body: PreviewVoiceBodyDTO) {
+    const sampleText = body.sampleText || 'こんにちは。今日はいい天気ですね。'
+    const voiceName = body.voiceName || 'ja-JP-Wavenet-A'
+    // Cached per voice and text for CACHE_TTL: repeated previews skip the provider
+    const textHash = createHash('md5').update(sampleText).digest('hex').substring(0, 8)
+    const cacheKey = `${this.CACHE_PREFIX}${voiceName}:${textHash}`
     try {
-      const sampleText = body.sampleText || 'こんにちは。今日はいい天気ですね。'
-      const voiceName = body.voiceName || 'ja-JP-Wavenet-A'
-
-      // Tạo cache key từ voiceName và hash của sampleText
-      const textHash = createHash('md5').update(sampleText).digest('hex').substring(0, 8)
-      const cacheKey = `${this.CACHE_PREFIX}${voiceName}:${textHash}`
-
-      // Kiểm tra cache trước
-      try {
-        const cachedAudio = await this.redisClient.get(cacheKey)
-        if (cachedAudio) {
-          this.logger.log(`Cache hit for voice preview: ${voiceName} (key: ${cacheKey})`)
-          return {
-            statusCode: 200,
-            data: {
-              audio: cachedAudio,
-              audioFormat: 'ogg'
-            },
-            message: 'Tạo audio preview thành công (từ cache)'
-          }
-        }
-      } catch (cacheError) {
-        this.logger.warn(
-          `Cache read error (continuing with API call): ${cacheError.message}`
-        )
-      }
-
-      // Nếu không có cache, gọi API
-      this.logger.log(
-        `Previewing voice: ${voiceName} with text: "${sampleText}" (cache miss)`
+      const cachedAudio = await this.redisClient.get(cacheKey)
+      if (cachedAudio) return { audio: cachedAudio, audioFormat: 'ogg' }
+    } catch (cacheError) {
+      this.logger.warn(
+        `Cache read error (continuing with the provider): ${cacheError.message}`
       )
+    }
 
+    let audioBase64: string
+    try {
       const result = await this.textToSpeechService.convertTextToSpeech(sampleText, {
         languageCode: 'ja-JP',
-        voiceName: voiceName,
+        voiceName,
         audioEncoding: 'OGG_OPUS',
         speakingRate: 1.0,
         pitch: 0.0
       })
-
-      if (!result || !result.audioContent) {
-        throw new Error('Không thể tạo audio preview')
-      }
-
-      const audioBase64 = result.audioContent.toString('base64')
-
-      // Lưu vào cache (async, không block response)
-      try {
-        await this.redisClient.setex(cacheKey, this.CACHE_TTL, audioBase64)
-        this.logger.log(
-          `Cached voice preview: ${voiceName} (key: ${cacheKey}, TTL: ${this.CACHE_TTL}s)`
-        )
-      } catch (cacheError) {
-        this.logger.warn(`Cache write error (non-critical): ${cacheError.message}`)
-      }
-
-      return {
-        statusCode: 200,
-        data: {
-          audio: audioBase64,
-          audioFormat: 'ogg'
-        },
-        message: 'Tạo audio preview thành công'
-      }
+      if (!result?.audioContent) throw new Error('no audio content')
+      audioBase64 = result.audioContent.toString('base64')
     } catch (error) {
-      this.logger.error('Failed to preview voice:', error)
-      throw new Error(`Không thể tạo audio preview: ${error.message}`)
+      this.logger.error('Failed to preview voice', error)
+      throw new SpeechProviderException()
     }
+
+    try {
+      await this.redisClient.setex(cacheKey, this.CACHE_TTL, audioBase64)
+    } catch (cacheError) {
+      this.logger.warn(`Cache write error (non-critical): ${cacheError.message}`)
+    }
+    return { audio: audioBase64, audioFormat: 'ogg' }
   }
 }

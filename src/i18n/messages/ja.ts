@@ -1498,5 +1498,22 @@ export const jaMessages = {
     WILL_START_IN: '開始まであと',
     SECONDS: '秒',
     MATCH_COMPLETED_WITH_WINNER: '勝者が決まり、対戦が終了しました '
+  },
+  speech: {
+    TO_TEXT_SUCCESS: '音声をテキストに変換しました',
+    LANGUAGES_SUCCESS: '対応言語を取得しました',
+    VOICES_SUCCESS: '日本語の音声一覧を取得しました',
+    PREVIEW_SUCCESS: '音声プレビューを作成しました',
+    AUDIO_REQUIRED: '音声ファイルをアップロードしてください',
+    AUDIO_INVALID: '音声ファイルが不正です（空、大きすぎる、または短すぎる）',
+    INVALID_ENCODING: 'サポートされていないエンコード形式です',
+    INVALID_LANGUAGE: 'サポートされていない言語です',
+    INVALID_SAMPLE_RATE: 'サポートされていないサンプルレートです',
+    INVALID_MODEL: 'サポートされていない認識モデルです',
+    INVALID_BOOLEAN: 'true か false を指定してください',
+    VOICE_NAME_INVALID: '音声名が正しくありません',
+    SAMPLE_TEXT_INVALID: 'サンプル文は1〜200文字で入力してください',
+    NO_SPEECH_RESULTS: '音声から発話を認識できませんでした',
+    PROVIDER_FAILED: '音声サービスでエラーが発生しました。もう一度お試しください'
   }
 }
