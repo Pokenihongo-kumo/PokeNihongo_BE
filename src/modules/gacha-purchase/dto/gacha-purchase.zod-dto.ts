@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE, GachaPurchaseMessage } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
@@ -25,6 +26,10 @@ export const CreateGachaPurchaseBodySchema = GachaPurchaseSchema.pick({
 
 export type CreateGachaPurchaseBody = z.infer<typeof CreateGachaPurchaseBodySchema>
 
+export class CreateGachaPurchaseBodyDTO extends createZodDto(
+  CreateGachaPurchaseBodySchema
+) {}
+
 // Update Schema
 
 export const UpdateGachaPurchaseBodySchema = CreateGachaPurchaseBodySchema.extend({})
@@ -39,8 +44,26 @@ export const GetGachaPurchaseParamsSchema = z.object({
   gachaPurchaseId: checkIdSchema(ENTITY_MESSAGE.INVALID_ID)
 })
 
+export type GetGachaPurchaseParams = z.infer<typeof GetGachaPurchaseParamsSchema>
+
+export class GetGachaPurchaseParamsDTO extends createZodDto(
+  GetGachaPurchaseParamsSchema
+) {}
+
 export const GetGachaPurchaseListResSchema = resSchema(
   z.array(GetGachaPurchaseDetailSchema)
 )
 
+export type GetGachaPurchaseListRes = z.infer<typeof GetGachaPurchaseListResSchema>
+
+export class GetGachaPurchaseListResDTO extends createZodDto(
+  GetGachaPurchaseListResSchema
+) {}
+
 export const GetGachaPurchaseDetailResSchema = resSchema(GetGachaPurchaseDetailSchema)
+
+export type GetGachaPurchaseDetailRes = z.infer<typeof GetGachaPurchaseDetailResSchema>
+
+export class GetGachaPurchaseDetailResDTO extends createZodDto(
+  GetGachaPurchaseDetailResSchema
+) {}

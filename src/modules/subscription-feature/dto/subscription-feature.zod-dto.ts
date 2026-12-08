@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
@@ -43,7 +44,15 @@ export const UpdateWithListItemBodySchema = z.object({
 
 export type UpdateWithListItemBody = z.infer<typeof UpdateWithListItemBodySchema>
 
+export class UpdateWithListItemBodyDTO extends createZodDto(
+  UpdateWithListItemBodySchema
+) {}
+
 export const UpdateWithListItemResSchema = resSchema(z.array(SubscriptionFeatureSchema))
+
+export type UpdateWithListItemRes = z.infer<typeof UpdateWithListItemResSchema>
+
+export class UpdateWithListItemResDTO extends createZodDto(UpdateWithListItemResSchema) {}
 
 // Query Schema
 
@@ -51,6 +60,22 @@ export const GetSubscriptionFeatureParamsSchema = z.object({
   subscriptionFeatureId: checkIdSchema(ENTITY_MESSAGE.INVALID_ID)
 })
 
+export type GetSubscriptionFeatureParams = z.infer<
+  typeof GetSubscriptionFeatureParamsSchema
+>
+
+export class GetSubscriptionFeatureParamsDTO extends createZodDto(
+  GetSubscriptionFeatureParamsSchema
+) {}
+
 export const GetSubscriptionFeatureDetailResSchema = resSchema(
   GetSubscriptionFeatureDetailSchema
 )
+
+export type GetSubscriptionFeatureDetailRes = z.infer<
+  typeof GetSubscriptionFeatureDetailResSchema
+>
+
+export class GetSubscriptionFeatureDetailResDTO extends createZodDto(
+  GetSubscriptionFeatureDetailResSchema
+) {}

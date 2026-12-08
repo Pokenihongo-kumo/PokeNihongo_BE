@@ -11,7 +11,7 @@ import {
   GetMatchParticipantDetailResDTO,
   GetMatchParticipantParamsDTO,
   UpdateMatchParticipantBodyDTO
-} from './dto/match-participant.dto'
+} from './dto/match-participant.zod-dto'
 import { MatchParticipantService } from './match-participant.service'
 
 @Controller('match-participant')

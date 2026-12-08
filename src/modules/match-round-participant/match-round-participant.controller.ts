@@ -14,7 +14,7 @@ import {
   GetMatchRoundParticipantParamsDTO,
   UpdateMatchRoundParticipantBodyDTO,
   UpdateMatchRoundParticipantResDTO
-} from './dto/match-round-participant.dto'
+} from './dto/match-round-participant.zod-dto'
 import { MatchRoundParticipantService } from './match-round-participant.service'
 
 @Controller('match-round-participant')

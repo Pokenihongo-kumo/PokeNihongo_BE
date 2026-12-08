@@ -12,7 +12,7 @@ import {
   GetRoundQuestionsAnswerLogParamsDTO,
   UpdateRoundQuestionsAnswerLogBodyDTO,
   UpdateRoundQuestionsAnswerLogResDTO
-} from './dto/round-question-answerlog.dto'
+} from './dto/round-question-answerlog.zod-dto'
 import { RoundQuestionsAnswerLogService } from './round-question-answerlog.service'
 
 @Controller('round-question-answerlog')

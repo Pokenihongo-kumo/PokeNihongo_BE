@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
@@ -41,7 +42,17 @@ export type UpdateUserSeasonHistoryBody = z.infer<
   typeof UpdateUserSeasonHistoryBodySchema
 >
 
+export class UpdateUserSeasonHistoryBodyDTO extends createZodDto(
+  UpdateUserSeasonHistoryBodySchema
+) {}
+
 export const UpdateUserSeasonHistoryResSchema = CreateUserSeasonHistoryResSchema
+
+export type UpdateUserSeasonHistoryRes = z.infer<typeof UpdateUserSeasonHistoryResSchema>
+
+export class UpdateUserSeasonHistoryResDTO extends createZodDto(
+  UpdateUserSeasonHistoryResSchema
+) {}
 
 // Query Schema
 
@@ -49,6 +60,20 @@ export const GetUserSeasonHistoryParamsSchema = z.object({
   userSeasonHistoryId: checkIdSchema(ENTITY_MESSAGE.INVALID_ID)
 })
 
+export type GetUserSeasonHistoryParams = z.infer<typeof GetUserSeasonHistoryParamsSchema>
+
+export class GetUserSeasonHistoryParamsDTO extends createZodDto(
+  GetUserSeasonHistoryParamsSchema
+) {}
+
 export const GetUserSeasonHistoryDetailResSchema = resSchema(
   GetUserSeasonHistoryDetailSchema
 )
+
+export type GetUserSeasonHistoryDetailRes = z.infer<
+  typeof GetUserSeasonHistoryDetailResSchema
+>
+
+export class GetUserSeasonHistoryDetailResDTO extends createZodDto(
+  GetUserSeasonHistoryDetailResSchema
+) {}

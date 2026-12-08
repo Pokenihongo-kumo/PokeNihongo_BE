@@ -14,7 +14,7 @@ import {
   GetUserAchievementParamsDTO,
   UpdateUserAchievementBodyDTO,
   UpdateUserAchievementResDTO
-} from './dto/user-achievement.dto'
+} from './dto/user-achievement.zod-dto'
 import { UserAchievementService } from './user-achievement.service'
 
 @Controller('user-achievement')

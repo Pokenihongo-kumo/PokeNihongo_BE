@@ -3,7 +3,7 @@ import { InvoiceCheckoutResDTO } from './dto/payment.zod-dto'
 import { ResponseMessage } from '@/i18n/response-message'
 import { InvoiceMessage } from '@/i18n/message-keys'
 import { ActiveUser } from '@/common/decorators/active-user.decorator'
-import { CreateInvoiceBodyDTO } from '@/modules/invoice/dto/invoice.dto'
+import { CreateInvoiceBodyDTO } from '@/modules/invoice/dto/invoice.zod-dto'
 import { Body, Controller, Post } from '@nestjs/common'
 import { PaymentService } from './payment.service'
 

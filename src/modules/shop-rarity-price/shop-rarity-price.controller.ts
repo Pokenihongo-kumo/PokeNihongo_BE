@@ -12,7 +12,7 @@ import {
   GetShopRarityPriceParamsDTO,
   UpdateShopRarityPriceBodyDTO,
   UpdateShopRarityPriceResDTO
-} from './dto/shop-rarity-price.dto'
+} from './dto/shop-rarity-price.zod-dto'
 import { ShopRarityPriceService } from './shop-rarity-price.service'
 
 @Controller('shop-rarity-price')
