@@ -1,13 +1,5 @@
-import { MyUserPokemonListResDTO } from './dto/user-pokemon.zod-dto'
-import { ResponseMessage } from '@/i18n/response-message'
-import { UserPokemonMessage } from '@/i18n/message-keys'
-import { ActiveUser } from '@/common/decorators/active-user.decorator'
-import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
-import { PaginationQueryDTO } from '@/shared/dtos/request.dto'
-import { MessageResDTO, PaginationResponseDTO } from '@/shared/dtos/response.dto'
-import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common'
-import { ZodSerializerDto } from 'nestjs-zod'
 import {
+  MyUserPokemonListResDTO,
   CreateUserPokemonBodyDTO,
   CreateUserPokemonResDTO,
   GetUserPokemonByPokemonIdParamsDTO,
@@ -18,7 +10,15 @@ import {
   GetUserPokemonStatsResDTO,
   UpdateUserPokemonBodyDTO,
   UpdateUserPokemonResDTO
-} from './dto/user-pokemon.dto'
+} from './dto/user-pokemon.zod-dto'
+import { ResponseMessage } from '@/i18n/response-message'
+import { UserPokemonMessage } from '@/i18n/message-keys'
+import { ActiveUser } from '@/common/decorators/active-user.decorator'
+import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
+import { PaginationQueryDTO } from '@/shared/dtos/request.dto'
+import { MessageResDTO, PaginationResponseDTO } from '@/shared/dtos/response.dto'
+import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common'
+import { ZodSerializerDto } from 'nestjs-zod'
 import { UserPokemonService } from './user-pokemon.service'
 
 @Controller('user-pokemon')

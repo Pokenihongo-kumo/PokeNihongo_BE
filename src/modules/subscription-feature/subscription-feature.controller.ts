@@ -11,7 +11,7 @@ import {
   GetSubscriptionFeatureParamsDTO,
   UpdateWithListItemBodyDTO,
   UpdateWithListItemResDTO
-} from './dto/subscription-feature.dto'
+} from './dto/subscription-feature.zod-dto'
 import { SubscriptionFeatureService } from './subscription-feature.service'
 
 @Controller('subscription-feature')

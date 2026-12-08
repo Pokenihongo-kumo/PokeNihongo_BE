@@ -14,7 +14,7 @@ import {
   UpdateSeasonRankRewardResDTO,
   UpdateWithListItemBodyDTO,
   UpdateWithListItemResDTO
-} from './dto/season-rank-reward.dto'
+} from './dto/season-rank-reward.zod-dto'
 import { SeasonRankRewardService } from './season-rank-reward.service'
 
 @Controller('season-rank-reward')

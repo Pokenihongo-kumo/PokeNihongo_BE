@@ -12,7 +12,7 @@ import {
   GetUserGachaPityParamsDTO,
   UpdateUserGachaPityBodyDTO,
   UpdateUserGachaPityResDTO
-} from './dto/user-gacha-pity.dto'
+} from './dto/user-gacha-pity.zod-dto'
 import { UserGachaPityService } from './user-gacha-pity.service'
 
 @Controller('user-gacha-pity')

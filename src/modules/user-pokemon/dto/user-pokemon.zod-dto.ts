@@ -25,7 +25,15 @@ export const CreateUserPokemonBodySchema = z
 
 export type CreateUserPokemonBody = z.infer<typeof CreateUserPokemonBodySchema>
 
+export class CreateUserPokemonBodyDTO extends createZodDto(CreateUserPokemonBodySchema) {}
+
 export const CreateUserPokemonResSchema = resSchema(UserPokemonSchema)
+
+// Response DTOs
+
+export type CreateUserPokemonRes = z.infer<typeof CreateUserPokemonResSchema>
+
+export class CreateUserPokemonResDTO extends createZodDto(CreateUserPokemonResSchema) {}
 
 // Update Schema
 
@@ -44,13 +52,23 @@ export const UpdateUserPokemonBodySchema = z
 
 export type UpdateUserPokemonBody = z.infer<typeof UpdateUserPokemonBodySchema>
 
+export class UpdateUserPokemonBodyDTO extends createZodDto(UpdateUserPokemonBodySchema) {}
+
 export const UpdateUserPokemonResSchema = CreateUserPokemonResSchema
+
+export type UpdateUserPokemonRes = z.infer<typeof UpdateUserPokemonResSchema>
+
+export class UpdateUserPokemonResDTO extends createZodDto(UpdateUserPokemonResSchema) {}
 
 // Query Schema
 
 export const GetUserPokemonParamsSchema = z.object({
   userPokemonId: checkIdSchema(UserPokemonMessage.INVALID_ID)
 })
+
+export type GetUserPokemonParams = z.infer<typeof GetUserPokemonParamsSchema>
+
+export class GetUserPokemonParamsDTO extends createZodDto(GetUserPokemonParamsSchema) {}
 
 // The app's Pokemon list: hasPokemon true/false filters owned ones
 
@@ -63,9 +81,25 @@ export const GetUserPokemonListWithUserQuerySchema = PaginationQuerySchema.exten
     .optional()
 })
 
+export type GetUserPokemonListWithUserQuery = z.infer<
+  typeof GetUserPokemonListWithUserQuerySchema
+>
+
+export class GetUserPokemonListWithUserQueryDTO extends createZodDto(
+  GetUserPokemonListWithUserQuerySchema
+) {}
+
 export const GetUserPokemonByPokemonIdParamsSchema = z.object({
   pokemonId: checkIdSchema(UserPokemonMessage.INVALID_POKEMON_ID)
 })
+
+export type GetUserPokemonByPokemonIdParams = z.infer<
+  typeof GetUserPokemonByPokemonIdParamsSchema
+>
+
+export class GetUserPokemonByPokemonIdParamsDTO extends createZodDto(
+  GetUserPokemonByPokemonIdParamsSchema
+) {}
 
 export const GetUserPokemonDetailResSchema = resSchema(
   z.object({
@@ -230,6 +264,12 @@ export const GetUserPokemonDetailResSchema = resSchema(
   })
 )
 
+export type GetUserPokemonDetailRes = z.infer<typeof GetUserPokemonDetailResSchema>
+
+export class GetUserPokemonDetailResDTO extends createZodDto(
+  GetUserPokemonDetailResSchema
+) {}
+
 export const GetUserPokemonStatsResSchema = resSchema(
   z.object({
     ownershipPercentage: z.number(),
@@ -238,9 +278,23 @@ export const GetUserPokemonStatsResSchema = resSchema(
   })
 )
 
+export type GetUserPokemonStatsRes = z.infer<typeof GetUserPokemonStatsResSchema>
+
+export class GetUserPokemonStatsResDTO extends createZodDto(
+  GetUserPokemonStatsResSchema
+) {}
+
 export const GetUserPokemonByPokemonIdwithListOwnershipResSchema = resSchema(
   GetUserPokemonByPokemonIdwithListOwnershipSchema
 )
+
+export type GetUserPokemonByPokemonIdwithListOwnershipRes = z.infer<
+  typeof GetUserPokemonByPokemonIdwithListOwnershipResSchema
+>
+
+export class GetUserPokemonByPokemonIdwithListOwnershipResDTO extends createZodDto(
+  GetUserPokemonByPokemonIdwithListOwnershipResSchema
+) {}
 
 // ---- responses (output only)
 

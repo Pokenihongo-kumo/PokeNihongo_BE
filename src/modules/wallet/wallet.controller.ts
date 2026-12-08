@@ -28,7 +28,7 @@ import {
   GetWalletsWithUserResDTO,
   UpdateWalletBodyDTO,
   UpdateWalletResDTO
-} from './dto/walletzod-dto'
+} from './dto/wallet.zod-dto'
 import { WalletService } from './wallet.service'
 
 @Controller('wallet')

@@ -27,7 +27,7 @@ import {
   GetRandomGachaItemsResDTO,
   UpdateWithListItemBodyDTO,
   UpdateWithListItemResDTO
-} from './dto/gacha-item.dto'
+} from './dto/gacha-item.zod-dto'
 import { GachaItemService } from './gacha-item.service'
 
 @Controller('gacha-item')

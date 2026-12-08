@@ -12,7 +12,7 @@ import {
   GetGachaRollHistoryParamsDTO,
   UpdateGachaRollHistoryBodyDTO,
   UpdateGachaRollHistoryResDTO
-} from './dto/gacha-roll-history.dto'
+} from './dto/gacha-roll-history.zod-dto'
 import { GachaRollHistoryService } from './gacha-roll-history.service'
 
 @Controller('gacha-roll-history')

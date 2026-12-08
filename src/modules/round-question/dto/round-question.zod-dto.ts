@@ -20,7 +20,19 @@ export const CreateRoundQuestionBodySchema = RoundQuestionSchema.pick({
 
 export type CreateRoundQuestionBody = z.infer<typeof CreateRoundQuestionBodySchema>
 
+export class CreateRoundQuestionBodyDTO extends createZodDto(
+  CreateRoundQuestionBodySchema
+) {}
+
 export const CreateRoundQuestionResSchema = resSchema(RoundQuestionSchema)
+
+// Response DTOs
+
+export type CreateRoundQuestionRes = z.infer<typeof CreateRoundQuestionResSchema>
+
+export class CreateRoundQuestionResDTO extends createZodDto(
+  CreateRoundQuestionResSchema
+) {}
 
 // Update Schema
 
@@ -29,7 +41,17 @@ export const UpdateRoundQuestionBodySchema =
 
 export type UpdateRoundQuestionBody = z.infer<typeof UpdateRoundQuestionBodySchema>
 
+export class UpdateRoundQuestionBodyDTO extends createZodDto(
+  UpdateRoundQuestionBodySchema
+) {}
+
 export const UpdateRoundQuestionResSchema = CreateRoundQuestionResSchema
+
+export type UpdateRoundQuestionRes = z.infer<typeof UpdateRoundQuestionResSchema>
+
+export class UpdateRoundQuestionResDTO extends createZodDto(
+  UpdateRoundQuestionResSchema
+) {}
 
 export const AnswerQuestionBodySchema = z
   .object({
@@ -40,13 +62,27 @@ export const AnswerQuestionBodySchema = z
 
 export type AnswerQuestionBody = z.infer<typeof AnswerQuestionBodySchema>
 
+export class AnswerQuestionBodyDTO extends createZodDto(AnswerQuestionBodySchema) {}
+
 // Query Schema
 
 export const GetRoundQuestionParamsSchema = z.object({
   roundQuestionId: checkIdSchema(ENTITY_MESSAGE.INVALID_ID)
 })
 
+export type GetRoundQuestionParams = z.infer<typeof GetRoundQuestionParamsSchema>
+
+export class GetRoundQuestionParamsDTO extends createZodDto(
+  GetRoundQuestionParamsSchema
+) {}
+
 export const GetRoundQuestionDetailResSchema = resSchema(GetRoundQuestionDetailSchema)
+
+export type GetRoundQuestionDetailRes = z.infer<typeof GetRoundQuestionDetailResSchema>
+
+export class GetRoundQuestionDetailResDTO extends createZodDto(
+  GetRoundQuestionDetailResSchema
+) {}
 
 // ---- responses (output only)
 

@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
@@ -26,7 +27,19 @@ export const CreateGachaRollHistoryBodySchema = GachaRollHistorySchema.pick({
 
 export type CreateGachaRollHistoryBody = z.infer<typeof CreateGachaRollHistoryBodySchema>
 
+export class CreateGachaRollHistoryBodyDTO extends createZodDto(
+  CreateGachaRollHistoryBodySchema
+) {}
+
 export const CreateGachaRollHistoryResSchema = resSchema(GachaRollHistorySchema)
+
+// Response DTOs
+
+export type CreateGachaRollHistoryRes = z.infer<typeof CreateGachaRollHistoryResSchema>
+
+export class CreateGachaRollHistoryResDTO extends createZodDto(
+  CreateGachaRollHistoryResSchema
+) {}
 
 // Update Schema
 
@@ -35,7 +48,17 @@ export const UpdateGachaRollHistoryBodySchema =
 
 export type UpdateGachaRollHistoryBody = z.infer<typeof UpdateGachaRollHistoryBodySchema>
 
+export class UpdateGachaRollHistoryBodyDTO extends createZodDto(
+  UpdateGachaRollHistoryBodySchema
+) {}
+
 export const UpdateGachaRollHistoryResSchema = CreateGachaRollHistoryResSchema
+
+export type UpdateGachaRollHistoryRes = z.infer<typeof UpdateGachaRollHistoryResSchema>
+
+export class UpdateGachaRollHistoryResDTO extends createZodDto(
+  UpdateGachaRollHistoryResSchema
+) {}
 
 // Query Schema
 
@@ -43,6 +66,20 @@ export const GetGachaRollHistoryParamsSchema = z.object({
   gachaRollHistoryId: checkIdSchema(ENTITY_MESSAGE.INVALID_ID)
 })
 
+export type GetGachaRollHistoryParams = z.infer<typeof GetGachaRollHistoryParamsSchema>
+
+export class GetGachaRollHistoryParamsDTO extends createZodDto(
+  GetGachaRollHistoryParamsSchema
+) {}
+
 export const GetGachaRollHistoryDetailResSchema = resSchema(
   GetGachaRollHistoryDetailSchema
 )
+
+export type GetGachaRollHistoryDetailRes = z.infer<
+  typeof GetGachaRollHistoryDetailResSchema
+>
+
+export class GetGachaRollHistoryDetailResDTO extends createZodDto(
+  GetGachaRollHistoryDetailResSchema
+) {}

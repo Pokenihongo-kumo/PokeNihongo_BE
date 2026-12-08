@@ -16,7 +16,7 @@ import {
   UpdateNotificationReadListBodyDTO,
   UpdateNotificationReadListResDTO,
   UpdateNotificationResDTO
-} from './dto/notification.dto'
+} from './dto/notification.zod-dto'
 
 @Controller('notification')
 export class NotificationController {
