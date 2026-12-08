@@ -4,9 +4,9 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 
 ## 1. Tổng quan
 
-- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 695 file code (không tính spec), 108707 dòng.
+- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 695 file code (không tính spec), 109292 dòng.
 - Bucket ngoài modules: `app.module.ts`, `common`, `config`, `cronjobs`, `i18n`, `infrastructure`, `main.ts`, `shared`, `websockets`.
-- Trạng thái: inventoried 85/85 · contract-covered 68 (+1 module không có route) · standardized 48 (+19 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 55.
+- Trạng thái: inventoried 85/85 · contract-covered 68 (+1 module không có route) · standardized 49 (+19 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 55.
 - Tín hiệu toàn modules: `console.*` 0, `any` 1131, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
 
 ## 2. Quy tắc trạng thái
@@ -69,7 +69,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | attendance | 6 | 6 | 0 | 1 | attendance.service.ts (378) | 2 | ✓ | ✓ | không cần | ✓ |  |
 | auth | 17 | 14 +1 @Res | 2 | 9 | auth.service.ts (620) | 0 | ✓ | ✗ | không cần | ✗ | serializer thiếu 2 |
 | daily-request | 7 | 7 | 0 | 1 | daily-request.service.ts (469) | 64 | ✓ | ✓ | không cần | ✓ |  |
-| dashboard | 20 | 0 | 0 | 1 | dashboard.repo.ts (1778) | 7 | ✓ | ✗ | cần xét (1778 dòng) | ✗ | serializer thiếu 20 |
+| dashboard | 20 | 20 | 0 | 2 | dashboard.repo.ts (1778) | 7 | ✓ | ✓ | cần xét (1778 dòng) | ✗ |  |
 | notification | 8 | 8 | 0 | 1 | notification.service.ts (198) | 3 | ✓ | ✓ | không cần | ✓ |  |
 | user | 9 | 8 | 0 | 1 | user.service.ts (680) | 31 | ✓ | ✗ | không cần | ✗ | serializer thiếu 1 |
 | user-achievement | 7 | 7 | 0 | 1 | user-achievement.service.ts (416) | 13 | ✓ | ✓ | không cần | ✓ |  |
