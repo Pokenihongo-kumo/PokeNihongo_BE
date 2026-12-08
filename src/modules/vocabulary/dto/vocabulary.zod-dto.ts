@@ -7,11 +7,8 @@ import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 import {
-  VocabularyDetailSchema,
   VocabularySchema,
-  VocabularySearchHistoryItemSchema,
-  VocabularySearchItemSchema,
-  VocabularyStatisticsSchema
+  VocabularySearchItemSchema
 } from '../entities/vocabulary.entity'
 
 export const CreateVocabularyBodySchema = VocabularySchema.pick({
@@ -97,6 +94,17 @@ export class GetVocabularyListQueryDTO extends createZodDto(
   GetVocabularyListQuerySchema
 ) {}
 
+// Statistics Schema
+export const VocabularyStatisticsSchema = z.object({
+  totalVocabulary: z.number(),
+  totalKanji: z.number(),
+  vocabularyN5: z.number(),
+  vocabularyN4: z.number(),
+  vocabularyN3: z.number(),
+  vocabularyN2: z.number(),
+  vocabularyN1: z.number()
+})
+
 export const VocabularyStatisticsResSchema = resSchema(
   VocabularyStatisticsSchema
 ).strict()
@@ -135,6 +143,28 @@ export type VocabularySearchRes = z.infer<typeof VocabularySearchResSchema>
 
 export class VocabularySearchResDTO extends createZodDto(VocabularySearchResSchema) {}
 
+// Detail Schema (for search/:id)
+export const VocabularyMeaningDetailSchema = z.object({
+  id: z.number(),
+  meaning: z.string(),
+  exampleSentenceJp: z.string().nullable(),
+  exampleSentence: z.string().nullable(),
+  wordType: z.any().nullable().optional()
+})
+
+export const VocabularyDetailSchema = z.object({
+  id: z.number(),
+  wordJp: z.string(),
+  reading: z.string(),
+  audioUrl: z.string().nullable(),
+  imageUrl: z.string().nullable(),
+  levelN: z.number().nullable(),
+  wordType: z.string().nullable(),
+  kanjiMeaning: z.string(),
+  meanings: z.array(VocabularyMeaningDetailSchema),
+  relatedWords: z.array(VocabularySearchItemSchema)
+})
+
 export const VocabularyDetailResSchema = resSchema(VocabularyDetailSchema).strict()
 
 export type VocabularyDetailRes = z.infer<typeof VocabularyDetailResSchema>
@@ -163,6 +193,13 @@ export type VocabularySearchHistoryQuery = z.infer<
 export class VocabularySearchHistoryQueryDTO extends createZodDto(
   VocabularySearchHistoryQuerySchema
 ) {}
+
+// Search History Schema
+export const VocabularySearchHistoryItemSchema = z.object({
+  id: z.number(),
+  searchKeyword: z.string(),
+  createdAt: z.date()
+})
 
 export const VocabularySearchHistoryResSchema = paginatedResSchema(
   VocabularySearchHistoryItemSchema
