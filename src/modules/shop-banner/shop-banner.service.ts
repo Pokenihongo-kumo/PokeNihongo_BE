@@ -32,7 +32,7 @@ import {
   OnlyOneShopBannerActiveException,
   ShopBannerAlreadyExistsException,
   ShopBannerInvalidDateRangeException
-} from './dto/shop-bannererror'
+} from './dto/shop-banner.error'
 import { ShopBannerRepo } from './shop-banner.repo'
 
 @Injectable()

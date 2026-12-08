@@ -12,7 +12,7 @@ import {
   TestNotFoundException,
   UserTestAttemptNotFoundException
 } from './dto/user-test-attempt.error'
-import { REQUIRED_ANSWERS_FOR_LESSON_REVIEW } from './dto/variable'
+import { REQUIRED_ANSWERS_FOR_LESSON_REVIEW } from './user-test-attempt.constants'
 import { UserTestAttemptRepo } from './user-test-attempt.repo'
 
 export type TestCompletionOutcome =
