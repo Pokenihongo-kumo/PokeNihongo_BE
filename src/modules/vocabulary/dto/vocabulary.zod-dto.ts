@@ -7,12 +7,17 @@ import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 import {
-  VocabularyDetailSchema,
   VocabularySchema,
-  VocabularySearchHistoryItemSchema,
-  VocabularySearchItemSchema,
-  VocabularyStatisticsSchema
+  VocabularySearchItemSchema
 } from '../entities/vocabulary.entity'
+
+// Query numbers arrive as strings; the defaults are strings parsed the same way
+const queryInt = z.string().transform((val) => parseInt(val, 10))
+
+const pageQueryShape = (defaultPageSize: string) => ({
+  currentPage: queryInt.optional().default('1'),
+  pageSize: queryInt.optional().default(defaultPageSize)
+})
 
 export const CreateVocabularyBodySchema = VocabularySchema.pick({
   wordJp: true,
@@ -64,25 +69,10 @@ export class GetVocabularyByIdParamsDTO extends createZodDto(
 
 export const GetVocabularyListQuerySchema = z
   .object({
-    currentPage: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('1'),
-    pageSize: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('10'),
+    ...pageQueryShape('10'),
     search: z.string().optional(),
-    levelN: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional(),
-    lessonId: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional(),
+    levelN: queryInt.optional(),
+    lessonId: queryInt.optional(),
     sortBy: z
       .nativeEnum(VocabularySortField)
       .optional()
@@ -97,6 +87,17 @@ export class GetVocabularyListQueryDTO extends createZodDto(
   GetVocabularyListQuerySchema
 ) {}
 
+// Statistics Schema
+export const VocabularyStatisticsSchema = z.object({
+  totalVocabulary: z.number(),
+  totalKanji: z.number(),
+  vocabularyN5: z.number(),
+  vocabularyN4: z.number(),
+  vocabularyN3: z.number(),
+  vocabularyN2: z.number(),
+  vocabularyN1: z.number()
+})
+
 export const VocabularyStatisticsResSchema = resSchema(
   VocabularyStatisticsSchema
 ).strict()
@@ -110,16 +111,7 @@ export class VocabularyStatisticsResDTO extends createZodDto(
 export const VocabularySearchQuerySchema = z
   .object({
     keyword: z.string().min(1, 'Từ khóa tìm kiếm không được để trống'),
-    currentPage: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('1'),
-    pageSize: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('20')
+    ...pageQueryShape('20')
   })
   .strict()
 
@@ -135,26 +127,35 @@ export type VocabularySearchRes = z.infer<typeof VocabularySearchResSchema>
 
 export class VocabularySearchResDTO extends createZodDto(VocabularySearchResSchema) {}
 
+// Detail Schema (for search/:id)
+export const VocabularyMeaningDetailSchema = z.object({
+  id: z.number(),
+  meaning: z.string(),
+  exampleSentenceJp: z.string().nullable(),
+  exampleSentence: z.string().nullable(),
+  wordType: z.any().nullable().optional()
+})
+
+export const VocabularyDetailSchema = z.object({
+  id: z.number(),
+  wordJp: z.string(),
+  reading: z.string(),
+  audioUrl: z.string().nullable(),
+  imageUrl: z.string().nullable(),
+  levelN: z.number().nullable(),
+  wordType: z.string().nullable(),
+  kanjiMeaning: z.string(),
+  meanings: z.array(VocabularyMeaningDetailSchema),
+  relatedWords: z.array(VocabularySearchItemSchema)
+})
+
 export const VocabularyDetailResSchema = resSchema(VocabularyDetailSchema).strict()
 
 export type VocabularyDetailRes = z.infer<typeof VocabularyDetailResSchema>
 
 export class VocabularyDetailResDTO extends createZodDto(VocabularyDetailResSchema) {}
 
-export const VocabularySearchHistoryQuerySchema = z
-  .object({
-    currentPage: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('1'),
-    pageSize: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('20')
-  })
-  .strict()
+export const VocabularySearchHistoryQuerySchema = z.object(pageQueryShape('20')).strict()
 
 export type VocabularySearchHistoryQuery = z.infer<
   typeof VocabularySearchHistoryQuerySchema
@@ -163,6 +164,13 @@ export type VocabularySearchHistoryQuery = z.infer<
 export class VocabularySearchHistoryQueryDTO extends createZodDto(
   VocabularySearchHistoryQuerySchema
 ) {}
+
+// Search History Schema
+export const VocabularySearchHistoryItemSchema = z.object({
+  id: z.number(),
+  searchKeyword: z.string(),
+  createdAt: z.date()
+})
 
 export const VocabularySearchHistoryResSchema = paginatedResSchema(
   VocabularySearchHistoryItemSchema
