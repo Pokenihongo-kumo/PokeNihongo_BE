@@ -12,7 +12,12 @@
 // merged), and the old file is deleted. Anything else in the old file stops the
 // run: nothing is written until every file checks out.
 //
-// Usage: node scripts/codemods/merge-dto-class-files.mjs [--dry] <old.ts>...
+// Batch 3: with --with-schemas the old file may also hold schemas and helper
+// consts (a <feature>.response.dto.ts); they are appended to the zod-dto file
+// and their companions follow them. A file in dto/zod/ merges into the
+// zod-dto file of the dto/ folder above it.
+//
+// Usage: node scripts/codemods/merge-dto-class-files.mjs [--dry] [--with-schemas] <old.ts>...
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -21,6 +26,7 @@ const ts = require('typescript')
 
 const ROOT = process.cwd()
 const DRY = process.argv.includes('--dry')
+const WITH_SCHEMAS = process.argv.includes('--with-schemas')
 const olds = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 if (!olds.length) throw new Error('give the dto files to merge')
 
@@ -69,6 +75,33 @@ const importsOf = (sf) => {
   return map
 }
 
+function resolveSpec(from, spec) {
+  if (spec.startsWith('@/')) return path.join(ROOT, 'src', spec.slice(2))
+  if (spec.startsWith('src/')) return path.join(ROOT, spec)
+  if (spec.startsWith('.')) return path.resolve(path.dirname(from), spec)
+  return null
+}
+// relative import specifier from a file to a module path (no extension)
+function relSpec(from, to) {
+  const r = path.relative(path.dirname(from), to).split(path.sep).join('/')
+  return r.startsWith('.') ? r : './' + r
+}
+// identifiers a statement uses (a superset is fine: only imported ones count)
+function usedNames(node) {
+  const names = new Set()
+  const visit = (n) => {
+    if (ts.isIdentifier(n)) names.add(n.text)
+    ts.forEachChild(n, visit)
+  }
+  visit(node)
+  return names
+}
+function declaredNames(sf, s) {
+  if (ts.isVariableStatement(s))
+    return s.declarationList.declarations.map((d) => d.name.getText(sf))
+  return s.name ? [s.name.text] : []
+}
+
 // Move each schema's companions right below it (type first)
 const reorder = (file, text) => {
   const sf = parse(file, text)
@@ -111,7 +144,9 @@ const reorder = (file, text) => {
 
 const pairs = olds.map((old) => {
   const abs = path.resolve(ROOT, old)
-  const dir = path.dirname(abs)
+  let dir = path.dirname(abs)
+  if (path.basename(dir) === 'zod' && path.basename(path.dirname(dir)) === 'dto')
+    dir = path.dirname(dir)
   const feature = path.basename(dir) === 'dto' ? path.basename(path.dirname(dir)) : null
   const zod = path.join(dir, `${feature}.zod-dto.ts`)
   if (!feature || !fs.existsSync(zod)) throw new Error(`no zod-dto file next to ${old}`)
@@ -135,6 +170,16 @@ for (const { old, zod } of pairs) {
   for (const s of oldSf.statements) {
     if (ts.isImportDeclaration(s)) continue
     const c = companion(oldSf, s)
+    if (!c && WITH_SCHEMAS) {
+      for (const n of declaredNames(oldSf, s))
+        if (zodNames.has(n))
+          throw new Error(
+            `${path.relative(ROOT, old)}: ${n} is already a name in the zod-dto file`
+          )
+      moved.push(chunk(oldText, s))
+      usedNames(s).forEach((n) => needed.add(n))
+      continue
+    }
     if (!c)
       throw new Error(
         `${path.relative(ROOT, old)}: not only types and DTO classes: ${s.getText(oldSf).slice(0, 80)}`
@@ -152,19 +197,18 @@ for (const { old, zod } of pairs) {
         `${path.relative(ROOT, old)}: ${c.name} is already a name in the zod-dto file`
       )
     moved.push(chunk(oldText, s))
-    needed.add(c.of)
+    usedNames(s).forEach((n) => needed.add(n))
   }
-  needed.add('z').add('createZodDto')
-  const zodBase = `./${path.basename(zod, '.ts')}`
   const adds = new Map() // spec -> [elements]
   for (const name of needed) {
     if (zodNames.has(name)) continue
     const imp = oldImports.get(name)
-    if (!imp)
-      throw new Error(`${path.relative(ROOT, old)}: ${name} is not imported there`)
-    if (imp.spec === zodBase) continue
-    if (!adds.has(imp.spec)) adds.set(imp.spec, [])
-    adds.get(imp.spec).push(imp.el)
+    if (!imp) continue // declared in the old file itself, or a global
+    const abs = resolveSpec(old, imp.spec)
+    if (abs && abs === zod.replace(/.ts$/, '')) continue
+    const spec = abs && imp.spec.startsWith('.') ? relSpec(zod, abs) : imp.spec
+    if (!adds.has(spec)) adds.set(spec, [])
+    adds.get(spec).push(imp.el)
   }
   let header = ''
   for (const [spec, els] of adds)
@@ -189,12 +233,6 @@ const walk = (d) =>
 const target = new Map(
   pairs.map(({ old, zod }) => [old.replace(/\.ts$/, ''), zod.replace(/\.ts$/, '')])
 )
-const resolveSpec = (from, spec) => {
-  if (spec.startsWith('@/')) return path.join(ROOT, 'src', spec.slice(2))
-  if (spec.startsWith('src/')) return path.join(ROOT, spec)
-  if (spec.startsWith('.')) return path.resolve(path.dirname(from), spec)
-  return null
-}
 for (const file of [...walk(path.join(ROOT, 'src')), ...walk(path.join(ROOT, 'test'))]) {
   if (deletes.includes(file)) continue
   let text = writes.get(file) ?? read(file)
@@ -206,7 +244,12 @@ for (const file of [...walk(path.join(ROOT, 'src')), ...walk(path.join(ROOT, 'te
     const spec = s.moduleSpecifier.text
     const abs = resolveSpec(file, spec)
     if (!abs || !target.has(abs)) return
-    const newSpec = spec.replace(/[^/]+$/, path.basename(target.get(abs)))
+    const to = target.get(abs)
+    const newSpec = spec.startsWith('.')
+      ? relSpec(file, to)
+      : spec.startsWith('@/')
+        ? '@/' + path.relative(path.join(ROOT, 'src'), to).split(path.sep).join('/')
+        : spec.replace(/[^/]+$/, path.basename(to))
     edits.push([s.moduleSpecifier.getStart(sf) + 1, s.moduleSpecifier.end - 1, newSpec])
   })
   if (!edits.length) continue
