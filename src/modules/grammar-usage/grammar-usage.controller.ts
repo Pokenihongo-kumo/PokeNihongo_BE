@@ -10,7 +10,8 @@ import {
   Param,
   Post,
   Put,
-  Query
+  Query,
+  UseGuards
 } from '@nestjs/common'
 import {
   ApiBearerAuth,
@@ -22,13 +23,14 @@ import {
 } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { AuthenticationGuard } from '@/common/guards/authentication.guard'
-import { UseGuards } from '@nestjs/common'
 import { GrammarUsageService } from './grammar-usage.service'
 import {
   CreateGrammarUsageBodyDTO,
   UpdateGrammarUsageBodyDTO,
   GetGrammarUsageByIdParamsDTO,
-  GetGrammarUsageListQueryDTO
+  GetGrammarUsageListQueryDTO,
+  GrammarUsageWithGrammarResponseDTO,
+  GrammarUsageListResponseDTO
 } from './dto/grammar-usage.zod-dto'
 import {
   GrammarUsageResponseSwaggerDTO,
@@ -39,10 +41,6 @@ import {
   GetGrammarUsageListQuerySwaggerDTO
 } from './dto/grammar-usage.dto'
 import { MessageResDTO } from '@/shared/dtos/response.dto'
-import {
-  GrammarUsageWithGrammarResponseDTO,
-  GrammarUsageListResponseDTO
-} from './dto/grammar-usage.response.dto'
 
 @ApiTags('Grammar Usage')
 @Controller('grammar-usages')

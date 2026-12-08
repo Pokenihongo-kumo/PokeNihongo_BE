@@ -10,7 +10,8 @@ import {
   Param,
   Post,
   Put,
-  Query
+  Query,
+  UseGuards
 } from '@nestjs/common'
 import {
   ApiBearerAuth,
@@ -23,13 +24,15 @@ import {
 import { ZodSerializerDto } from 'nestjs-zod'
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
 import { AuthenticationGuard } from '@/common/guards/authentication.guard'
-import { UseGuards } from '@nestjs/common'
 import { LessonCategoryService } from './lesson-category.service'
 import {
   CreateLessonCategoryBodyDTO,
   UpdateLessonCategoryBodyDTO,
   GetLessonCategoryByIdParamsDTO,
-  GetLessonCategoryListQueryDTO
+  GetLessonCategoryListQueryDTO,
+  LessonCategoryEntityResponseDTO,
+  LessonCategoryResponseDTO,
+  LessonCategoryListResponseDTO
 } from './dto/lesson-category.zod-dto'
 import {
   LessonCategoryResponseSwaggerDTO,
@@ -38,11 +41,6 @@ import {
   UpdateLessonCategorySwaggerDTO
 } from './dto/lesson-category.dto'
 import { MessageResDTO } from '@/shared/dtos/response.dto'
-import {
-  LessonCategoryEntityResponseDTO,
-  LessonCategoryResponseDTO,
-  LessonCategoryListResponseDTO
-} from './dto/lesson-category.response.dto'
 
 @ApiTags('Lesson Categories')
 @Controller('lesson-categories')

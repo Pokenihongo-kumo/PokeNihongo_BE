@@ -10,7 +10,7 @@ export {
   KanjiListResponseDTO,
   KanjiResDTO,
   KanjiListResDTO
-} from './zod/kanji.zod-dto'
+} from './kanji.zod-dto'
 
 export class KanjiSwaggerResponseDTO {
   @ApiProperty({ example: 1, description: 'ID' })

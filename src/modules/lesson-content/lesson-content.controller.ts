@@ -31,8 +31,8 @@ import {
   LessonContentResponseSwaggerDTO,
   UpdateLessonContentOrderSwaggerDTO
 } from './dto/lesson-content.dto'
-import { LessonContentListResponseDTO } from './dto/lesson-content.response.dto'
 import {
+  LessonContentListResponseDTO,
   CreateMutiLessonContentBody,
   GetLessonContentListQueryDTO,
   LessonContentFullResDTO

@@ -1,3 +1,11 @@
+import {
+  UpdateKanjiWithMeaningsSchema,
+  UpdateKanjiWithMeaningsResSchema
+} from './update-kanji-with-meanings.dto'
+import {
+  CreateKanjiWithMeaningsSchema,
+  KanjiWithMeaningsResSchema
+} from './kanji-with-meanings.dto'
 import { createZodDto } from 'nestjs-zod'
 import { KanjiSortField, SortOrder } from '@/common/enum/enum'
 import { checkIdSchema } from '@/common/utils/id.validation'
@@ -31,6 +39,8 @@ export const CreateKanjiSchema = z.object({
 
 export type CreateKanjiBody = z.infer<typeof CreateKanjiSchema>
 
+export class CreateKanjiBodyDTO extends createZodDto(CreateKanjiSchema) {}
+
 export const UpdateKanjiSchema = z.object({
   character: z
     .string()
@@ -57,11 +67,17 @@ export const UpdateKanjiSchema = z.object({
 
 export type UpdateKanjiBody = z.infer<typeof UpdateKanjiSchema>
 
+export class UpdateKanjiBodyDTO extends createZodDto(UpdateKanjiSchema) {}
+
 // Get Kanji by ID params schema
 
 export const GetKanjiByIdParamsSchema = z.object({
   id: checkIdSchema(KanjiMessage.INVALID_ID)
 })
+
+export type GetKanjiByIdParams = z.infer<typeof GetKanjiByIdParamsSchema>
+
+export class GetKanjiByIdParamsDTO extends createZodDto(GetKanjiByIdParamsSchema) {}
 
 // Get Kanji list query schema (standardize on currentPage/pageSize + sortOrder)
 
@@ -95,6 +111,8 @@ export const GetKanjiListQuerySchema = z.object({
 
 export type GetKanjiListQuery = z.infer<typeof GetKanjiListQuerySchema>
 
+export class GetKanjiListQueryDTO extends createZodDto(GetKanjiListQuerySchema) {}
+
 // List Response Schema (internal use)
 
 export const KanjiListResponseSchema = z.object({
@@ -105,14 +123,32 @@ export const KanjiListResponseSchema = z.object({
   totalPages: z.number()
 })
 
+export type KanjiListResponse = z.infer<typeof KanjiListResponseSchema>
+
+export class KanjiListResponseDTO extends createZodDto(KanjiListResponseSchema) {}
+
 // Standard Response Schemas (like vocabulary pattern)
 
 export const KanjiResSchema = resSchema(KanjiSchema).strict()
 
+export type KanjiRes = z.infer<typeof KanjiResSchema>
+
+export class KanjiResDTO extends createZodDto(KanjiResSchema) {}
+
 export const KanjiListResSchema = paginatedResSchema(KanjiSchema).strict()
+
+export type KanjiListRes = z.infer<typeof KanjiListResSchema>
+
+export class KanjiListResDTO extends createZodDto(KanjiListResSchema) {}
 
 export const KanjiManagementListResSchema =
   paginatedResSchema(KanjiManagementSchema).strict()
+
+export type KanjiManagementListRes = z.infer<typeof KanjiManagementListResSchema>
+
+export class KanjiManagementListResDTO extends createZodDto(
+  KanjiManagementListResSchema
+) {}
 
 // GET /kanji/stats has no success message today: message is optional
 export const KanjiStatsResSchema = resSchema(
@@ -127,3 +163,29 @@ export const KanjiStatsResSchema = resSchema(
 export type KanjiStatsRes = z.infer<typeof KanjiStatsResSchema>
 
 export class KanjiStatsResDTO extends createZodDto(KanjiStatsResSchema) {}
+
+export type CreateKanjiWithMeaningsBody = z.infer<typeof CreateKanjiWithMeaningsSchema>
+
+export class CreateKanjiWithMeaningsBodyDTO extends createZodDto(
+  CreateKanjiWithMeaningsSchema
+) {}
+
+export type KanjiWithMeaningsRes = z.infer<typeof KanjiWithMeaningsResSchema>
+
+export class KanjiWithMeaningsResDTO extends createZodDto(KanjiWithMeaningsResSchema) {}
+
+export type KanjiResponse = z.infer<typeof KanjiSchema>
+
+export class KanjiResponseDTO extends createZodDto(KanjiSchema) {}
+
+export type UpdateKanjiWithMeaningsBody = z.infer<typeof UpdateKanjiWithMeaningsSchema>
+
+export class UpdateKanjiWithMeaningsBodyDTO extends createZodDto(
+  UpdateKanjiWithMeaningsSchema
+) {}
+
+export type UpdateKanjiWithMeaningsRes = z.infer<typeof UpdateKanjiWithMeaningsResSchema>
+
+export class UpdateKanjiWithMeaningsResDTO extends createZodDto(
+  UpdateKanjiWithMeaningsResSchema
+) {}
