@@ -4,9 +4,9 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 
 ## 1. Tổng quan
 
-- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 695 file code (không tính spec), 109292 dòng.
+- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 696 file code (không tính spec), 109398 dòng.
 - Bucket ngoài modules: `app.module.ts`, `common`, `config`, `cronjobs`, `i18n`, `infrastructure`, `main.ts`, `shared`, `websockets`.
-- Trạng thái: inventoried 85/85 · contract-covered 68 (+1 module không có route) · standardized 49 (+19 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 55.
+- Trạng thái: inventoried 85/85 · contract-covered 68 (+1 module không có route) · standardized 49 (+21 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 57.
 - Tín hiệu toàn modules: `console.*` 0, `any` 1131, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
 
 ## 2. Quy tắc trạng thái
@@ -94,8 +94,8 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | gacha-item-rate | 5 | 5 | 0 | 0 | gacha-item-rate.repo.ts (133) | 0 | ✗ | ✓ | không cần | ✗ |  |
 | gacha-purchase | 4 | 4 | 0 | 1 | gacha-purchase.service.ts (429) | 7 | ✓ | ✓ | không cần | ✓ |  |
 | gacha-roll-history | 6 | 6 | 0 | 0 | gacha-roll-history.repo.ts (188) | 0 | ✗ | ✓ | không cần | ✗ |  |
-| invoice | 4 | 4 | 0 | 2 | invoice.service.ts (322) | 4 | ✓ | ✓ | không cần | ✓ |  |
-| payment | 5 | 0 +2 @Res +1 msg/204 | 1 | 5 | payment.service.ts (447) | 2 | ✓ | ✗ | không cần | ✗ | thiếu zod-dto; serializer thiếu 2 |
+| invoice | 4 | 4 | 0 | 3 | invoice.service.ts (322) | 4 | ✓ | ✓ | không cần | ✓ |  |
+| payment | 5 | 2 +2 @Res +1 msg/204 | 1 | 6 | payment.service.ts (448) | 2 | ✓ | ngoại lệ | không cần | ✓ |  |
 | reward | 8 | 8 | 1 | 2 | reward.service.ts (1062) | 41 | ✓ | ngoại lệ | ✓ X6 | ✓ |  |
 | shop-banner | 8 | 8 | 0 | 1 | shop-banner.service.ts (720) | 64 | ✓ | ngoại lệ | không cần | ✓ |  |
 | shop-item | 8 | 8 | 0 | 1 | shop-item.service.ts (470) | 7 | ✓ | ngoại lệ | không cần | ✓ |  |
@@ -120,7 +120,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | match-queue | 2 | 2 | 0 | 2 | match-queue.service.ts (371) | 3 | ✓ | ✓ | không cần | ✓ |  |
 | match-round | 6 | 6 | 0 | 2 | match-round.service.ts (452) | 15 | ✓ | ngoại lệ | không cần | ✓ |  |
 | match-round-participant | 6 | 6 | 2 | 2 | match-round-participant-timeout.processor.ts (725) | 19 | ✓ | ngoại lệ | ✓ X2 | ✓ |  |
-| round-question | 6 | 5 | 0 | 1 | round-question.service.ts (518) | 9 | ✓ | ✗ | ✓ X1 | ✗ | serializer thiếu 1 |
+| round-question | 6 | 6 | 0 | 1 | round-question.service.ts (518) | 9 | ✓ | ngoại lệ | ✓ X1 | ✓ |  |
 | round-question-answerlog | 5 | 5 | 0 | 0 | round-question-answerlog.repo.ts (128) | 0 | ✗ | ✓ | không cần | ✗ |  |
 | season-rank-reward | 6 | 6 | 0 | 1 | season-rank-reward.service.ts (269) | 2 | ✓ | ✓ | không cần | ✓ |  |
 | user-season-history | 7 | 7 | 0 | 1 | user-season-history.service.ts (285) | 3 | ✓ | ngoại lệ | không cần | ✓ |  |

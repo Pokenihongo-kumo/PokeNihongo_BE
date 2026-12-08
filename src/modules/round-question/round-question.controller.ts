@@ -1,3 +1,4 @@
+import { AnswerRoundQuestionResDTO } from './dto/round-question.zod-dto'
 import { ResponseMessage } from '@/i18n/response-message'
 import { RoundQuestionMessage } from '@/i18n/message-keys'
 import { ActiveUser } from '@/common/decorators/active-user.decorator'
@@ -53,6 +54,7 @@ export class RoundQuestionController {
 
   @Put('answer/:roundQuestionId')
   @ResponseMessage(RoundQuestionMessage.ANSWER_SUCCESS)
+  @ZodSerializerDto(AnswerRoundQuestionResDTO)
   async answerQuestion(
     @Body() body: AnswerQuestionBodyDTO,
     @Param() params: GetRoundQuestionParamsDTO,
