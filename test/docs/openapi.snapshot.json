@@ -6547,53 +6547,85 @@
         "operationId": "WordTypeController_findAll",
         "parameters": [
           {
-            "description": "Số trang hiện tại",
-            "required": false,
             "name": "page",
+            "required": false,
             "in": "query",
             "schema": {
-              "example": 1,
-              "type": "number"
+              "type": "string"
             }
           },
           {
-            "description": "Số lượng loại từ mỗi trang",
-            "required": false,
             "name": "limit",
+            "required": false,
             "in": "query",
             "schema": {
-              "example": 10,
-              "type": "number"
+              "type": "string"
             }
           },
           {
-            "description": "Field để sắp xếp: id | nameKey | createdAt | updatedAt",
-            "required": false,
             "name": "sortBy",
+            "required": false,
             "in": "query",
             "schema": {
-              "example": "createdAt",
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "id",
+                "nameKey",
+                "createdAt",
+                "updatedAt"
+              ]
             }
           },
           {
-            "description": "Thứ tự sắp xếp: asc hoặc desc",
-            "required": false,
             "name": "sortOrder",
+            "required": false,
             "in": "query",
             "schema": {
-              "example": "desc",
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Lấy danh sách loại từ thành công",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WordTypeListSwaggerResponseDTO"
+                  "$ref": "#/components/schemas/WordTypeListResDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The role has no permission for this route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body, query or params (field errors in `errors`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiValidationErrorResDTO"
                 }
               }
             }
@@ -6604,45 +6636,74 @@
             "bearer": []
           }
         ],
-        "summary": "Lấy danh sách loại từ với phân trang và tìm kiếm",
+        "summary": "Danh sách loại từ (tên đã dịch), phân trang",
         "tags": [
           "WordType"
         ]
       },
       "post": {
-        "description": "Tạo một loại từ mới trong hệ thống",
         "operationId": "WordTypeController_create",
         "parameters": [],
         "requestBody": {
           "required": true,
-          "description": "Dữ liệu loại từ mới",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateWordTypeSwaggerDTO"
+                "$ref": "#/components/schemas/CreateWordTypeBodyDTO"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Tạo loại từ thành công",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WordTypeSwaggerResponseDTO"
+                  "$ref": "#/components/schemas/WordTypeResDTO"
                 }
               }
             }
           },
-          "400": {
-            "description": "Dữ liệu loại từ không hợp lệ"
-          },
           "401": {
-            "description": "Không có quyền truy cập"
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The role has no permission for this route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Loại từ với nameKey này đã tồn tại"
+            "description": "Conflicts with an existing record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body, query or params (field errors in `errors`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiValidationErrorResDTO"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -6650,7 +6711,7 @@
             "bearer": []
           }
         ],
-        "summary": "Tạo loại từ mới",
+        "summary": "Tạo loại từ",
         "tags": [
           "WordType"
         ]
@@ -6658,15 +6719,38 @@
     },
     "/wordtype/stats": {
       "get": {
-        "description": "Lấy thống kê tổng quan về loại từ",
         "operationId": "WordTypeController_getStats",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Lấy thống kê thành công"
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WordTypeStatsResDTO"
+                }
+              }
+            }
           },
           "401": {
-            "description": "Không có quyền truy cập"
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The role has no permission for this route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -6674,7 +6758,7 @@
             "bearer": []
           }
         ],
-        "summary": "Lấy thống kê loại từ",
+        "summary": "Thống kê loại từ",
         "tags": [
           "WordType"
         ]
@@ -6682,33 +6766,57 @@
     },
     "/wordtype/name-key/{nameKey}": {
       "get": {
-        "description": "Lấy loại từ theo nameKey cụ thể",
         "operationId": "WordTypeController_findByNameKey",
         "parameters": [
           {
             "name": "nameKey",
             "required": true,
             "in": "path",
-            "description": "Name key của loại từ",
             "schema": {
-              "example": "wordtype.noun.name",
               "type": "string"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Lấy loại từ theo nameKey thành công",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WordTypeSwaggerResponseDTO"
+                  "$ref": "#/components/schemas/WordTypeResDTO"
                 }
               }
             }
           },
           "401": {
-            "description": "Không có quyền truy cập"
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The role has no permission for this route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -6716,7 +6824,7 @@
             "bearer": []
           }
         ],
-        "summary": "Lấy loại từ theo nameKey",
+        "summary": "Loại từ theo nameKey (ví dụ wordtype.noun.name)",
         "tags": [
           "WordType"
         ]
@@ -6724,35 +6832,69 @@
     },
     "/wordtype/{id}": {
       "get": {
-        "description": "Lấy thông tin chi tiết của một loại từ",
         "operationId": "WordTypeController_findById",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
-            "description": "ID của loại từ",
             "schema": {
-              "example": 1
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Lấy loại từ thành công",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WordTypeSwaggerResponseDTO"
+                  "$ref": "#/components/schemas/WordTypeResDTO"
                 }
               }
             }
           },
           "401": {
-            "description": "Không có quyền truy cập"
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The role has no permission for this route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
           },
           "404": {
-            "description": "Loại từ không tồn tại"
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body, query or params (field errors in `errors`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiValidationErrorResDTO"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -6760,58 +6902,95 @@
             "bearer": []
           }
         ],
-        "summary": "Lấy loại từ theo ID",
+        "summary": "Loại từ theo ID",
         "tags": [
           "WordType"
         ]
       },
       "put": {
-        "description": "Cập nhật thông tin của một loại từ",
         "operationId": "WordTypeController_update",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
-            "description": "ID của loại từ",
             "schema": {
-              "example": 1
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true
             }
           }
         ],
         "requestBody": {
           "required": true,
-          "description": "Dữ liệu cập nhật loại từ",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateWordTypeSwaggerDTO"
+                "$ref": "#/components/schemas/UpdateWordTypeBodyDTO"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Cập nhật loại từ thành công",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WordTypeSwaggerResponseDTO"
+                  "$ref": "#/components/schemas/WordTypeResDTO"
                 }
               }
             }
           },
-          "400": {
-            "description": "Dữ liệu loại từ không hợp lệ"
-          },
           "401": {
-            "description": "Không có quyền truy cập"
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The role has no permission for this route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
           },
           "404": {
-            "description": "Loại từ không tồn tại"
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Loại từ với nameKey này đã tồn tại"
+            "description": "Conflicts with an existing record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body, query or params (field errors in `errors`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiValidationErrorResDTO"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -6825,28 +7004,69 @@
         ]
       },
       "delete": {
-        "description": "Xóa một loại từ khỏi hệ thống",
         "operationId": "WordTypeController_delete",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
-            "description": "ID của loại từ",
             "schema": {
-              "example": 1
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Xóa loại từ thành công"
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResDTO"
+                }
+              }
+            }
           },
           "401": {
-            "description": "Không có quyền truy cập"
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The role has no permission for this route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
           },
           "404": {
-            "description": "Loại từ không tồn tại"
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body, query or params (field errors in `errors`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiValidationErrorResDTO"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -6862,15 +7082,38 @@
     },
     "/wordtype/seed-defaults": {
       "post": {
-        "description": "Tạo các loại từ mặc định nếu chưa có",
         "operationId": "WordTypeController_createDefaultWordTypes",
         "parameters": [],
         "responses": {
           "201": {
-            "description": "Tạo loại từ mặc định thành công"
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResDTO"
+                }
+              }
+            }
           },
           "401": {
-            "description": "Không có quyền truy cập"
+            "description": "Missing or invalid access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The role has no permission for this route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResDTO"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -6878,7 +7121,7 @@
             "bearer": []
           }
         ],
-        "summary": "Tạo loại từ mặc định",
+        "summary": "Tạo các loại từ mặc định còn thiếu",
         "tags": [
           "WordType"
         ]
@@ -23018,67 +23261,152 @@
           }
         }
       },
-      "WordTypeListItemSwaggerDTO": {
+      "ApiErrorResDTO": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "number",
-            "example": 1
+          "statusCode": {
+            "type": "number"
           },
-          "name": {
-            "type": "string",
-            "example": "Danh từ",
-            "description": "Tên đã dịch theo Accept-Language"
+          "error": {
+            "type": "string"
           },
-          "createdAt": {
-            "format": "date-time",
-            "type": "string",
-            "example": "2024-01-01T00:00:00.000Z"
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string",
-            "example": "2024-01-01T00:00:00.000Z"
+          "message": {
+            "type": "string"
           }
         },
         "required": [
-          "id",
-          "name",
-          "createdAt",
-          "updatedAt"
+          "statusCode",
+          "error",
+          "message"
         ]
       },
-      "WordTypeListDataSwaggerDTO": {
+      "WordTypeListResDTO": {
         "type": "object",
         "properties": {
-          "results": {
+          "statusCode": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "createdAt": {},
+                    "updatedAt": {}
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "createdAt",
+                    "updatedAt"
+                  ]
+                }
+              },
+              "pagination": {
+                "type": "object",
+                "properties": {
+                  "current": {
+                    "type": "number"
+                  },
+                  "pageSize": {
+                    "type": "number"
+                  },
+                  "totalPage": {
+                    "type": "number"
+                  },
+                  "totalItem": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "current",
+                  "pageSize",
+                  "totalPage",
+                  "totalItem"
+                ]
+              }
+            },
+            "required": [
+              "results",
+              "pagination"
+            ]
+          }
+        },
+        "required": [
+          "statusCode",
+          "message",
+          "data"
+        ]
+      },
+      "ApiValidationErrorResDTO": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number"
+          },
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "errors": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/WordTypeListItemSwaggerDTO"
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field",
+                "message"
+              ]
             }
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/PaginationSwaggerDTO"
           }
         },
         "required": [
-          "results",
-          "pagination"
+          "statusCode",
+          "error",
+          "message",
+          "errors"
         ]
       },
-      "WordTypeListSwaggerResponseDTO": {
+      "WordTypeStatsResDTO": {
         "type": "object",
         "properties": {
           "statusCode": {
-            "type": "number",
-            "example": 200
+            "type": "number"
           },
           "message": {
-            "type": "string",
-            "example": "Lấy danh sách loại từ thành công"
+            "type": "string"
           },
           "data": {
-            "$ref": "#/components/schemas/WordTypeListDataSwaggerDTO"
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "total"
+            ]
           }
         },
         "required": [
@@ -23087,52 +23415,35 @@
           "data"
         ]
       },
-      "WordTypeSwaggerDTO": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number",
-            "example": 1,
-            "description": "ID của loại từ"
-          },
-          "nameKey": {
-            "type": "string",
-            "example": "wordtype.noun.name",
-            "description": "Key để dịch tên loại từ"
-          },
-          "createdAt": {
-            "format": "date-time",
-            "type": "string",
-            "example": "2024-01-01T00:00:00.000Z",
-            "description": "Thời gian tạo"
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string",
-            "example": "2024-01-01T00:00:00.000Z",
-            "description": "Thời gian cập nhật"
-          }
-        },
-        "required": [
-          "id",
-          "nameKey",
-          "createdAt",
-          "updatedAt"
-        ]
-      },
-      "WordTypeSwaggerResponseDTO": {
+      "WordTypeResDTO": {
         "type": "object",
         "properties": {
           "statusCode": {
-            "type": "number",
-            "example": 200
+            "type": "number"
           },
           "message": {
-            "type": "string",
-            "example": "Lấy loại từ thành công"
+            "type": "string"
           },
           "data": {
-            "$ref": "#/components/schemas/WordTypeSwaggerDTO"
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "nameKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "createdAt": {},
+              "updatedAt": {}
+            },
+            "required": [
+              "id",
+              "nameKey",
+              "createdAt",
+              "updatedAt"
+            ]
           }
         },
         "required": [
@@ -23141,18 +23452,14 @@
           "data"
         ]
       },
-      "CreateWordTypeSwaggerDTO": {
+      "CreateWordTypeBodyDTO": {
         "type": "object",
         "properties": {
           "id": {
-            "type": "number",
-            "example": 1,
-            "description": "Optional explicit ID"
+            "type": "number"
           },
           "nameKey": {
             "type": "string",
-            "example": "wordtype.noun.name",
-            "description": "Translation key of the word type name",
             "minLength": 1,
             "maxLength": 100
           }
@@ -23161,13 +23468,11 @@
           "nameKey"
         ]
       },
-      "UpdateWordTypeSwaggerDTO": {
+      "UpdateWordTypeBodyDTO": {
         "type": "object",
         "properties": {
           "nameKey": {
             "type": "string",
-            "example": "wordtype.noun.name",
-            "description": "Translation key of the word type name",
             "minLength": 1,
             "maxLength": 100
           }
