@@ -11,6 +11,14 @@ import {
   VocabularySearchItemSchema
 } from '../entities/vocabulary.entity'
 
+// Query numbers arrive as strings; the defaults are strings parsed the same way
+const queryInt = z.string().transform((val) => parseInt(val, 10))
+
+const pageQueryShape = (defaultPageSize: string) => ({
+  currentPage: queryInt.optional().default('1'),
+  pageSize: queryInt.optional().default(defaultPageSize)
+})
+
 export const CreateVocabularyBodySchema = VocabularySchema.pick({
   wordJp: true,
   reading: true,
@@ -61,25 +69,10 @@ export class GetVocabularyByIdParamsDTO extends createZodDto(
 
 export const GetVocabularyListQuerySchema = z
   .object({
-    currentPage: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('1'),
-    pageSize: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('10'),
+    ...pageQueryShape('10'),
     search: z.string().optional(),
-    levelN: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional(),
-    lessonId: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional(),
+    levelN: queryInt.optional(),
+    lessonId: queryInt.optional(),
     sortBy: z
       .nativeEnum(VocabularySortField)
       .optional()
@@ -118,16 +111,7 @@ export class VocabularyStatisticsResDTO extends createZodDto(
 export const VocabularySearchQuerySchema = z
   .object({
     keyword: z.string().min(1, 'Từ khóa tìm kiếm không được để trống'),
-    currentPage: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('1'),
-    pageSize: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('20')
+    ...pageQueryShape('20')
   })
   .strict()
 
@@ -171,20 +155,7 @@ export type VocabularyDetailRes = z.infer<typeof VocabularyDetailResSchema>
 
 export class VocabularyDetailResDTO extends createZodDto(VocabularyDetailResSchema) {}
 
-export const VocabularySearchHistoryQuerySchema = z
-  .object({
-    currentPage: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('1'),
-    pageSize: z
-      .string()
-      .transform((val) => parseInt(val, 10))
-      .optional()
-      .default('20')
-  })
-  .strict()
+export const VocabularySearchHistoryQuerySchema = z.object(pageQueryShape('20')).strict()
 
 export type VocabularySearchHistoryQuery = z.infer<
   typeof VocabularySearchHistoryQuerySchema
