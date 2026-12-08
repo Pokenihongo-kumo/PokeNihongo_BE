@@ -18351,7 +18351,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreatePayOSPaymentDto"
+                "$ref": "#/components/schemas/CreatePayOSPaymentBodyDTO"
               }
             }
           }
@@ -31917,7 +31917,7 @@
           "result"
         ]
       },
-      "CreatePayOSPaymentDto": {
+      "CreatePayOSPaymentBodyDTO": {
         "type": "object",
         "properties": {
           "invoiceId": {

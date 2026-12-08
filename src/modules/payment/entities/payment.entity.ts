@@ -1,6 +1,5 @@
 import { PAYMENT_METHOD, PAYMENT_STATUS } from '@/common/constants/invoice.constant'
 
-import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
 const PaymentSchema = z.object({
@@ -51,62 +50,6 @@ const CreatePaymentSchema = PaymentSchema.pick({
   processedById: true
 })
 
-// Create PayOS Payment DTO
-const CreatePayOSPaymentSchema = z.object({
-  invoiceId: z.number().int().positive(),
-  buyerName: z.string().max(255).optional(),
-  buyerEmail: z.string().email().optional(),
-  buyerPhone: z.string().max(20).optional(),
-  buyerAddress: z.string().max(500).optional(),
-  returnUrl: z.string().url().optional(),
-  cancelUrl: z.string().url().optional()
-})
-// Payment Response DTO
-const PaymentResponseSchema = PaymentSchema.extend({
-  bill: z
-    .object({
-      id: z.number(),
-      billNumber: z.string(),
-      tableNumber: z.number(),
-      totalAmount: z.number(),
-      status: z.enum(['PENDING', 'CONFIRMED', 'PAID', 'CANCELLED'])
-    })
-    .optional(),
-  processedBy: z
-    .object({
-      id: z.number(),
-      name: z.string(),
-      email: z.string()
-    })
-    .optional()
-})
-
-// PayOS Webhook DTO
-const PayOSWebhookSchema = z.object({
-  code: z.string(),
-  desc: z.string(),
-  data: z.object({
-    orderCode: z.number(),
-    amount: z.number(),
-    description: z.string(),
-    accountNumber: z.string().optional(),
-    reference: z.string().optional(),
-    transactionDateTime: z.string(),
-    currency: z.string().default('VND'),
-    paymentLinkId: z.string(),
-    code: z.string(),
-    desc: z.string(),
-    counterAccountBankId: z.string().optional(),
-    counterAccountBankName: z.string().optional(),
-    counterAccountName: z.string().optional(),
-    counterAccountNumber: z.string().optional(),
-    virtualAccountName: z.string().optional(),
-    virtualAccountNumber: z.string().optional()
-  }),
-  signature: z.string()
-})
-
-export class CreatePayOSPaymentDto extends createZodDto(CreatePayOSPaymentSchema) {}
 export type Payment = z.infer<typeof PaymentSchema>
 
 export type CreatePayment = z.infer<typeof CreatePaymentSchema>

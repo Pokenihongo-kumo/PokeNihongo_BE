@@ -36,8 +36,6 @@ describe('Payment serializers contract (e2e)', () => {
       .auth(token, { type: 'bearer' })
   const order = (subscriptionPlanId: number, discountAmount: number, lang = 'vi') =>
     http(lang).post('/invoice').send({ subscriptionPlanId, discountAmount })
-  const coins = async () =>
-    (await prisma.wallet.findUniqueOrThrow({ where: { id: walletId } })).balance
   const newPlan = async () => {
     const plan = await prisma.subscriptionPlan.create({
       data: {
@@ -50,8 +48,6 @@ describe('Payment serializers contract (e2e)', () => {
     created.plans.push(plan.id)
     return plan.id
   }
-  const invoicesOf = (subscriptionPlanId: number) =>
-    prisma.invoice.findMany({ where: { userId, subscriptionPlanId } })
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile()

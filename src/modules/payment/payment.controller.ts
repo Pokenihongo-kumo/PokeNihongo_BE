@@ -14,7 +14,8 @@ import {
   Res
 } from '@nestjs/common'
 import { ApiOperation, ApiResponse } from '@nestjs/swagger'
-import { CreatePayOSPaymentDto } from './entities/payment.entity'
+import { CreatePayOSPaymentBodyDTO, PaymentLinkResDTO } from './dto/payment.zod-dto'
+import { ZodSerializerDto } from 'nestjs-zod'
 import { PaymentService } from './payment.service'
 
 @Controller('payments')
@@ -24,8 +25,9 @@ export class PaymentController {
   @Post('/payos')
   @ApiOperation({ summary: 'Tạo thanh toán PayOS' })
   @ApiResponse({ status: 201, description: 'Tạo link thanh toán thành công' })
+  @ZodSerializerDto(PaymentLinkResDTO)
   async createPayOSPayment(
-    @Body() paymentData: CreatePayOSPaymentDto,
+    @Body() paymentData: CreatePayOSPaymentBodyDTO,
     @ActiveUser('userId') userId: number
   ) {
     // `success: true` was always in this response (no serializer on the route)

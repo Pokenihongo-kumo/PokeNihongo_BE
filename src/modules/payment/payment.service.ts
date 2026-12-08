@@ -32,7 +32,8 @@ import {
   InvoiceNotFoundException,
   PaymentLinkInProgressException
 } from './dto/payment.error'
-import { CreatePayOSPaymentDto, Payment } from './entities/payment.entity'
+import { CreatePayOSPaymentBody } from './dto/payment.zod-dto'
+import { Payment } from './entities/payment.entity'
 import { PaymentRepo } from './payment.repo'
 
 @Injectable()
@@ -74,7 +75,7 @@ export class PaymentService {
   }
 
   // Create PayOS payment
-  async createPayOSPayment(paymentData: CreatePayOSPaymentDto, userId: number) {
+  async createPayOSPayment(paymentData: CreatePayOSPaymentBody, userId: number) {
     try {
       const { invoiceId, buyerName, buyerEmail, buyerPhone } = paymentData
 
