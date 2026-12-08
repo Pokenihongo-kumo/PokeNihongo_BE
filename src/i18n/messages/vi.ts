@@ -1503,5 +1503,22 @@ export const viMessages = {
     WILL_START_IN: 'Sẽ bắt đầu trong',
     SECONDS: 'Giây',
     MATCH_COMPLETED_WITH_WINNER: 'Trận đấu kết thúc với người chiến thắng '
+  },
+  speech: {
+    TO_TEXT_SUCCESS: 'Chuyển đổi âm thanh thành văn bản thành công',
+    LANGUAGES_SUCCESS: 'Lấy danh sách ngôn ngữ thành công',
+    VOICES_SUCCESS: 'Lấy danh sách voice models tiếng Nhật thành công',
+    PREVIEW_SUCCESS: 'Tạo audio preview thành công',
+    AUDIO_REQUIRED: 'Không có file âm thanh được upload',
+    AUDIO_INVALID: 'File âm thanh không hợp lệ (rỗng, quá lớn hoặc quá ngắn)',
+    INVALID_ENCODING: 'Định dạng mã hóa không được hỗ trợ',
+    INVALID_LANGUAGE: 'Ngôn ngữ không được hỗ trợ',
+    INVALID_SAMPLE_RATE: 'Tần số lấy mẫu không được hỗ trợ',
+    INVALID_MODEL: 'Mô hình nhận dạng không được hỗ trợ',
+    INVALID_BOOLEAN: 'Giá trị phải là true hoặc false',
+    VOICE_NAME_INVALID: 'Tên giọng đọc không hợp lệ',
+    SAMPLE_TEXT_INVALID: 'Câu mẫu phải có từ 1 đến 200 ký tự',
+    NO_SPEECH_RESULTS: 'Không nhận dạng được giọng nói trong file âm thanh',
+    PROVIDER_FAILED: 'Dịch vụ giọng nói đang gặp lỗi, vui lòng thử lại'
   }
 }

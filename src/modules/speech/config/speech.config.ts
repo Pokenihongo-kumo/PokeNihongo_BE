@@ -79,20 +79,12 @@ export const SPEECH_CONFIG = {
   // Error messages
   ERROR_MESSAGES: {
     INVALID_CREDENTIALS: 'Google Cloud credentials không hợp lệ',
-    MISSING_AUDIO_FILE: 'Không có file âm thanh được upload',
-    INVALID_AUDIO_FORMAT: 'Định dạng file âm thanh không hợp lệ',
     FILE_TOO_LARGE: 'File âm thanh quá lớn (tối đa 10MB)',
     NO_SPEECH_RESULTS: 'Không tìm thấy kết quả nhận dạng giọng nói',
     SPEECH_RECOGNITION_FAILED: 'Nhận dạng giọng nói thất bại',
     UNSUPPORTED_LANGUAGE: 'Ngôn ngữ không được hỗ trợ',
     UNSUPPORTED_ENCODING: 'Định dạng mã hóa không được hỗ trợ',
     UNSUPPORTED_MODEL: 'Mô hình không được hỗ trợ'
-  },
-
-  // Success messages
-  SUCCESS_MESSAGES: {
-    SPEECH_TO_TEXT_SUCCESS: 'Chuyển đổi âm thanh thành văn bản thành công',
-    LANGUAGES_RETRIEVED_SUCCESS: 'Lấy danh sách ngôn ngữ thành công'
   }
 }
 

@@ -31,8 +31,6 @@ export const ReviewActionBodySchema = z.object({
 
 export type ReviewActionBody = z.infer<typeof ReviewActionBodySchema>
 
-export class ReviewActionBodyDTO extends createZodDto(ReviewActionBodySchema) {}
-
 export const ListSrsQuerySchema = z.object({
   type: SrsContentTypeEnum.optional(),
   // A query value is a string: z.boolean() refused "true" and "false"
