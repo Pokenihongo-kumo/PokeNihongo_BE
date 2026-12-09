@@ -18,7 +18,7 @@ import {
   UpdateShopItemResDTO,
   UpdateWithListItemBodyDTO,
   UpdateWithListItemResDTO
-} from './dto/shop-item.dto'
+} from './dto/shop-item.zod-dto'
 import { ShopItemService } from './shop-item.service'
 
 @Controller('shop-item')

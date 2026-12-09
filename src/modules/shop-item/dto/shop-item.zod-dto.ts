@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { PokemonSchema } from '@/modules/pokemon/entities/pokemon.entity'
@@ -17,15 +18,31 @@ export const CreateShopItemBodySchema = ShopItemSchema.pick({
 
 export type CreateShopItemBody = z.infer<typeof CreateShopItemBodySchema>
 
+export class CreateShopItemBodyDTO extends createZodDto(CreateShopItemBodySchema) {}
+
 export const CreateWithListItemBodySchema = z.object({
   items: z.array(CreateShopItemBodySchema).min(1, 'At least one item is required')
 })
 
 export type CreateWithListItemBody = z.infer<typeof CreateWithListItemBodySchema>
 
+export class CreateWithListItemBodyDTO extends createZodDto(
+  CreateWithListItemBodySchema
+) {}
+
 export const CreateShopItemResSchema = resSchema(ShopItemSchema)
 
+// Response DTOs
+
+export type CreateShopItemRes = z.infer<typeof CreateShopItemResSchema>
+
+export class CreateShopItemResDTO extends createZodDto(CreateShopItemResSchema) {}
+
 export const CreateWithListItemResSchema = resSchema(z.array(ShopItemSchema))
+
+export type CreateWithListItemRes = z.infer<typeof CreateWithListItemResSchema>
+
+export class CreateWithListItemResDTO extends createZodDto(CreateWithListItemResSchema) {}
 
 // Update Schema
 
@@ -37,7 +54,13 @@ export const UpdateShopItemBodySchema = CreateShopItemBodySchema.extend({
 
 export type UpdateShopItemBody = z.infer<typeof UpdateShopItemBodySchema>
 
+export class UpdateShopItemBodyDTO extends createZodDto(UpdateShopItemBodySchema) {}
+
 export const UpdateShopItemResSchema = CreateShopItemResSchema
+
+export type UpdateShopItemRes = z.infer<typeof UpdateShopItemResSchema>
+
+export class UpdateShopItemResDTO extends createZodDto(UpdateShopItemResSchema) {}
 
 export const UpdateShopItemWithIdSchema = z
   .object({
@@ -57,7 +80,15 @@ export const UpdateWithListItemBodySchema = z.object({
 
 export type UpdateWithListItemBody = z.infer<typeof UpdateWithListItemBodySchema>
 
+export class UpdateWithListItemBodyDTO extends createZodDto(
+  UpdateWithListItemBodySchema
+) {}
+
 export const UpdateWithListItemResSchema = resSchema(z.array(ShopItemSchema))
+
+export type UpdateWithListItemRes = z.infer<typeof UpdateWithListItemResSchema>
+
+export class UpdateWithListItemResDTO extends createZodDto(UpdateWithListItemResSchema) {}
 
 export const GetRamdomAmountShopItemBodySchema = z
   .object({
@@ -69,6 +100,10 @@ export const GetRamdomAmountShopItemBodySchema = z
 export type GetRamdomAmountShopItemBody = z.infer<
   typeof GetRamdomAmountShopItemBodySchema
 >
+
+export class GetRamdomAmountShopItemBodyDTO extends createZodDto(
+  GetRamdomAmountShopItemBodySchema
+) {}
 
 export const GetRandomShopItemResSchema = resSchema(
   z.array(
@@ -86,10 +121,22 @@ export const GetRandomShopItemResSchema = resSchema(
   )
 )
 
+export type GetRandomShopItemRes = z.infer<typeof GetRandomShopItemResSchema>
+
+export class GetRandomShopItemResDTO extends createZodDto(GetRandomShopItemResSchema) {}
+
 // Query Schema
 
 export const GetShopItemParamsSchema = z.object({
   shopItemId: checkIdSchema(ENTITY_MESSAGE.INVALID_ID)
 })
 
+export type GetShopItemParams = z.infer<typeof GetShopItemParamsSchema>
+
+export class GetShopItemParamsDTO extends createZodDto(GetShopItemParamsSchema) {}
+
 export const GetShopItemDetailResSchema = resSchema(GetShopItemDetailSchema)
+
+export type GetShopItemDetailRes = z.infer<typeof GetShopItemDetailResSchema>
+
+export class GetShopItemDetailResDTO extends createZodDto(GetShopItemDetailResSchema) {}

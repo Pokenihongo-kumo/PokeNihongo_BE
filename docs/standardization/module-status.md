@@ -4,10 +4,10 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 
 ## 1. Tổng quan
 
-- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 698 file code (không tính spec), 109383 dòng.
+- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 664 file code (không tính spec), 108594 dòng.
 - Bucket ngoài modules: `app.module.ts`, `common`, `config`, `cronjobs`, `i18n`, `infrastructure`, `main.ts`, `shared`, `websockets`.
 - Trạng thái: inventoried 85/85 · contract-covered 69 (+1 module không có route) · standardized 50 (+21 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 58.
-- Tín hiệu toàn modules: `console.*` 0, `any` 1131, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
+- Tín hiệu toàn modules: `console.*` 0, `any` 1129, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
 
 ## 2. Quy tắc trạng thái
 
@@ -50,7 +50,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | answer | 6 | 6 | 2 | 1 | answer.service.ts (591) | 1 | ✓ | ngoại lệ | không cần | ✓ |  |
 | exercises | 7 | 6 +1 msg/204 | 1 | 2 | exercises.service.ts (258) | 0 | ✓ | ✓ | không cần | ✓ |  |
 | flashcard | 14 | 14 | 0 | 1 | flashcard.service.ts (857) | 15 | ✓ | ✓ | không cần | ✓ |  |
-| kanji | 11 | 7 +1 msg/204 | 2 | 3 | kanji-import.service.ts (417) | 20 | ✓ | ✗ | ✓ X5 | ✗ | serializer thiếu 3 |
+| kanji | 11 | 7 +1 msg/204 | 2 | 3 | kanji-import.service.ts (417) | 18 | ✓ | ✗ | ✓ X5 | ✗ | serializer thiếu 3 |
 | lesson | 7 | 7 | 1 | 3 | dto/lesson.dto.ts (288) | 0 | ✓ | ✓ | không cần | ✓ |  |
 | lesson-content | 6 | 2 | 0 | 0 | lesson-content.service.ts (828) | 1 | ✗ | ✗ | không cần | ✗ | serializer thiếu 4 |
 | question-bank | 7 | 6 +1 @Res | 1 | 2 | question-bank.repo.ts (497) | 5 | ✓ | ngoại lệ | không cần | ✓ |  |
@@ -139,7 +139,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | Bucket | File | Dòng | File lớn nhất (dòng) | console | any | eslint-disable | Mục arch:deps |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | app.module.ts | 1 | 229 | src/app.module.ts (229) | 0 | 0 | 0 | 0 |
-| common | 47 | 1778 | src/common/constants/promt.constant.ts (229) | 0 | 14 | 0 | 0 |
+| common | 49 | 1862 | src/common/constants/promt.constant.ts (229) | 0 | 14 | 0 | 1 |
 | config | 2 | 179 | src/config/env.config.ts (135) | 0 | 0 | 0 | 0 |
 | cronjobs | 3 | 1024 | src/cronjobs/handle-leaderboard-season.cronjob.ts (492) | 0 | 9 | 0 | 0 |
 | i18n | 9 | 6225 | src/i18n/message-keys.ts (1531) | 0 | 1 | 0 | 0 |

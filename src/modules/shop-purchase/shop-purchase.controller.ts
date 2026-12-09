@@ -13,7 +13,7 @@ import {
   GetShopPurchaseParamsDTO,
   UpdateShopPurchaseBodyDTO,
   UpdateShopPurchaseResDTO
-} from './dto/shop-purchase.dto'
+} from './dto/shop-purchase.zod-dto'
 import { ShopPurchaseService } from './shop-purchase.service'
 
 @Controller('shop-purchase')

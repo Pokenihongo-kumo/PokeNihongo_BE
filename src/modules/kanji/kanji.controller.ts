@@ -1,38 +1,21 @@
-import { KanjiStatsResDTO } from './dto/kanji.zod-dto'
-import { msg, ResponseMessage } from '@/i18n/response-message'
-import { KanjiMessage as M } from '@/i18n/message-keys'
-import { ActiveUser } from '@/common/decorators/active-user.decorator'
-import { UploadedFile, UseInterceptors } from '@nestjs/common'
-import { FileInterceptor } from '@nestjs/platform-express'
-import { ApiConsumes } from '@nestjs/swagger'
 import {
+  KanjiStatsResDTO,
   GetKanjiByIdParamsDTO,
   GetKanjiListQueryDTO,
   KanjiResDTO,
   KanjiListResDTO,
-  KanjiManagementListResDTO
-} from './dto/zod/kanji.zod-dto'
-import { KanjiWithMeaningsResponseSwaggerDTO } from './dto/kanji-with-meanings.dto'
-import {
+  KanjiManagementListResDTO,
   CreateKanjiWithMeaningsBodyDTO,
-  KanjiWithMeaningsResDTO
-} from './dto/zod/kanji-with-meanings.zod-dto'
-import {
-  UpdateKanjiWithMeaningsSwaggerDTO,
-  UpdateKanjiWithMeaningsResponseSwaggerDTO
-} from './dto/update-kanji-with-meanings.dto'
-import {
+  KanjiWithMeaningsResDTO,
   UpdateKanjiWithMeaningsBodyDTO,
   UpdateKanjiWithMeaningsResDTO
-} from './dto/zod/update-kanji.zod-dto'
+} from './dto/kanji.zod-dto'
+import { msg, ResponseMessage } from '@/i18n/response-message'
+import { KanjiMessage as M } from '@/i18n/message-keys'
+import { ActiveUser } from '@/common/decorators/active-user.decorator'
 import {
-  KanjiSwaggerResponseDTO,
-  KanjiListSwaggerResponseDTO,
-  GetKanjiListQuerySwaggerDTO,
-  ImportKanjiSwaggerDTO
-} from './dto/kanji.dto'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
-import {
+  UploadedFile,
+  UseInterceptors,
   Body,
   Controller,
   Delete,
@@ -44,7 +27,9 @@ import {
   Put,
   Query
 } from '@nestjs/common'
+import { FileInterceptor } from '@nestjs/platform-express'
 import {
+  ApiConsumes,
   ApiBearerAuth,
   ApiBody,
   ApiOperation,
@@ -53,6 +38,16 @@ import {
   ApiResponse,
   ApiTags
 } from '@nestjs/swagger'
+import {
+  KanjiWithMeaningsResponseSwaggerDTO,
+  UpdateKanjiWithMeaningsSwaggerDTO,
+  UpdateKanjiWithMeaningsResponseSwaggerDTO,
+  KanjiSwaggerResponseDTO,
+  KanjiListSwaggerResponseDTO,
+  GetKanjiListQuerySwaggerDTO,
+  ImportKanjiSwaggerDTO
+} from './dto/kanji.dto'
+import { MessageResDTO } from '@/shared/dtos/response.dto'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { KanjiService } from './kanji.service'
 

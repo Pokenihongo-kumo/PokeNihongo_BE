@@ -12,7 +12,7 @@ import {
   GetGachaItemRateParamsDTO,
   UpdateGachaItemRateBodyDTO,
   UpdateGachaItemRateResDTO
-} from './dto/gacha-item-rate.dto'
+} from './dto/gacha-item-rate.zod-dto'
 import { GachaItemRateService } from './gacha-item-rate.service'
 
 @Controller('gacha-item-rate')

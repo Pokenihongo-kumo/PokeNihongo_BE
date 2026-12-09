@@ -1,10 +1,12 @@
+import {
+  LessonContentWithRelationsSchema,
+  GroupedLessonContentSchema
+} from '../entities/lesson-content.entity'
 import { LessonContentSortField, SortOrder } from '@/common/enum/enum'
-
 import { resSchema } from '@/shared/utils/res-schema'
 import { LessonContentsType as PrismaLessonContentType } from '@prisma/client'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
-import { GroupedLessonContentSchema } from '../entities/lesson-content.entity'
 
 // Request/Response Types
 
@@ -56,3 +58,18 @@ export const LessonContentFullResSchema = resSchema(GroupedLessonContentSchema).
 export type LessonContentFullRes = z.infer<typeof LessonContentFullResSchema>
 
 export class LessonContentFullResDTO extends createZodDto(LessonContentFullResSchema) {}
+
+export const LessonContentListResponseSchema = z.object({
+  data: z.array(LessonContentWithRelationsSchema),
+  page: z.number(),
+  limit: z.number(),
+  total: z.number(),
+  totalPages: z.number(),
+  message: z.string()
+})
+
+export type LessonContentListResponse = z.infer<typeof LessonContentListResponseSchema>
+
+export class LessonContentListResponseDTO extends createZodDto(
+  LessonContentListResponseSchema
+) {}

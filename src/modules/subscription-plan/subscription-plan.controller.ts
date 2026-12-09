@@ -14,7 +14,7 @@ import {
   GetSubscriptionPlanParamsDTO,
   UpdateSubscriptionPlanBodyDTO,
   UpdateSubscriptionPlanResDTO
-} from './dto/subscription-plan.dto'
+} from './dto/subscription-plan.zod-dto'
 import { SubscriptionPlanService } from './subscription-plan.service'
 
 @Controller('subscription-plan')

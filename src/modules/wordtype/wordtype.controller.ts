@@ -1,5 +1,10 @@
-import { WordTypeStatsResDTO } from './dto/wordtype.zod-dto'
+import { ApiErrors } from '@/common/decorators/api-errors.decorator'
+import { ApiParamsOf, ApiQueryOf } from '@/common/decorators/api-zod-params.decorator'
+import { AuthenticationGuard } from '@/common/guards/authentication.guard'
+import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
+import { WordTypeMessage } from '@/i18n/message-keys'
 import { ResponseMessage } from '@/i18n/response-message'
+import { MessageResDTO } from '@/shared/dtos/response.dto'
 import {
   Body,
   Controller,
@@ -12,51 +17,41 @@ import {
   UseGuards
 } from '@nestjs/common'
 import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
   ApiBearerAuth,
-  ApiBody,
-  ApiParam,
-  ApiQuery
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags
 } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
-import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
-import { WordTypeMessage } from '@/i18n/message-keys'
-import { WordTypeService } from './wordtype.service'
 import {
   CreateWordTypeBodyDTO,
-  UpdateWordTypeBodyDTO,
-  WordTypeResDTO,
-  GetWordTypeListQueryDTO,
   GetWordTypeByIdParamsDTO,
-  CreateWordTypeSwaggerDTO,
-  UpdateWordTypeSwaggerDTO,
-  WordTypeSwaggerResponseDTO,
-  WordTypeListSwaggerResponseDTO,
-  GetWordTypeListQuerySwaggerDTO,
-  WordTypeListResDTO
-} from './dto/wordtype.dto'
-import { AuthenticationGuard } from '@/common/guards/authentication.guard'
-import { PaginationResponseSchema } from '@/shared/models/response.model'
+  GetWordTypeListQueryDTO,
+  UpdateWordTypeBodyDTO,
+  WordTypeListResDTO,
+  WordTypeResDTO,
+  WordTypeStatsResDTO
+} from './dto/wordtype.zod-dto'
+import { WordTypeService } from './wordtype.service'
 
+// Swagger: bodies, queries, params and success bodies come from the Zod DTOs;
+// errors are listed with @ApiErrors (backend-convention section 2)
 @ApiTags('WordType')
+@ApiBearerAuth()
+@ApiErrors(401, 403)
 @Controller('wordtype')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class WordTypeController {
   // The service returns the word types; the message is the HTTP layer's
   // (statusCode is set by TransformInterceptor from the HTTP status)
   constructor(private readonly wordTypeService: WordTypeService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Lấy danh sách loại từ với phân trang và tìm kiếm' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách loại từ thành công',
-    type: WordTypeListSwaggerResponseDTO
-  })
-  @ApiQuery({ type: GetWordTypeListQuerySwaggerDTO })
+  @ApiOperation({ summary: 'Danh sách loại từ (tên đã dịch), phân trang' })
+  @ApiQueryOf(GetWordTypeListQueryDTO)
+  @ApiOkResponse({ type: WordTypeListResDTO })
+  @ApiErrors(422)
   @ZodSerializerDto(WordTypeListResDTO)
   @ResponseMessage(WordTypeMessage.GET_LIST_SUCCESS)
   async findAll(@Query() query: GetWordTypeListQueryDTO, @I18nLang() lang: string) {
@@ -64,43 +59,18 @@ export class WordTypeController {
   }
 
   @Get('stats')
-  @ApiOperation({
-    summary: 'Lấy thống kê loại từ',
-    description: 'Lấy thống kê tổng quan về loại từ'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thống kê thành công'
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Không có quyền truy cập'
-  })
-  @ResponseMessage(WordTypeMessage.GET_STATS_SUCCESS)
+  @ApiOperation({ summary: 'Thống kê loại từ' })
+  @ApiOkResponse({ type: WordTypeStatsResDTO })
   @ZodSerializerDto(WordTypeStatsResDTO)
+  @ResponseMessage(WordTypeMessage.GET_STATS_SUCCESS)
   async getStats() {
     return this.wordTypeService.getStats()
   }
 
   @Get('name-key/:nameKey')
-  @ApiOperation({
-    summary: 'Lấy loại từ theo nameKey',
-    description: 'Lấy loại từ theo nameKey cụ thể'
-  })
-  @ApiParam({
-    name: 'nameKey',
-    description: 'Name key của loại từ',
-    example: 'wordtype.noun.name'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy loại từ theo nameKey thành công',
-    type: WordTypeSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Không có quyền truy cập'
-  })
+  @ApiOperation({ summary: 'Loại từ theo nameKey (ví dụ wordtype.noun.name)' })
+  @ApiOkResponse({ type: WordTypeResDTO })
+  @ApiErrors(404)
   @ZodSerializerDto(WordTypeResDTO)
   @ResponseMessage(WordTypeMessage.GET_SUCCESS)
   async findByNameKey(@Param('nameKey') nameKey: string) {
@@ -108,28 +78,10 @@ export class WordTypeController {
   }
 
   @Get(':id')
-  @ApiOperation({
-    summary: 'Lấy loại từ theo ID',
-    description: 'Lấy thông tin chi tiết của một loại từ'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của loại từ',
-    example: 1
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy loại từ thành công',
-    type: WordTypeSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Loại từ không tồn tại'
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Không có quyền truy cập'
-  })
+  @ApiOperation({ summary: 'Loại từ theo ID' })
+  @ApiParamsOf(GetWordTypeByIdParamsDTO)
+  @ApiOkResponse({ type: WordTypeResDTO })
+  @ApiErrors(404, 422)
   @ZodSerializerDto(WordTypeResDTO)
   @ResponseMessage(WordTypeMessage.GET_SUCCESS)
   async findById(@Param() params: GetWordTypeByIdParamsDTO) {
@@ -137,31 +89,9 @@ export class WordTypeController {
   }
 
   @Post()
-  @ApiOperation({
-    summary: 'Tạo loại từ mới',
-    description: 'Tạo một loại từ mới trong hệ thống'
-  })
-  @ApiBody({
-    type: CreateWordTypeSwaggerDTO,
-    description: 'Dữ liệu loại từ mới'
-  })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo loại từ thành công',
-    type: WordTypeSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Dữ liệu loại từ không hợp lệ'
-  })
-  @ApiResponse({
-    status: 409,
-    description: 'Loại từ với nameKey này đã tồn tại'
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Không có quyền truy cập'
-  })
+  @ApiOperation({ summary: 'Tạo loại từ' })
+  @ApiCreatedResponse({ type: WordTypeResDTO })
+  @ApiErrors(409, 422)
   @ZodSerializerDto(WordTypeResDTO)
   @ResponseMessage(WordTypeMessage.CREATE_SUCCESS)
   async create(@Body() body: CreateWordTypeBodyDTO) {
@@ -169,40 +99,10 @@ export class WordTypeController {
   }
 
   @Put(':id')
-  @ApiOperation({
-    summary: 'Cập nhật loại từ',
-    description: 'Cập nhật thông tin của một loại từ'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của loại từ',
-    example: 1
-  })
-  @ApiBody({
-    type: UpdateWordTypeSwaggerDTO,
-    description: 'Dữ liệu cập nhật loại từ'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật loại từ thành công',
-    type: WordTypeSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Dữ liệu loại từ không hợp lệ'
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Loại từ không tồn tại'
-  })
-  @ApiResponse({
-    status: 409,
-    description: 'Loại từ với nameKey này đã tồn tại'
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Không có quyền truy cập'
-  })
+  @ApiOperation({ summary: 'Cập nhật loại từ' })
+  @ApiParamsOf(GetWordTypeByIdParamsDTO)
+  @ApiOkResponse({ type: WordTypeResDTO })
+  @ApiErrors(404, 409, 422)
   @ZodSerializerDto(WordTypeResDTO)
   @ResponseMessage(WordTypeMessage.UPDATE_SUCCESS)
   async update(
@@ -213,45 +113,18 @@ export class WordTypeController {
   }
 
   @Delete(':id')
-  @ApiOperation({
-    summary: 'Xóa loại từ',
-    description: 'Xóa một loại từ khỏi hệ thống'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của loại từ',
-    example: 1
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa loại từ thành công'
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Loại từ không tồn tại'
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Không có quyền truy cập'
-  })
+  @ApiOperation({ summary: 'Xóa loại từ' })
+  @ApiParamsOf(GetWordTypeByIdParamsDTO)
+  @ApiOkResponse({ type: MessageResDTO })
+  @ApiErrors(404, 422)
   @ResponseMessage(WordTypeMessage.DELETE_SUCCESS)
   async delete(@Param() params: GetWordTypeByIdParamsDTO) {
     await this.wordTypeService.delete(params.id)
   }
 
   @Post('seed-defaults')
-  @ApiOperation({
-    summary: 'Tạo loại từ mặc định',
-    description: 'Tạo các loại từ mặc định nếu chưa có'
-  })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo loại từ mặc định thành công'
-  })
-  @ApiResponse({
-    status: 401,
-    description: 'Không có quyền truy cập'
-  })
+  @ApiOperation({ summary: 'Tạo các loại từ mặc định còn thiếu' })
+  @ApiCreatedResponse({ type: MessageResDTO })
   @ResponseMessage(WordTypeMessage.CREATE_DEFAULT_SUCCESS)
   async createDefaultWordTypes() {
     await this.wordTypeService.createDefaultWordTypes()

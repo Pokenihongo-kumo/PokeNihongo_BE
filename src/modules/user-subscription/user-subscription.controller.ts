@@ -13,7 +13,7 @@ import {
   GetUserSubscriptionParamsDTO,
   UpdateUserSubscriptionBodyDTO,
   UpdateUserSubscriptionResDTO
-} from './dto/user-subscription.dto'
+} from './dto/user-subscription.zod-dto'
 import { UserSubscriptionService } from './user-subscription.service'
 
 @Controller('user-subscription')

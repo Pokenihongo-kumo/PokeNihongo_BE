@@ -11,7 +11,7 @@ import {
   GetUserSeasonHistoryParamsDTO,
   UpdateUserSeasonHistoryBodyDTO,
   UpdateUserSeasonHistoryResDTO
-} from './dto/user-season-history.dto'
+} from './dto/user-season-history.zod-dto'
 import { UserSeasonHistoryService } from './user-season-history.service'
 
 @Controller('user-season-history')

@@ -10,7 +10,7 @@ import {
   GetInvoiceParamsDTO,
   UpdateInvoiceBodyDTO,
   UpdateInvoiceResDTO
-} from './dto/invoice.dto'
+} from './dto/invoice.zod-dto'
 import { InvoiceService } from './invoice.service'
 
 @Controller('invoice')

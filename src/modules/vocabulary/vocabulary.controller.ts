@@ -19,7 +19,10 @@ import {
   VocabularySearchResDTO,
   VocabularyDetailResDTO,
   VocabularySearchHistoryQueryDTO,
-  VocabularySearchHistoryResDTO
+  VocabularySearchHistoryResDTO,
+  AddMeaningToVocabularyDTO,
+  CreateVocabularyFullMultipartDTO,
+  CreateVocabularyFullResponseDTO
 } from '@/modules/vocabulary/dto/vocabulary.zod-dto'
 import { VocabularyNotFoundException } from '@/modules/vocabulary/dto/vocabulary.error'
 import {
@@ -34,18 +37,11 @@ import {
   VocabularySearchResponseSwaggerDTO,
   VocabularyDetailResponseSwaggerDTO,
   VocabularySearchHistoryQuerySwaggerDTO,
-  VocabularySearchHistoryResponseSwaggerDTO
-} from '@/modules/vocabulary/dto/vocabulary.dto'
-import {
-  AddMeaningToVocabularyDTO,
-  AddMeaningSwaggerDTO
-} from '@/modules/vocabulary/dto/add-meaning.dto'
-import {
-  CreateVocabularyFullMultipartDTO,
+  VocabularySearchHistoryResponseSwaggerDTO,
+  AddMeaningSwaggerDTO,
   CreateVocabularyFullMultipartSwaggerDTO,
-  CreateVocabularyFullResponseSwaggerDTO,
-  CreateVocabularyFullResponseDTO
-} from '@/modules/vocabulary/dto/create-vocabulary-full.dto'
+  CreateVocabularyFullResponseSwaggerDTO
+} from '@/modules/vocabulary/dto/vocabulary.dto'
 import { MessageResDTO } from '@/shared/dtos/response.dto'
 import {
   Body,

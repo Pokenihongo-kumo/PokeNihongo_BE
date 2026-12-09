@@ -25,17 +25,9 @@ const isJapaneseText = (text: string): boolean => {
   return hasJapanese
 }
 
-const isHiraganaText = (text: string): boolean => {
-  // Hiragana contains only Hiragana characters and some punctuation
-  const hiraganaRegex = /^[\u3040-\u309F\s\-\.\,\!\?\'\"]+$/
-  return hiraganaRegex.test(text)
-}
-
 // Custom error messages
 const JAPANESE_TEXT_ERROR =
   'Phải là văn bản tiếng Nhật thuần túy (CHỈ chứa Hiragana, Katakana, hoặc Kanji - không cho phép số hoặc ký tự Latin)'
-const HIRAGANA_TEXT_ERROR =
-  'Phải là cách đọc Hiragana (chỉ chứa ký tự Hiragana và dấu câu cơ bản)'
 
 // WordType schema for nested relation
 export const WordTypeSchema = z.object({
@@ -66,16 +58,7 @@ export const VocabularySchema = z.object({
   updatedAt: z.date()
 })
 
-// Statistics Schema
-export const VocabularyStatisticsSchema = z.object({
-  totalVocabulary: z.number(),
-  totalKanji: z.number(),
-  vocabularyN5: z.number(),
-  vocabularyN4: z.number(),
-  vocabularyN3: z.number(),
-  vocabularyN2: z.number(),
-  vocabularyN1: z.number()
-})
+export type Vocabulary = z.infer<typeof VocabularySchema>
 
 // Search Schema
 export const VocabularySearchItemSchema = z.object({
@@ -84,35 +67,3 @@ export const VocabularySearchItemSchema = z.object({
   reading: z.string(),
   meaning: z.string()
 })
-
-// Detail Schema (for search/:id)
-export const VocabularyMeaningDetailSchema = z.object({
-  id: z.number(),
-  meaning: z.string(),
-  exampleSentenceJp: z.string().nullable(),
-  exampleSentence: z.string().nullable(),
-  wordType: z.any().nullable().optional()
-})
-
-export const VocabularyDetailSchema = z.object({
-  id: z.number(),
-  wordJp: z.string(),
-  reading: z.string(),
-  audioUrl: z.string().nullable(),
-  imageUrl: z.string().nullable(),
-  levelN: z.number().nullable(),
-  wordType: z.string().nullable(),
-  kanjiMeaning: z.string(),
-  meanings: z.array(VocabularyMeaningDetailSchema),
-  relatedWords: z.array(VocabularySearchItemSchema)
-})
-
-// Search History Schema
-export const VocabularySearchHistoryItemSchema = z.object({
-  id: z.number(),
-  searchKeyword: z.string(),
-  createdAt: z.date()
-})
-
-// Types
-export type Vocabulary = z.infer<typeof VocabularySchema>

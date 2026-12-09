@@ -11,7 +11,7 @@ import {
   GetGachaPurchaseDetailResDTO,
   GetGachaPurchaseListResDTO,
   GetGachaPurchaseParamsDTO
-} from './dto/gacha-purchase.dto'
+} from './dto/gacha-purchase.zod-dto'
 import { GachaPurchaseService } from './gacha-purchase.service'
 
 @Controller('gacha-purchase')
