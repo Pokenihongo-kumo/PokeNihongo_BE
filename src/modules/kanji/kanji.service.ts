@@ -5,15 +5,17 @@ import { KanjiReadingService } from '@/modules/kanji-reading/kanji-reading.servi
 import { isUniqueConstraintPrismaError } from '@/shared/utils/prisma-errors'
 import { HttpException, Injectable, Logger } from '@nestjs/common'
 import * as XLSX from 'xlsx'
-import { CreateKanjiWithMeaningsBody } from './dto/kanji-with-meanings.dto'
+import {
+  CreateKanjiWithMeaningsBody,
+  GetKanjiListQuery,
+  UpdateKanjiWithMeaningsBody
+} from './dto/kanji.zod-dto'
 import {
   InvalidKanjiDataException,
   KanjiAlreadyExistsException,
   KanjiCharacterInvalidException,
   KanjiNotFoundException
 } from './dto/kanji.error'
-import { GetKanjiListQuery } from './dto/kanji.zod-dto'
-import { UpdateKanjiWithMeaningsBody } from './dto/update-kanji-with-meanings.dto'
 import { KanjiImportService } from './kanji-import.service'
 import { KanjiRepo } from './kanji.repo'
 
