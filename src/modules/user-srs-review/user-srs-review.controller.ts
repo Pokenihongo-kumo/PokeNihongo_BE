@@ -12,7 +12,6 @@ import {
   HttpCode,
   HttpStatus
 } from '@nestjs/common'
-import { ApiBearerAuth, ApiOperation, ApiParam, ApiQuery, ApiTags } from '@nestjs/swagger'
 import { SrsReviewService } from './user-srs-review.service'
 import { ActiveUser } from '@/common/decorators/active-user.decorator'
 import {
@@ -25,26 +24,13 @@ import {
   SrsReviewDetailResDTO,
   SrsReviewResDTO
 } from './dto/user-srs-review.zod-dto'
-import { ApiBody, ApiResponse } from '@nestjs/swagger'
-import {
-  ListSrsQuerySwaggerDTO,
-  ListSrsTodayQuerySwaggerDTO,
-  ReviewActionSwaggerDTO,
-  SrsReviewSwaggerDTO,
-  UpsertSrsReviewSwaggerDTO
-} from './dto/user-srs-review.dto'
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
 
-@ApiTags('User SRS Review')
-@ApiBearerAuth()
 @Controller('user-srs-review')
 export class SrsReviewController {
   constructor(private readonly srsService: SrsReviewService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Danh sách SRS của user' })
-  @ApiQuery({ type: ListSrsQuerySwaggerDTO })
-  @ApiResponse({ status: 200, type: SrsReviewSwaggerDTO, isArray: true })
   // The service answers the whole envelope (this used to wrap it in a second
   // one with message 'GET_SUCCESS')
   @ResponseMessage(M.GET_LIST_SUCCESS)
@@ -54,9 +40,6 @@ export class SrsReviewController {
   }
 
   @Get('my')
-  @ApiOperation({ summary: 'Danh sách SRS cần ôn trong ngày của user' })
-  @ApiQuery({ type: ListSrsTodayQuerySwaggerDTO })
-  @ApiResponse({ status: 200, type: SrsReviewSwaggerDTO, isArray: true })
   @ResponseMessage(M.GET_LIST_SUCCESS)
   @ZodSerializerDto(SrsReviewTodayResDTO)
   async listMyToday(
@@ -68,7 +51,6 @@ export class SrsReviewController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Lấy SRS theo contentType + contentId' })
   @ResponseMessage(M.GET_SUCCESS)
   @ZodSerializerDto(SrsReviewDetailResDTO)
   async getOne(
@@ -81,9 +63,6 @@ export class SrsReviewController {
 
   @Post('upsert')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Tạo hoặc cập nhật SRS cho 1 nội dung' })
-  @ApiBody({ type: UpsertSrsReviewSwaggerDTO })
-  @ApiResponse({ status: 200, type: SrsReviewSwaggerDTO })
   @ResponseMessage(M.UPSERT_SUCCESS)
   @ZodSerializerDto(SrsReviewResDTO)
   async upsert(
@@ -94,9 +73,6 @@ export class SrsReviewController {
   }
 
   @Patch(':id/read')
-  @ApiOperation({ summary: 'Đánh dấu đã đọc SRS review (theo id)' })
-  @ApiParam({ name: 'id', description: 'ID của SRS review', example: 1 })
-  @ApiResponse({ status: 200, type: SrsReviewSwaggerDTO })
   @ResponseMessage(M.UPDATE_SUCCESS)
   @ZodSerializerDto(SrsReviewResDTO)
   async markRead(

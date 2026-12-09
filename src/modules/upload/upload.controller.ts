@@ -13,13 +13,6 @@ import {
   Logger
 } from '@nestjs/common'
 import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiConsumes,
-  ApiOperation,
-  ApiResponse
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CloudinaryAudioMulterConfig,
@@ -30,20 +23,12 @@ import {
 } from './cloudinary/multer.config'
 import {
   GenerateUploadUrlBodyDTO,
-  GenerateUploadUrlResponseDTO,
-  GenerateUploadUrlSwaggerDTO
+  GenerateUploadUrlResponseDTO
 } from './dto/upload-presigned.dto'
-import {
-  UploadFileBodyDTO,
-  UploadFileResponseDTO,
-  UploadFileSwaggerDTO
-} from './dto/upload-zod.dto'
-import { UploadImageDTO, UploadImageResponseDTO } from './dto/upload.dto'
+import { UploadFileBodyDTO, UploadFileResponseDTO } from './dto/upload-zod.dto'
 import { UploadResult, UploadService } from './upload.service'
 
 @Controller('upload')
-@ApiBearerAuth('access-token')
-@ApiBearerAuth()
 @UseFilters(MulterExceptionFilter)
 export class UploadController {
   private readonly logger = new Logger(UploadController.name)
@@ -53,29 +38,6 @@ export class UploadController {
   @Post('generate-upload-url')
   @IsPublic()
   @ZodSerializerDto(GenerateUploadUrlResponseDTO)
-  @ApiOperation({ summary: 'Tạo pre-signed URL để upload file trực tiếp lên Cloudinary' })
-  @ApiBody({ type: GenerateUploadUrlSwaggerDTO })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo upload URL thành công',
-    type: GenerateUploadUrlResponseDTO
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Thông tin file không hợp lệ',
-    schema: {
-      type: 'object',
-      properties: {
-        statusCode: { type: 'number', example: 400 },
-        message: {
-          type: 'string',
-          example: 'File type "image" không khớp với MIME type "audio/mp3"'
-        },
-        error: { type: 'string', example: 'Bad Request' },
-        timestamp: { type: 'string', example: '2025-10-05T10:30:00.000Z' }
-      }
-    }
-  })
   async generateUploadUrl(
     @Body() body: GenerateUploadUrlBodyDTO
   ): Promise<GenerateUploadUrlResponseDTO> {
@@ -99,62 +61,12 @@ export class UploadController {
 
   @Post()
   @UseInterceptors(FileInterceptor('file'))
-  @ApiOperation({ summary: 'Upload file chung' })
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        file: {
-          type: 'string',
-          format: 'binary',
-          description: 'File to upload'
-        }
-      }
-    }
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Upload thành công',
-    schema: {
-      type: 'object',
-      properties: {
-        message: { type: 'string' },
-        url: { type: 'string' },
-        publicId: { type: 'string' }
-      }
-    }
-  })
   async uploadFile(@UploadedFile() file: Express.Multer.File): Promise<UploadResult> {
     return this.uploadService.uploadFile(file, 'uploads')
   }
 
   @Post('image')
   @UseInterceptors(FileInterceptor('image', CloudinaryImageUploadConfig))
-  @ApiOperation({ summary: 'Upload hình ảnh với folder tùy chọn' })
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({ type: UploadImageDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Upload hình ảnh thành công',
-    type: UploadImageResponseDTO
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'File không hợp lệ hoặc vượt quá giới hạn kích thước (3MB)',
-    schema: {
-      type: 'object',
-      properties: {
-        statusCode: { type: 'number', example: 400 },
-        message: {
-          type: 'string',
-          example: 'Chỉ chấp nhận file hình ảnh (JPEG, PNG, WEBP, GIF)'
-        },
-        error: { type: 'string', example: 'Bad Request' },
-        timestamp: { type: 'string', example: '2025-10-05T10:30:00.000Z' }
-      }
-    }
-  })
   async uploadImage(
     @UploadedFile() image: Express.Multer.File,
     @Body('folderName') folderName: string
@@ -199,32 +111,6 @@ export class UploadController {
   @IsPublic()
   @UseInterceptors(FileInterceptor('file', CloudinaryFlexibleUploadConfig))
   @ZodSerializerDto(UploadFileResponseDTO)
-  @ApiOperation({
-    summary: 'Upload file với type linh hoạt (image, audio, video, document)'
-  })
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({ type: UploadFileSwaggerDTO })
-  @ApiResponse({
-    status: 201,
-    description: 'Upload file thành công',
-    type: UploadFileResponseDTO
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'File không hợp lệ, type không đúng hoặc vượt quá giới hạn kích thước',
-    schema: {
-      type: 'object',
-      properties: {
-        statusCode: { type: 'number', example: 400 },
-        message: {
-          type: 'string',
-          example: 'Với type "image", chỉ chấp nhận file hình ảnh (JPEG, PNG, WEBP, GIF)'
-        },
-        error: { type: 'string', example: 'Bad Request' },
-        timestamp: { type: 'string', example: '2025-10-05T10:30:00.000Z' }
-      }
-    }
-  })
   async uploadFileFlexible(
     @UploadedFile() file: Express.Multer.File,
     @Body() body: UploadFileBodyDTO
@@ -333,32 +219,6 @@ export class UploadController {
 
   @Post('vocabulary/image')
   @UseInterceptors(FileInterceptor('image', CloudinaryImageMulterConfig))
-  @ApiOperation({ summary: 'Upload hình ảnh cho từ vựng' })
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        image: {
-          type: 'string',
-          format: 'binary',
-          description: 'Hình ảnh từ vựng (jpg, png, gif)'
-        }
-      }
-    }
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Upload hình ảnh thành công',
-    schema: {
-      type: 'object',
-      properties: {
-        message: { type: 'string' },
-        url: { type: 'string' },
-        publicId: { type: 'string' }
-      }
-    }
-  })
   async uploadVocabularyImage(
     @UploadedFile() image: Express.Multer.File
   ): Promise<UploadResult> {
@@ -372,32 +232,6 @@ export class UploadController {
 
   @Post('vocabulary/audio')
   @UseInterceptors(FileInterceptor('audio', CloudinaryAudioMulterConfig))
-  @ApiOperation({ summary: 'Upload âm thanh cho từ vựng' })
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        audio: {
-          type: 'string',
-          format: 'binary',
-          description: 'File âm thanh từ vựng (mp3, wav, ogg)'
-        }
-      }
-    }
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Upload âm thanh thành công',
-    schema: {
-      type: 'object',
-      properties: {
-        message: { type: 'string' },
-        url: { type: 'string' },
-        publicId: { type: 'string' }
-      }
-    }
-  })
   async uploadVocabularyAudio(
     @UploadedFile() audio: Express.Multer.File
   ): Promise<UploadResult> {
@@ -411,36 +245,6 @@ export class UploadController {
 
   @Post('vocabulary/files')
   @UseInterceptors(FilesInterceptor('files', 2, CloudinaryMultiMulterConfig))
-  @ApiOperation({ summary: 'Upload cả hình ảnh và âm thanh cho từ vựng' })
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        files: {
-          type: 'array',
-          items: {
-            type: 'string',
-            format: 'binary'
-          },
-          description: 'Files (hình ảnh và âm thanh)',
-          maxItems: 2
-        }
-      }
-    }
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Upload files thành công',
-    schema: {
-      type: 'object',
-      properties: {
-        message: { type: 'string' },
-        imageUrl: { type: 'string' },
-        audioUrl: { type: 'string' }
-      }
-    }
-  })
   async uploadVocabularyFiles(
     @UploadedFiles() files: Express.Multer.File[],
     @Body('oldImageUrl') oldImageUrl?: string,

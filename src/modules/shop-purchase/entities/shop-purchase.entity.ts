@@ -1,11 +1,6 @@
 import { ShopItemSchema } from '@/modules/shop-item/entities/shop-item.entity'
 import { WalletTransactionSchema } from '@/modules/wallet-transaction/entities/wallet-transaction.entity'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base ShopPurchase Schema
 export const ShopPurchaseSchema = z.object({

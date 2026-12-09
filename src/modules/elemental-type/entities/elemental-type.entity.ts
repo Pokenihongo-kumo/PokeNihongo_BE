@@ -1,10 +1,5 @@
 import { ElementalTypeMessage } from '@/i18n/message-keys'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Schema cho display_name JSON
 const DisplayNameSchema = z.object({

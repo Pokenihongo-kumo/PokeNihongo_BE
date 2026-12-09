@@ -14,16 +14,6 @@ import {
   UserExerciseAttemptLessonParamsDTO
 } from '@/modules/user-exercise-attempt/dto/user-exercise-attempt.zod-dto'
 import {
-  UserExerciseAttemptResponseSwaggerDTO,
-  UserExerciseAttemptListResponseSwaggerDTO,
-  GetUserExerciseAttemptListQuerySwaggerDTO,
-  CreateUserExerciseAttemptParamsSwaggerDTO,
-  UpdateUserExerciseAttemptSwaggerDTO,
-  ExerciseCompletionResponseSwaggerDTO,
-  LatestExerciseAttemptsByLessonResSwaggerDTO,
-  TimeSwaggerDTO
-} from '@/modules/user-exercise-attempt/dto/user-exercise-attempt.dto'
-import {
   Body,
   Controller,
   Delete,
@@ -35,14 +25,6 @@ import {
   Put,
   Query
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { UserExerciseAttemptService } from './user-exercise-attempt.service'
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
@@ -55,19 +37,11 @@ const COMPLETION_MESSAGE = {
   'some-incorrect': M.SOME_INCORRECT
 } as const
 
-@ApiTags('User Exercise Attempt')
 @Controller('user-exercise-attempt')
 export class UserExerciseAttemptController {
   constructor(private readonly userExerciseAttemptService: UserExerciseAttemptService) {}
 
   @Post(':exerciseId')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Tạo lần thử bài tập mới' })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo lần thử bài tập thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserExerciseAttemptResDTO)
   @ResponseMessage(M.CREATE_SUCCESS)
   async create(
@@ -78,14 +52,6 @@ export class UserExerciseAttemptController {
   }
 
   @Get()
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy danh sách lần thử bài tập với phân trang và lọc' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách lần thử bài tập thành công',
-    type: UserExerciseAttemptListResponseSwaggerDTO
-  })
-  @ApiQuery({ type: GetUserExerciseAttemptListQuerySwaggerDTO })
   @ZodSerializerDto(UserExerciseAttemptListResDTO)
   @ResponseMessage(M.GET_LIST_SUCCESS)
   async findAll(@Query() query: GetUserExerciseAttemptListQueryDTO) {
@@ -93,13 +59,6 @@ export class UserExerciseAttemptController {
   }
 
   @Get(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy thông tin lần thử bài tập theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thông tin lần thử bài tập thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserExerciseAttemptResDTO)
   @ResponseMessage(M.GET_SUCCESS)
   async findOne(@Param() { id }: GetUserExerciseAttemptByIdParamsDTO) {
@@ -107,14 +66,6 @@ export class UserExerciseAttemptController {
   }
 
   @Put(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Cập nhật lần thử bài tập theo ID' })
-  @ApiBody({ type: UpdateUserExerciseAttemptSwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật lần thử bài tập thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserExerciseAttemptResDTO)
   @ResponseMessage(M.UPDATE_SUCCESS)
   async update(
@@ -126,14 +77,7 @@ export class UserExerciseAttemptController {
   }
 
   @Delete(':id')
-  @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Xóa lần thử bài tập theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa lần thử bài tập thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserExerciseAttemptResDTO)
   @ResponseMessage(M.DELETE_SUCCESS)
   async remove(@Param() { id }: GetUserExerciseAttemptByIdParamsDTO) {
@@ -141,14 +85,6 @@ export class UserExerciseAttemptController {
   }
 
   @Put(':id/submit-completion')
-  @ApiBearerAuth()
-  @ApiBody({ type: TimeSwaggerDTO })
-  @ApiOperation({ summary: 'Kiểm tra trạng thái hoàn thành bài tập' })
-  @ApiResponse({
-    status: 200,
-    description: 'Kiểm tra trạng thái hoàn thành thành công',
-    type: ExerciseCompletionResponseSwaggerDTO
-  })
   async submitCompletion(
     @Param() { id }: GetUserExerciseAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,
@@ -167,13 +103,6 @@ export class UserExerciseAttemptController {
   }
 
   @Get(':id/check-completion')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Kiểm tra trạng thái hoàn thành bài tập' })
-  @ApiResponse({
-    status: 200,
-    description: 'Kiểm tra trạng thái hoàn thành thành công',
-    type: ExerciseCompletionResponseSwaggerDTO
-  })
   async checkCompletion(
     @Param() { id }: GetUserExerciseAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number
@@ -187,13 +116,6 @@ export class UserExerciseAttemptController {
   }
 
   @Get(':id/latest')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy trạng thái hoàn thành bài tập gần nhất' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy trạng thái hoàn thành bài tập gần nhất thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserExerciseAttemptResDTO)
   @ResponseMessage(M.GET_STATUS_SUCCESS)
   async getLatestStatus(
@@ -204,14 +126,6 @@ export class UserExerciseAttemptController {
   }
 
   @Put(':id/abandon')
-  @ApiBearerAuth()
-  @ApiBody({ type: TimeSwaggerDTO })
-  @ApiOperation({ summary: 'Đánh dấu bài tập là bỏ dở (khi user thoát ra ngoài)' })
-  @ApiResponse({
-    status: 200,
-    description: 'Đánh dấu bài tập bỏ dở thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserExerciseAttemptResDTO)
   @ResponseMessage(M.ABANDON_SUCCESS)
   async abandon(
@@ -223,13 +137,6 @@ export class UserExerciseAttemptController {
   }
 
   @Get(':id/status')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy trạng thái hiện tại của bài tập' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy trạng thái bài tập thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserExerciseAttemptResDTO)
   @ResponseMessage(M.GET_STATUS_SUCCESS)
   async getStatus(
@@ -240,17 +147,6 @@ export class UserExerciseAttemptController {
   }
 
   @Get('latest/lesson/:lessonId')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy danh sách exercise gần nhất của người dùng theo lesson',
-    description:
-      'API này trả về exercise attempt gần nhất của user cho mỗi exercise trong lesson. Nếu user có nhiều attempts cho cùng 1 exercise, sẽ lấy cái mới nhất.'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách exercise gần nhất thành công',
-    type: LatestExerciseAttemptsByLessonResSwaggerDTO
-  })
   @ZodSerializerDto(LatestExerciseAttemptsByLessonResDTO)
   @ResponseMessage(M.LATEST_BY_LESSON_SUCCESS)
   async getLatestExerciseAttemptsByLesson(
@@ -264,15 +160,6 @@ export class UserExerciseAttemptController {
   }
 
   @Get('/exercise/:id')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy trạng thái hoàn thành bài tập của user cho exercise'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy bài tập của user cho exercise thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   @ResponseMessage(M.QUESTIONS_SUCCESS)
   async getExerciseAttemptByExerciseId(
     @Param() { id }: GetUserExerciseAttemptByIdParamsDTO,
@@ -287,15 +174,6 @@ export class UserExerciseAttemptController {
   }
 
   @Get('/exercise/:id/review')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy trạng thái hoàn thành bài tập của user cho exercise'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy bài tập của user cho exercise thành công',
-    type: UserExerciseAttemptResponseSwaggerDTO
-  })
   async getExerciseAttemptReview(
     @Param() { id }: GetUserExerciseAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,

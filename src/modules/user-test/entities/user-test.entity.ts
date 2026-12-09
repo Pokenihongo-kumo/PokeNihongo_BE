@@ -1,10 +1,5 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
 import { UserTestStatus } from '@prisma/client'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // UserTestStatus enum schema
 export const UserTestStatusSchema = z.nativeEnum(UserTestStatus)

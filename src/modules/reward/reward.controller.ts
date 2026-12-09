@@ -20,7 +20,6 @@ import {
   HttpCode,
   HttpStatus
 } from '@nestjs/common'
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreatedRewardBodyInputDTO,
@@ -33,16 +32,10 @@ import {
 } from './dto/reward.zod-dto'
 import { RewardService } from './reward.service'
 import { ConvertRewardsBodyDTO, ConvertRewardsResDTO } from './dto/reward.zod-dto'
-import {
-  ConvertRewardsSwaggerDTO,
-  ConvertRewardsDataSwaggerDTO,
-  ConvertRewardsResponseSwaggerDTO
-} from './dto/reward.dto'
 import { UserRewardSourceType } from '@prisma/client'
 
 @Controller('reward')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class RewardController {
   constructor(private readonly rewardService: RewardService) {}
 
@@ -56,17 +49,6 @@ export class RewardController {
 
   @Post('convert')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Quy đổi reward cho user' })
-  @ApiBody({
-    type: ConvertRewardsSwaggerDTO,
-    description:
-      'REWARD_SERVICE , LESSON , DAILY_REQUEST, ATTENDANCE, SEASON_REWARD, ADMIN_ADJUST, OTHER'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Quy đổi thành công',
-    type: ConvertRewardsResponseSwaggerDTO
-  })
   @ZodSerializerDto(ConvertRewardsResDTO)
   @ResponseMessage(RewardMessage.CONVERT_SUCCESS)
   async convertRewards(

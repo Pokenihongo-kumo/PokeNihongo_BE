@@ -16,12 +16,10 @@ import {
 } from '@/modules/attendance/dto/attendance.zod-dto'
 
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { MessageResDTO } from '@/shared/dtos/response.dto'
 import { AttendanceService } from './attendance.service'
 
 @Controller('attendance')
-@ApiBearerAuth()
 export class AttendanceController {
   constructor(private readonly attendanceService: AttendanceService) {}
 

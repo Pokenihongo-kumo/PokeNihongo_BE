@@ -3,12 +3,7 @@ import { FeatureSchema } from '@/modules/feature/entities/feature.entity'
 import { SubscriptionFeatureSchema } from '@/modules/subscription-feature/entities/subscription-feature.entity'
 import { SubscriptionSchema } from '@/modules/subscription/entities/subscription.entity'
 import { TranslationInputSchema } from '@/shared/models/translation-input.model'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base SubscriptionPlan Schema
 export const SubscriptionPlanSchema = z.object({

@@ -1,10 +1,5 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
 import { TestAttemptStatus as PrismaTestAttemptStatus } from '@prisma/client'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // TestAttemptStatus enum
 export const TestAttemptStatusSchema = z.nativeEnum(PrismaTestAttemptStatus)

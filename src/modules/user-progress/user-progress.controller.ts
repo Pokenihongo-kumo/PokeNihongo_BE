@@ -18,15 +18,6 @@ import {
   CompleteLessonBodyDTO
 } from '@/modules/user-progress/dto/user-progress.zod-dto'
 import {
-  UserProgressResponseSwaggerDTO,
-  UserProgressListResponseSwaggerDTO,
-  GetUserProgressListQuerySwaggerDTO,
-  CreateUserProgressSwaggerDTO,
-  UpdateUserProgressSwaggerDTO,
-  InitUserProgressForAdminResponseSwaggerDTO,
-  InitAllUsersProgressResponseSwaggerDTO
-} from '@/modules/user-progress/dto/user-progress.dto'
-import {
   Body,
   Controller,
   Delete,
@@ -38,14 +29,6 @@ import {
   Put,
   Query
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { UserProgressService } from './user-progress.service'
 
@@ -56,20 +39,11 @@ const INIT_MESSAGE = {
   done: M.INIT_USER_DONE
 } as const
 
-@ApiTags('User Progress')
 @Controller('user-progress')
 export class UserProgressController {
   constructor(private readonly userProgressService: UserProgressService) {}
 
   @Post()
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Tạo tiến độ học tập mới - Admin' })
-  @ApiBody({ type: CreateUserProgressSwaggerDTO })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo tiến độ học tập thành công',
-    type: UserProgressResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserProgressResDTO)
   @ResponseMessage(M.CREATE_SUCCESS)
   async create(@Body() body: CreateUserProgressBodyDTO) {
@@ -77,16 +51,6 @@ export class UserProgressController {
   }
 
   @Get()
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy danh sách tiến độ học tập với phân trang và lọc - Admin'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách tiến độ học tập thành công',
-    type: UserProgressListResponseSwaggerDTO
-  })
-  @ApiQuery({ type: GetUserProgressListQuerySwaggerDTO })
   @ZodSerializerDto(UserProgressListResDTO)
   @ResponseMessage(M.GET_LIST_SUCCESS)
   async findAll(@Query() query: GetUserProgressListQueryDTO) {
@@ -94,14 +58,6 @@ export class UserProgressController {
   }
 
   @Get('my')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy tiến độ học tập của tôi' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy tiến độ học tập thành công',
-    type: UserProgressListResponseSwaggerDTO
-  })
-  @ApiQuery({ type: GetUserProgressListQuerySwaggerDTO })
   @ZodSerializerDto(UserProgressListResDTO)
   @ResponseMessage(M.GET_MY_SUCCESS)
   async getMy(
@@ -141,14 +97,6 @@ export class UserProgressController {
   // }
 
   @Put(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Cập nhật tiến độ học tập theo ID' })
-  @ApiBody({ type: UpdateUserProgressSwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật tiến độ học tập thành công',
-    type: UserProgressResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserProgressResDTO)
   @ResponseMessage(M.UPDATE_SUCCESS)
   async update(
@@ -159,13 +107,6 @@ export class UserProgressController {
   }
 
   @Put('user/lesson/:lessonId')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Cập nhật tiến độ học tập theo user và lesson' })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật tiến độ học tập thành công',
-    type: UserProgressResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserProgressResDTO)
   @ResponseMessage(M.UPDATE_SUCCESS)
   async updateByUserAndLesson(
@@ -177,14 +118,7 @@ export class UserProgressController {
   }
 
   @Delete(':id')
-  @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Xóa tiến độ học tập theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa tiến độ học tập thành công',
-    type: UserProgressResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserProgressResDTO)
   @ResponseMessage(M.DELETE_SUCCESS)
   async remove(@Param() params: GetUserProgressByIdParamsDTO) {
@@ -192,13 +126,6 @@ export class UserProgressController {
   }
 
   @Post('start-lesson')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Bắt đầu bài học' })
-  @ApiResponse({
-    status: 201,
-    description: 'Bắt đầu bài học thành công',
-    type: UserProgressResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserProgressResDTO)
   @ResponseMessage(M.START_LESSON_SUCCESS)
   async startLesson(
@@ -209,13 +136,6 @@ export class UserProgressController {
   }
 
   @Post('complete-lesson')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Hoàn thành bài học' })
-  @ApiResponse({
-    status: 200,
-    description: 'Hoàn thành bài học thành công',
-    type: UserProgressResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserProgressResDTO)
   @ResponseMessage(M.COMPLETE_LESSON_SUCCESS)
   async completeLesson(
@@ -227,13 +147,6 @@ export class UserProgressController {
 
   @Post('admin/init-user-progress/:userId')
   @HttpCode(HttpStatus.OK)
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Admin: Khởi tạo UserProgress cho tất cả lesson cho user' })
-  @ApiResponse({
-    status: 200,
-    description: 'Khởi tạo UserProgress thành công',
-    type: InitUserProgressForAdminResponseSwaggerDTO
-  })
   @ZodSerializerDto(InitUserProgressResDTO)
   async initUserProgressForAdmin(@Param() params: UserProgressUserParamsDTO) {
     const { outcome, data } = await this.userProgressService.initUserProgressForAdmin(
@@ -244,15 +157,6 @@ export class UserProgressController {
 
   @Post('admin/init-all-users-progress')
   @HttpCode(HttpStatus.OK)
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Admin: Khởi tạo UserProgress cho tất cả lesson cho TẤT CẢ user'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Khởi tạo UserProgress cho tất cả user thành công',
-    type: InitAllUsersProgressResponseSwaggerDTO
-  })
   @ZodSerializerDto(InitAllUsersProgressResDTO)
   async initAllUsersProgress() {
     const { outcome, data } = await this.userProgressService.initAllUsersProgress()

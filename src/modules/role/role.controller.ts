@@ -4,7 +4,6 @@ import { ActiveUser } from '@/common/decorators/active-user.decorator'
 import { PaginationQueryDTO } from '@/shared/dtos/request.dto'
 import { PaginationResponseSchema } from '@/shared/models/response.model'
 import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreateRoleBodyDTO,
@@ -18,7 +17,6 @@ import { RoleService } from '@/modules/role/role.service'
 import { MessageResDTO } from '@/shared/dtos/response.dto'
 
 @Controller('roles')
-@ApiBearerAuth()
 export class RoleController {
   constructor(private readonly roleService: RoleService) {}
 

@@ -1,5 +1,4 @@
 import { resSchema } from '@/shared/utils/res-schema'
-import { ApiProperty } from '@nestjs/swagger'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
@@ -42,31 +41,3 @@ export const UploadFileResponseSchema = resSchema(
 export type UploadFileResponse = z.infer<typeof UploadFileResponseSchema>
 
 export class UploadFileResponseDTO extends createZodDto(UploadFileResponseSchema) {}
-
-// Swagger DTO cho multipart form
-export class UploadFileSwaggerDTO {
-  @ApiProperty({
-    example: 'pokemon',
-    description: 'Tên folder để upload (pokemon, avatar, vocabulary, etc.)',
-    required: true
-  })
-  folderName: string
-
-  @ApiProperty({
-    enum: ['image', 'audio', 'video', 'document'],
-    example: 'image',
-    description: 'Loại file để upload',
-    required: false,
-    default: 'image'
-  })
-  type?: 'image' | 'audio' | 'video' | 'document'
-
-  @ApiProperty({
-    type: 'string',
-    format: 'binary',
-    description:
-      'File để upload. Giới hạn: image(5MB), audio(10MB), video(50MB), document(5MB)',
-    required: true
-  })
-  file: any
-}

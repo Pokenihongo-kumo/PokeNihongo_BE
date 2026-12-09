@@ -1,5 +1,4 @@
 import { resSchema } from '@/shared/utils/res-schema'
-import { ApiProperty } from '@nestjs/swagger'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
@@ -59,37 +58,3 @@ export type GenerateUploadUrlResponse = z.infer<typeof GenerateUploadUrlResponse
 export class GenerateUploadUrlResponseDTO extends createZodDto(
   GenerateUploadUrlResponseSchema
 ) {}
-
-// Swagger DTO
-export class GenerateUploadUrlSwaggerDTO {
-  @ApiProperty({
-    example: 'pikachu.jpg',
-    description: 'Tên file (bao gồm extension)'
-  })
-  fileName: string
-
-  @ApiProperty({
-    enum: ['image', 'audio', 'video', 'document'],
-    example: 'image',
-    description: 'Loại file'
-  })
-  fileType: 'image' | 'audio' | 'video' | 'document'
-
-  @ApiProperty({
-    example: 'pokemon',
-    description: 'Tên folder để upload'
-  })
-  folderName: string
-
-  @ApiProperty({
-    example: 'image/jpeg',
-    description: 'MIME type của file'
-  })
-  mimeType: string
-
-  @ApiProperty({
-    example: 2048000,
-    description: 'Kích thước file tính bằng bytes'
-  })
-  fileSize: number
-}

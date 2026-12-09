@@ -1,10 +1,5 @@
 import { walletType } from '@/common/constants/wallet.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 export const WalletSchema = z.object({
   id: z.number(),
   userId: z.number(),

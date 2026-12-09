@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreatedLeaderboardSeasonBodyInputDTO,
@@ -32,7 +31,6 @@ import { LeaderboardSeasonService } from './leaderboard-season.service'
 
 @Controller('leaderboard-season')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class LeaderboardSeasonController {
   constructor(private readonly leaderboardSeasonService: LeaderboardSeasonService) {}
 

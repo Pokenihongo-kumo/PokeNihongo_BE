@@ -1,10 +1,5 @@
 import { RewardClaimStatus } from '@/common/constants/reward.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base UserSeasonHistory Schema
 export const UserSeasonHistorySchema = z.object({

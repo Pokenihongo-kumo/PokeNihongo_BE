@@ -10,24 +10,10 @@ import {
   Inject
 } from '@nestjs/common'
 import { FileInterceptor } from '@nestjs/platform-express'
-import {
-  ApiBearerAuth,
-  ApiOperation,
-  ApiResponse,
-  ApiConsumes,
-  ApiBody
-} from '@nestjs/swagger'
 import { Redis } from 'ioredis'
 import { createHash } from 'crypto'
 import { SpeechToTextService, SpeechToTextOptions } from './speech-to-text.service'
 import { TextToSpeechService } from './text-to-speech.service'
-import {
-  SpeechToTextMultipartDTO,
-  SpeechToTextApiResponseDTO,
-  SupportedLanguagesApiResponseDTO,
-  JapaneseVoicesApiResponseDTO,
-  PreviewVoiceApiResponseDTO
-} from './dto/speech.dto'
 import {
   JapaneseVoicesResDTO,
   PreviewVoiceBodyDTO,
@@ -51,7 +37,6 @@ import { AuthenticationGuard } from '@/common/guards/authentication.guard'
 
 @Controller('speech')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class SpeechController {
   private readonly logger = new Logger(SpeechController.name)
   private readonly CACHE_PREFIX = 'voice_preview:'
@@ -67,16 +52,6 @@ export class SpeechController {
 
   @Post('to-text')
   @UseInterceptors(FileInterceptor('audio'))
-  @ApiOperation({
-    summary: 'Chuyển đổi âm thanh thành văn bản bằng Google Speech-to-Text'
-  })
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({ type: SpeechToTextMultipartDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Chuyển đổi thành công',
-    type: SpeechToTextApiResponseDTO
-  })
   @ZodSerializerDto(SpeechToTextResDTO)
   @ResponseMessage(SpeechMessage.TO_TEXT_SUCCESS)
   async convertToText(
@@ -100,12 +75,6 @@ export class SpeechController {
   }
 
   @Post('supported-languages')
-  @ApiOperation({ summary: 'Lấy danh sách ngôn ngữ được hỗ trợ' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách ngôn ngữ thành công',
-    type: SupportedLanguagesApiResponseDTO
-  })
   @ZodSerializerDto(SupportedLanguagesResDTO)
   @ResponseMessage(SpeechMessage.LANGUAGES_SUCCESS)
   async getSupportedLanguages() {
@@ -113,12 +82,6 @@ export class SpeechController {
   }
 
   @Get('voices/ja-JP')
-  @ApiOperation({ summary: 'Lấy danh sách các voice models tiếng Nhật' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách voice models tiếng Nhật thành công',
-    type: JapaneseVoicesApiResponseDTO
-  })
   @ZodSerializerDto(JapaneseVoicesResDTO)
   @ResponseMessage(SpeechMessage.VOICES_SUCCESS)
   async getJapaneseVoices() {
@@ -132,12 +95,6 @@ export class SpeechController {
   }
 
   @Post('preview-voice')
-  @ApiOperation({ summary: 'Nghe thử voice model với text mẫu' })
-  @ApiResponse({
-    status: 200,
-    description: 'Tạo audio preview thành công',
-    type: PreviewVoiceApiResponseDTO
-  })
   @ZodSerializerDto(PreviewVoiceResDTO)
   @ResponseMessage(SpeechMessage.PREVIEW_SUCCESS)
   async previewVoice(@Body() body: PreviewVoiceBodyDTO) {

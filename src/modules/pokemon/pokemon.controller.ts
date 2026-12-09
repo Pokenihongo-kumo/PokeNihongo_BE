@@ -5,9 +5,7 @@ import { IsPublic } from '@/common/decorators/auth.decorator'
 import { PaginationQueryDTO } from '@/shared/dtos/request.dto'
 import { MessageResDTO, PaginationResponseDTO } from '@/shared/dtos/response.dto'
 import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common'
-import { ApiQuery } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
-import { PaginationQueryDto } from './dto/pokemon.dto'
 import {
   CreatePokemonBodyDTO,
   CreatePokemonResDTO,
@@ -26,7 +24,6 @@ export class PokemonController {
 
   @Get()
   @IsPublic()
-  @ApiQuery({ type: PaginationQueryDto })
   @ZodSerializerDto(PaginationResponseDTO)
   @ResponseMessage(PokemonMessage.GET_LIST_SUCCESS)
   async list(@Query() query: PaginationQueryDTO) {

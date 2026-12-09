@@ -12,15 +12,6 @@ import {
   CheckTestCompletionBodyDTO,
   UserTestAttemptTestParamsDTO
 } from '@/modules/user-test-attempt/dto/user-test-attempt.zod-dto'
-import {
-  UserTestAttemptResponseSwaggerDTO,
-  UserTestAttemptListResponseSwaggerDTO,
-  GetUserTestAttemptListQuerySwaggerDTO,
-  CreateUserTestAttemptParamsSwaggerDTO,
-  UpdateUserTestAttemptSwaggerDTO,
-  TestCompletionResponseSwaggerDTO,
-  TimeSwaggerDTO
-} from '@/modules/user-test-attempt/dto/user-test-attempt.dto'
 import { MessageResDTO } from '@/shared/dtos/response.dto'
 import {
   Body,
@@ -34,14 +25,6 @@ import {
   Put,
   Query
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   TestCompletionOutcome,
@@ -59,19 +42,11 @@ const COMPLETION_MESSAGE: Record<TestCompletionOutcome, MessageKey> = {
   'review-failed': M.LESSON_REVIEW_FAILED
 }
 
-@ApiTags('User Test Attempt')
 @Controller('user-test-attempt')
 export class UserTestAttemptController {
   constructor(private readonly userTestAttemptService: UserTestAttemptService) {}
 
   @Post(':testId')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Tạo lần thử bài test mới' })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo lần thử bài test thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserTestAttemptResDTO)
   @ResponseMessage(M.CREATE_SUCCESS)
   async create(
@@ -82,14 +57,6 @@ export class UserTestAttemptController {
   }
 
   @Get()
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy danh sách lần thử bài test với phân trang và lọc' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách lần thử bài test thành công',
-    type: UserTestAttemptListResponseSwaggerDTO
-  })
-  @ApiQuery({ type: GetUserTestAttemptListQuerySwaggerDTO })
   @ZodSerializerDto(UserTestAttemptListResDTO)
   @ResponseMessage(M.GET_LIST_SUCCESS)
   async findAll(@Query() query: GetUserTestAttemptListQueryDTO) {
@@ -97,13 +64,6 @@ export class UserTestAttemptController {
   }
 
   @Get(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy thông tin lần thử bài test theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thông tin lần thử bài test thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserTestAttemptResDTO)
   @ResponseMessage(M.GET_SUCCESS)
   async findOne(@Param() { id }: GetUserTestAttemptByIdParamsDTO) {
@@ -111,14 +71,6 @@ export class UserTestAttemptController {
   }
 
   @Put(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Cập nhật lần thử bài test theo ID' })
-  @ApiBody({ type: UpdateUserTestAttemptSwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật lần thử bài test thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserTestAttemptResDTO)
   @ResponseMessage(M.UPDATE_SUCCESS)
   async update(
@@ -129,14 +81,7 @@ export class UserTestAttemptController {
   }
 
   @Delete(':id')
-  @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Xóa lần thử bài test theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa lần thử bài test thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserTestAttemptResDTO)
   @ResponseMessage(M.DELETE_SUCCESS)
   async remove(
@@ -147,14 +92,6 @@ export class UserTestAttemptController {
   }
 
   @Put(':id/submit-completion')
-  @ApiBearerAuth()
-  @ApiBody({ type: TimeSwaggerDTO })
-  @ApiOperation({ summary: 'Nộp bài test (submit completion)' })
-  @ApiResponse({
-    status: 200,
-    description: 'Nộp bài test thành công',
-    type: TestCompletionResponseSwaggerDTO
-  })
   async submitCompletion(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,
@@ -172,14 +109,6 @@ export class UserTestAttemptController {
   }
 
   @Put(':id/placement-test/submit-completion')
-  @ApiBearerAuth()
-  @ApiBody({ type: TimeSwaggerDTO })
-  @ApiOperation({ summary: 'Nộp bài placement test và đánh giá trình độ (levelN)' })
-  @ApiResponse({
-    status: 200,
-    description: 'Nộp bài placement test thành công',
-    type: MessageResDTO
-  })
   @ResponseMessage(M.PLACEMENT_DONE)
   async submitPlacementTestCompletion(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
@@ -194,13 +123,6 @@ export class UserTestAttemptController {
   }
 
   @Get(':id/check-completion')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Kiểm tra trạng thái hoàn thành bài test' })
-  @ApiResponse({
-    status: 200,
-    description: 'Kiểm tra trạng thái hoàn thành thành công',
-    type: TestCompletionResponseSwaggerDTO
-  })
   async checkCompletion(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number
@@ -216,14 +138,6 @@ export class UserTestAttemptController {
   }
 
   @Put(':id/abandon')
-  @ApiBearerAuth()
-  @ApiBody({ type: TimeSwaggerDTO })
-  @ApiOperation({ summary: 'Đánh dấu bài test là bỏ dở (khi user thoát ra ngoài)' })
-  @ApiResponse({
-    status: 200,
-    description: 'Đánh dấu bài test bỏ dở thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserTestAttemptResDTO)
   @ResponseMessage(M.ABANDON_SUCCESS)
   async abandon(
@@ -235,13 +149,6 @@ export class UserTestAttemptController {
   }
 
   @Get(':id/status')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy trạng thái hiện tại của bài test' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy trạng thái bài test thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserTestAttemptResDTO)
   @ResponseMessage(M.GET_STATUS_SUCCESS)
   async getStatus(
@@ -252,17 +159,6 @@ export class UserTestAttemptController {
   }
 
   @Get('/test/:id')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy bài test của user cho test (với questions và answers)',
-    description:
-      'API này trả về thông tin bài test với các TestSets, questions và answers. Tự động tạo attempt mới nếu cần.'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy bài test của user thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   @ResponseMessage(M.QUESTIONS_SUCCESS)
   async getTestAttemptByTestId(
     @Param() { id }: UserTestAttemptTestParamsDTO,
@@ -273,15 +169,6 @@ export class UserTestAttemptController {
   }
 
   @Get('/test/:id/review')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy review bài test của user (chỉ khi đã hoàn thành và đạt >= 80%)'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy review bài test thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   async getTestAttemptReview(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,
@@ -300,15 +187,6 @@ export class UserTestAttemptController {
 
   //KUMO new
   @Get('/lesson/test/:id/review')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy review bài test của user (chỉ khi đã hoàn thành và đạt >= 80%)'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy review bài test thành công',
-    type: UserTestAttemptResponseSwaggerDTO
-  })
   async getLessonTestAttemptReview(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,

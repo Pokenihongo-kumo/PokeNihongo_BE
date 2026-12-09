@@ -13,14 +13,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { AuthenticationGuard } from '@/common/guards/authentication.guard'
 import { GrammarService } from './grammar.service'
@@ -34,33 +26,15 @@ import {
   GrammarListResDTO,
   GrammarDetailResDTO
 } from './dto/grammar.zod-dto'
-import {
-  GrammarResponseSwaggerDTO,
-  GrammarListResponseSwaggerDTO,
-  CreateGrammarSwaggerDTO,
-  UpdateGrammarSwaggerDTO,
-  GetGrammarListQuerySwaggerDTO
-} from './dto/grammar.dto'
 import { MessageResDTO } from '@/shared/dtos/response.dto'
 
-@ApiTags('Grammar')
 @Controller('grammars')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class GrammarController {
   constructor(private readonly grammarService: GrammarService) {}
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Tạo ngữ pháp mới với usage và translations' })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo ngữ pháp thành công',
-    type: GrammarResponseSwaggerDTO
-  })
-  @ApiBody({ type: CreateGrammarSwaggerDTO })
-  @ApiResponse({ status: 400, description: 'Dữ liệu không hợp lệ' })
-  @ApiResponse({ status: 409, description: 'Ngữ pháp đã tồn tại' })
   @ZodSerializerDto(GrammarResponseDTO)
   @ResponseMessage(GrammarMessage.CREATE_SUCCESS)
   async createGrammar(@Body() body: CreateGrammarBodyDTO) {
@@ -68,13 +42,6 @@ export class GrammarController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Lấy danh sách ngữ pháp với phân trang và tìm kiếm' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách ngữ pháp thành công',
-    type: GrammarListResponseSwaggerDTO
-  })
-  @ApiQuery({ type: GetGrammarListQuerySwaggerDTO })
   @ResponseMessage(GrammarMessage.GET_LIST_SUCCESS)
   @ZodSerializerDto(GrammarListResDTO)
   async getGrammarList(@Query() query: GetGrammarListQueryDTO) {
@@ -82,13 +49,6 @@ export class GrammarController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Lấy thông tin ngữ pháp theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thông tin ngữ pháp thành công',
-    type: GrammarResponseSwaggerDTO
-  })
-  @ApiResponse({ status: 404, description: 'Không tìm thấy ngữ pháp' })
   @ResponseMessage(GrammarMessage.GET_SUCCESS)
   @ZodSerializerDto(GrammarDetailResDTO)
   async getGrammarById(@Param() params: GetGrammarByIdParamsDTO) {
@@ -96,15 +56,6 @@ export class GrammarController {
   }
 
   @Put(':id')
-  @ApiOperation({ summary: 'Cập nhật ngữ pháp' })
-  @ApiBody({ type: UpdateGrammarSwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật ngữ pháp thành công',
-    type: GrammarResponseSwaggerDTO
-  })
-  @ApiResponse({ status: 404, description: 'Không tìm thấy ngữ pháp' })
-  @ApiResponse({ status: 409, description: 'Cấu trúc ngữ pháp đã tồn tại' })
   @ResponseMessage(GrammarMessage.UPDATE_SUCCESS)
   @ZodSerializerDto(GrammarResponseDTO)
   async updateGrammar(
@@ -116,9 +67,6 @@ export class GrammarController {
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Xóa ngữ pháp' })
-  @ApiResponse({ status: 204, description: 'Xóa ngữ pháp thành công' })
-  @ApiResponse({ status: 404, description: 'Không tìm thấy ngữ pháp' })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(GrammarMessage.DELETE_SUCCESS)
   async deleteGrammar(@Param() params: GetGrammarByIdParamsDTO) {
