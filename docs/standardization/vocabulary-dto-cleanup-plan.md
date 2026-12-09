@@ -1,6 +1,6 @@
 # Plan dọn schema/DTO module vocabulary
 
-Trạng thái: **chưa làm** (viết 2026-12-08, đối chiếu `dev` @ `49e6a5b6`). Bổ sung nhỏ sau giai đoạn 7; quy tắc theo [schema-dto-layout-plan](schema-dto-layout-plan.md) (S-R1, S-R2) và [backend-convention](backend-convention.md) mục 2.
+Trạng thái: **xong** (2026-12-08): Task 1 `efd657cf`, Task 2 `20378e31`, merge `dev` @ `a4b12c72`. Hướng dẫn worktree ở mục 2 và 6 không còn áp dụng (từ 2026-12-09 cắt nhánh từ `dev` trên checkout chính). Viết 2026-12-08, đối chiếu `dev` @ `49e6a5b6`. Bổ sung nhỏ sau giai đoạn 7; quy tắc theo [schema-dto-layout-plan](schema-dto-layout-plan.md) (S-R1, S-R2) và [backend-convention](backend-convention.md) mục 2.
 
 ## 1. Mục tiêu
 
@@ -11,7 +11,7 @@ Dễ đọc hơn, **không đổi hành vi**: route, validation, response, OpenA
 
 ## 2. Chuẩn bị
 
-1. Checkout chính của BE đang có việc dở của phiên khác (nhánh `refactor/p7-z2c5b-speech`, file chưa commit). **Không đổi nhánh, stash hay commit ở đó.**
+1. Checkout chính của BE dùng chung với phiên khác. **Không đổi nhánh, stash hay commit ở đó.**
 2. Tạo worktree từ `dev`, nhánh `refactor/p7-vocabulary-dto`:
 
    ```bash
@@ -83,7 +83,7 @@ npm run test:e2e -- --testMatch "**/test/**/*.e2e-spec.ts"
   - `refactor: move vocabulary response schemas to dto/`
   - `refactor: share the page query fields in vocabulary DTOs`
 - Được duyệt rồi mới merge `--no-ff` vào `dev` và push. Không merge `main`.
-- Thêm một dòng vào tracker (mục 12 của `BACKEND_STANDARDIZATION_PLAN.md`). File plan này đang untracked ở checkout chính: chuyển vào nhánh để commit cùng, đừng để lọt vào commit speech.
+- Thêm một dòng vào tracker (mục 12 của `BACKEND_STANDARDIZATION_PLAN.md`).
 - Dọn worktree: gỡ junction bằng `cmd /c rmdir` **trước** `git worktree remove`, nếu không có thể xóa mất `node_modules` của checkout chính.
 
 ## 7. Ngoài phạm vi (không sửa trong task này)
