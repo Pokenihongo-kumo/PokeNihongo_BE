@@ -1,0 +1,371 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Upload contract (e2e) every route on success 1`] = `
+{
+  "file": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "Upload file thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "fileEn": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "File uploaded",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "image": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "Upload file thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "presignLocalDriver": {
+    "body": {
+      "error": "SERVICE_UNAVAILABLE",
+      "message": "Máy chủ này chưa hỗ trợ upload trực tiếp",
+      "statusCode": 503,
+    },
+    "httpStatus": 503,
+  },
+  "upload": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "Upload file thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "vocabularyAudio": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "Upload file thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "vocabularyFiles": {
+    "body": {
+      "data": {
+        "audioUrl": "string",
+        "imageUrl": "string",
+      },
+      "message": "Upload các file thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "vocabularyImage": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "Upload file thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+}
+`;
+
+exports[`Upload contract (e2e) missing files and fields, wrong types 1`] = `
+{
+  "fileBadFolder": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "The folder name may only contain letters, digits, - and _, up to 50 characters",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Tên folder chỉ gồm chữ, số, dấu - và _, tối đa 50 ký tự",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "fileNoFile": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "fileTypeMismatch": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "The file type is not supported or does not match the chosen type",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Loại file không được hỗ trợ hoặc không khớp với loại đã chọn",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "imageNoFile": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "imageNoFolder": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "A folder name is required",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Vui lòng cung cấp tên folder",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "imageNotAnImage": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "The file type is not supported or does not match the chosen type",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Loại file không được hỗ trợ hoặc không khớp với loại đã chọn",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "noToken": {
+    "en": {
+      "body": {
+        "error": "UNAUTHORIZED",
+        "message": "Please log in to continue",
+        "statusCode": 401,
+      },
+      "httpStatus": 401,
+    },
+    "vi": {
+      "body": {
+        "error": "UNAUTHORIZED",
+        "message": "Vui lòng đăng nhập để tiếp tục",
+        "statusCode": 401,
+      },
+      "httpStatus": 401,
+    },
+  },
+  "uploadNoFile": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "vocabularyFilesNone": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "vocabularyImageNoFile": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+}
+`;
+
+exports[`Upload contract (e2e) presign errors 1`] = `
+{
+  "badFolder": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "The folder name may only contain letters, digits, - and _, up to 50 characters",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Tên folder chỉ gồm chữ, số, dấu - và _, tối đa 50 ký tự",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "tooLarge": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "The file is too large",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "File vượt quá dung lượng cho phép",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "typeMismatch": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "The file type is not supported or does not match the chosen type",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Loại file không được hỗ trợ hoặc không khớp với loại đã chọn",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+}
+`;
