@@ -1,0 +1,360 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Upload contract (e2e) every route on success 1`] = `
+{
+  "file": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "Upload image thành công!",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "fileEn": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "Upload audio thành công!",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "image": {
+    "body": {
+      "data": {
+        "publicId": "string",
+        "url": "string",
+      },
+      "message": "Upload hình ảnh thành công!",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "presignLocalDriver": {
+    "body": {
+      "error": "Bad Request",
+      "message": "Đã xảy ra lỗi khi tạo upload URL. Vui lòng thử lại.",
+      "statusCode": 400,
+      "timestamp": "string",
+    },
+    "httpStatus": 400,
+  },
+  "upload": {
+    "body": {
+      "data": {
+        "message": "Upload thành công!",
+        "publicId": "string",
+        "url": "string",
+      },
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "vocabularyAudio": {
+    "body": {
+      "data": {
+        "message": "Upload âm thanh từ vựng thành công!",
+        "publicId": "string",
+        "url": "string",
+      },
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "vocabularyFiles": {
+    "body": {
+      "data": {
+        "audioUrl": "string",
+        "imageUrl": "string",
+        "message": "Upload files từ vựng thành công!",
+      },
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "vocabularyImage": {
+    "body": {
+      "data": {
+        "message": "Upload hình ảnh từ vựng thành công!",
+        "publicId": "string",
+        "url": "string",
+      },
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+}
+`;
+
+exports[`Upload contract (e2e) missing files and fields, wrong types 1`] = `
+{
+  "fileBadFolder": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "validation.INVALID_DATA",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "validation.INVALID_DATA",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "fileNoFile": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "fileTypeMismatch": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Với type "audio", chỉ chấp nhận file âm thanh (MP3, WAV, OGG). File hiện tại: image/png",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Với type "audio", chỉ chấp nhận file âm thanh (MP3, WAV, OGG). File hiện tại: image/png",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "imageNoFile": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Vui lòng chọn file hình ảnh để upload",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Vui lòng chọn file hình ảnh để upload",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "imageNoFolder": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Vui lòng cung cấp tên folder",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Vui lòng cung cấp tên folder",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "imageNotAnImage": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Chỉ chấp nhận file hình ảnh (JPEG, PNG, WEBP, GIF)",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Chỉ chấp nhận file hình ảnh (JPEG, PNG, WEBP, GIF)",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "noToken": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "auth.MISSING_ACCESS_TOKEN",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "auth.MISSING_ACCESS_TOKEN",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "uploadNoFile": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Cannot read properties of undefined (reading 'originalname')",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Cannot read properties of undefined (reading 'originalname')",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "vocabularyFilesNone": {
+    "en": {
+      "body": {
+        "data": "null",
+        "message": "Upload files từ vựng thành công!",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+    "vi": {
+      "body": {
+        "data": "null",
+        "message": "Upload files từ vựng thành công!",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+  },
+  "vocabularyImageNoFile": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Cannot read properties of undefined (reading 'originalname')",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "Cannot read properties of undefined (reading 'originalname')",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+}
+`;
+
+exports[`Upload contract (e2e) presign errors 1`] = `
+{
+  "badFolder": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "validation.INVALID_DATA",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "validation.INVALID_DATA",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "tooLarge": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "File image không được vượt quá 5MB",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "File image không được vượt quá 5MB",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+  "typeMismatch": {
+    "en": {
+      "body": {
+        "error": "Bad Request",
+        "message": "File type "image" không khớp với MIME type "audio/mpeg". Chỉ chấp nhận hình ảnh (JPEG, PNG, WEBP, GIF)",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "Bad Request",
+        "message": "File type "image" không khớp với MIME type "audio/mpeg". Chỉ chấp nhận hình ảnh (JPEG, PNG, WEBP, GIF)",
+        "statusCode": 400,
+        "timestamp": "string",
+      },
+      "httpStatus": 400,
+    },
+  },
+}
+`;
