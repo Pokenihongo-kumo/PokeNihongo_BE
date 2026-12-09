@@ -1515,5 +1515,21 @@ export const jaMessages = {
     SAMPLE_TEXT_INVALID: 'サンプル文は1〜200文字で入力してください',
     NO_SPEECH_RESULTS: '音声から発話を認識できませんでした',
     PROVIDER_FAILED: '音声サービスでエラーが発生しました。もう一度お試しください'
+  },
+  upload: {
+    UPLOAD_SUCCESS: 'ファイルをアップロードしました',
+    FILES_UPLOAD_SUCCESS: 'ファイルをアップロードしました',
+    UPLOAD_URL_SUCCESS: 'アップロードURLを作成しました',
+    FILE_REQUIRED: 'アップロードするファイルを選択してください',
+    FILE_TYPE_INVALID: 'ファイル形式がサポートされていないか、選択した種類と一致しません',
+    FILE_TOO_LARGE: 'ファイルサイズが上限を超えています',
+    FOLDER_NAME_REQUIRED: 'フォルダ名を入力してください',
+    FOLDER_NAME_INVALID: 'フォルダ名は英数字、-、_ のみ、50文字以内で入力してください',
+    FILE_NAME_INVALID: 'ファイル名は1〜255文字で入力してください',
+    MIME_TYPE_INVALID: 'MIMEタイプが正しくありません',
+    FILE_SIZE_INVALID: 'ファイルサイズは1バイト〜100MBで指定してください',
+    TYPE_INVALID: 'type は image, audio, video, document のいずれかです',
+    STORAGE_FAILED: 'ファイルの保存に失敗しました。もう一度お試しください',
+    PRESIGN_UNAVAILABLE: 'このサーバーでは直接アップロードを利用できません'
   }
 }

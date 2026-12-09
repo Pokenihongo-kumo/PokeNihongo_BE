@@ -153,7 +153,7 @@ describe('Upload contract (e2e)', () => {
         http(l).post('/upload/vocabulary/image').field('x', '1')
       ),
       vocabularyFilesNone: await both((l) =>
-        http(l).post('/upload/vocabulary/files').field('x', '1')
+        http(l).post('/upload/vocabulary/files').field('oldImageUrl', 'old')
       ),
       noToken: await both((l) =>
         http(l, false)

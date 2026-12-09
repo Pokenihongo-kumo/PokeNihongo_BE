@@ -1515,5 +1515,22 @@ export const enMessages = {
     SAMPLE_TEXT_INVALID: 'The sample text must be 1 to 200 characters',
     NO_SPEECH_RESULTS: 'No speech was recognized in the audio',
     PROVIDER_FAILED: 'The speech service failed, please try again'
+  },
+  upload: {
+    UPLOAD_SUCCESS: 'File uploaded',
+    FILES_UPLOAD_SUCCESS: 'Files uploaded',
+    UPLOAD_URL_SUCCESS: 'Upload URL created',
+    FILE_REQUIRED: 'Please choose a file to upload',
+    FILE_TYPE_INVALID: 'The file type is not supported or does not match the chosen type',
+    FILE_TOO_LARGE: 'The file is too large',
+    FOLDER_NAME_REQUIRED: 'A folder name is required',
+    FOLDER_NAME_INVALID:
+      'The folder name may only contain letters, digits, - and _, up to 50 characters',
+    FILE_NAME_INVALID: 'The file name must be 1 to 255 characters',
+    MIME_TYPE_INVALID: 'Invalid MIME type',
+    FILE_SIZE_INVALID: 'The file size must be between 1 byte and 100 MB',
+    TYPE_INVALID: 'type must be one of: image, audio, video, document',
+    STORAGE_FAILED: 'Storing the file failed, please try again',
+    PRESIGN_UNAVAILABLE: 'Direct upload is not available on this server'
   }
 }

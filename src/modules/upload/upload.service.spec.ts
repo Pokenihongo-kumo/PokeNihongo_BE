@@ -1,7 +1,15 @@
+import { ServiceUnavailableException } from '@nestjs/common'
 import {
   FileStorage,
   PutFileInput
 } from '@/infrastructure/integrations/storage/file-storage.port'
+import {
+  UploadFileRequiredException,
+  UploadFileTooLargeException,
+  UploadFileTypeInvalidException,
+  UploadPresignUnavailableException,
+  UploadStorageException
+} from './dto/upload.error'
 import { UploadService } from './upload.service'
 
 // Integration-ports plan I3: the upload variants share one storing path. These
@@ -9,7 +17,12 @@ import { UploadService } from './upload.service'
 // the answer it gives and its errors, as they were with Cloudinary inline.
 describe('UploadService on the FileStorage port', () => {
   const file = (mimetype: string, buffer = Buffer.from('data')) =>
-    ({ originalname: 'f.bin', mimetype, buffer }) as Express.Multer.File
+    ({
+      originalname: 'f.bin',
+      mimetype,
+      buffer,
+      size: buffer.length
+    }) as Express.Multer.File
 
   function setup(
     put?: (input: PutFileInput) => Promise<{ url: string; publicId: string }>
@@ -39,7 +52,6 @@ describe('UploadService on the FileStorage port', () => {
   it('uploadFile: image/audio/other kinds, 60s, the same answer', async () => {
     const { service, calls } = setup()
     await expect(service.uploadFile(file('image/png'), 'avatars')).resolves.toEqual({
-      message: 'Upload thành công!',
       url: 'https://files/x.bin',
       publicId: 'id-x'
     })
@@ -52,9 +64,14 @@ describe('UploadService on the FileStorage port', () => {
     ])
   })
 
-  it('uploadFile: a storage failure is "Upload failed!"', async () => {
+  it('uploadFile: no file is a 422, a storage failure a 502', async () => {
     const { service } = setup(async () => Promise.reject(new Error('provider down')))
-    await expect(service.uploadFile(file('image/png'))).rejects.toThrow('Upload failed!')
+    await expect(service.uploadFile(file('image/png'))).rejects.toBeInstanceOf(
+      UploadStorageException
+    )
+    await expect(
+      service.uploadFile(undefined as unknown as Express.Multer.File)
+    ).rejects.toBeInstanceOf(UploadFileRequiredException)
   })
 
   it('uploadFileByType: folder by kind, tags, longer timeouts for audio/video', async () => {
@@ -63,7 +80,7 @@ describe('UploadService on the FileStorage port', () => {
     await service.uploadFileByType(file('audio/mpeg'), 'pokemon')
     await service.uploadFileByType(file('text/csv'), 'pokemon')
     await service.uploadFileByType(file('image/png'), 'pokemon', 'cover')
-    expect(res.message).toBe('Upload videos file thành công!')
+    expect(res).toEqual({ url: 'https://files/x.bin', publicId: 'id-x' })
     expect(calls.map(options)).toEqual([
       {
         folder: 'pokemon/videos',
@@ -91,9 +108,9 @@ describe('UploadService on the FileStorage port', () => {
       }
     ])
     const failing = setup(async () => Promise.reject(new Error('down')))
-    await expect(failing.service.uploadFileByType(file('text/csv'))).rejects.toThrow(
-      'Upload failed for documents file!'
-    )
+    await expect(
+      failing.service.uploadFileByType(file('text/csv'))
+    ).rejects.toBeInstanceOf(UploadStorageException)
   })
 
   it('vocabulary image/audio: their folders, the old file deleted first, kind checks', async () => {
@@ -118,15 +135,16 @@ describe('UploadService on the FileStorage port', () => {
     ])
     expect(storage.delete.mock.calls).toEqual([['old-img'], ['old-audio']])
 
-    await expect(service.uploadVocabularyImage(file('audio/mpeg'))).rejects.toThrow(
-      'File must be an image'
-    )
-    await expect(service.uploadVocabularyAudio(file('image/png'))).rejects.toThrow(
-      'File must be an audio file'
+    await expect(
+      service.uploadVocabularyImage(file('audio/mpeg'))
+    ).rejects.toBeInstanceOf(UploadFileTypeInvalidException)
+    await expect(service.uploadVocabularyAudio(file('image/png'))).rejects.toBeInstanceOf(
+      UploadFileTypeInvalidException
     )
     await expect(
       service.uploadVocabularyImage(file('image/png', Buffer.alloc(0)))
-    ).rejects.toThrow('Original file buffer is empty for f.bin')
+    ).rejects.toBeInstanceOf(UploadFileRequiredException)
+    await expect(service.uploadVocabularyFiles()).resolves.toEqual({})
   })
 
   it('a failed delete of the old file does not stop the upload', async () => {
@@ -134,6 +152,48 @@ describe('UploadService on the FileStorage port', () => {
     storage.delete.mockRejectedValueOnce(new Error('Invalid URL format'))
     await expect(service.uploadVocabularyAudio(file('audio/mpeg'), 'bad')).resolves.toBe(
       'https://files/x.bin'
+    )
+  })
+
+  it('uploadOfType: the type must match the file, within its size limit', async () => {
+    const { service, calls } = setup()
+    await service.uploadOfType(file('image/png'), 'pokemon', 'image')
+    expect(calls[0].folder).toBe('pokemon/images')
+    await expect(
+      service.uploadOfType(file('image/png'), 'pokemon', 'audio')
+    ).rejects.toBeInstanceOf(UploadFileTypeInvalidException)
+    await expect(
+      service.uploadOfType(file('image/png', Buffer.alloc(6 * 1024 * 1024)), 'p', 'image')
+    ).rejects.toBeInstanceOf(UploadFileTooLargeException)
+    await expect(service.uploadOfType(undefined, 'p', 'image')).rejects.toBeInstanceOf(
+      UploadFileRequiredException
+    )
+  })
+
+  it('generateUploadUrl: type and size checks; a driver that cannot presign is a 503', async () => {
+    const body = {
+      fileName: 'a.png',
+      fileType: 'image' as const,
+      folderName: 'f',
+      mimeType: 'image/png',
+      fileSize: 10
+    }
+    const { service, storage } = setup()
+    await expect(service.generateUploadUrl(body)).resolves.toMatchObject({
+      uploadUrl: 'u',
+      fileUrl: 'f'
+    })
+    await expect(
+      service.generateUploadUrl({ ...body, mimeType: 'audio/mpeg' })
+    ).rejects.toBeInstanceOf(UploadFileTypeInvalidException)
+    await expect(
+      service.generateUploadUrl({ ...body, fileSize: 6 * 1024 * 1024 })
+    ).rejects.toBeInstanceOf(UploadFileTooLargeException)
+    storage.presign.mockImplementationOnce(() => {
+      throw new ServiceUnavailableException('no')
+    })
+    await expect(service.generateUploadUrl(body)).rejects.toBeInstanceOf(
+      UploadPresignUnavailableException
     )
   })
 })

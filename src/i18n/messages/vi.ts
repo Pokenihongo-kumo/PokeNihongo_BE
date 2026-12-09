@@ -1520,5 +1520,21 @@ export const viMessages = {
     SAMPLE_TEXT_INVALID: 'Câu mẫu phải có từ 1 đến 200 ký tự',
     NO_SPEECH_RESULTS: 'Không nhận dạng được giọng nói trong file âm thanh',
     PROVIDER_FAILED: 'Dịch vụ giọng nói đang gặp lỗi, vui lòng thử lại'
+  },
+  upload: {
+    UPLOAD_SUCCESS: 'Upload file thành công',
+    FILES_UPLOAD_SUCCESS: 'Upload các file thành công',
+    UPLOAD_URL_SUCCESS: 'Tạo upload URL thành công',
+    FILE_REQUIRED: 'Vui lòng chọn file để upload',
+    FILE_TYPE_INVALID: 'Loại file không được hỗ trợ hoặc không khớp với loại đã chọn',
+    FILE_TOO_LARGE: 'File vượt quá dung lượng cho phép',
+    FOLDER_NAME_REQUIRED: 'Vui lòng cung cấp tên folder',
+    FOLDER_NAME_INVALID: 'Tên folder chỉ gồm chữ, số, dấu - và _, tối đa 50 ký tự',
+    FILE_NAME_INVALID: 'Tên file phải có từ 1 đến 255 ký tự',
+    MIME_TYPE_INVALID: 'MIME type không hợp lệ',
+    FILE_SIZE_INVALID: 'Kích thước file phải từ 1 byte đến 100MB',
+    TYPE_INVALID: 'Type phải là một trong: image, audio, video, document',
+    STORAGE_FAILED: 'Lưu file thất bại, vui lòng thử lại',
+    PRESIGN_UNAVAILABLE: 'Máy chủ này chưa hỗ trợ upload trực tiếp'
   }
 }

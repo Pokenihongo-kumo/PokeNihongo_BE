@@ -8,7 +8,7 @@ exports[`Upload contract (e2e) every route on success 1`] = `
         "publicId": "string",
         "url": "string",
       },
-      "message": "Upload image thành công!",
+      "message": "Upload file thành công",
       "statusCode": 201,
     },
     "httpStatus": 201,
@@ -19,7 +19,7 @@ exports[`Upload contract (e2e) every route on success 1`] = `
         "publicId": "string",
         "url": "string",
       },
-      "message": "Upload audio thành công!",
+      "message": "File uploaded",
       "statusCode": 201,
     },
     "httpStatus": 201,
@@ -30,27 +30,26 @@ exports[`Upload contract (e2e) every route on success 1`] = `
         "publicId": "string",
         "url": "string",
       },
-      "message": "Upload hình ảnh thành công!",
+      "message": "Upload file thành công",
       "statusCode": 201,
     },
     "httpStatus": 201,
   },
   "presignLocalDriver": {
     "body": {
-      "error": "Bad Request",
-      "message": "Đã xảy ra lỗi khi tạo upload URL. Vui lòng thử lại.",
-      "statusCode": 400,
-      "timestamp": "string",
+      "error": "SERVICE_UNAVAILABLE",
+      "message": "Máy chủ này chưa hỗ trợ upload trực tiếp",
+      "statusCode": 503,
     },
-    "httpStatus": 400,
+    "httpStatus": 503,
   },
   "upload": {
     "body": {
       "data": {
-        "message": "Upload thành công!",
         "publicId": "string",
         "url": "string",
       },
+      "message": "Upload file thành công",
       "statusCode": 201,
     },
     "httpStatus": 201,
@@ -58,10 +57,10 @@ exports[`Upload contract (e2e) every route on success 1`] = `
   "vocabularyAudio": {
     "body": {
       "data": {
-        "message": "Upload âm thanh từ vựng thành công!",
         "publicId": "string",
         "url": "string",
       },
+      "message": "Upload file thành công",
       "statusCode": 201,
     },
     "httpStatus": 201,
@@ -71,8 +70,8 @@ exports[`Upload contract (e2e) every route on success 1`] = `
       "data": {
         "audioUrl": "string",
         "imageUrl": "string",
-        "message": "Upload files từ vựng thành công!",
       },
+      "message": "Upload các file thành công",
       "statusCode": 201,
     },
     "httpStatus": 201,
@@ -80,10 +79,10 @@ exports[`Upload contract (e2e) every route on success 1`] = `
   "vocabularyImage": {
     "body": {
       "data": {
-        "message": "Upload hình ảnh từ vựng thành công!",
         "publicId": "string",
         "url": "string",
       },
+      "message": "Upload file thành công",
       "statusCode": 201,
     },
     "httpStatus": 201,
@@ -96,199 +95,205 @@ exports[`Upload contract (e2e) missing files and fields, wrong types 1`] = `
   "fileBadFolder": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "validation.INVALID_DATA",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "The folder name may only contain letters, digits, - and _, up to 50 characters",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "validation.INVALID_DATA",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Tên folder chỉ gồm chữ, số, dấu - và _, tối đa 50 ký tự",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "fileNoFile": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "Vui lòng chọn file để upload",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
+        "error": "UNPROCESSABLE_ENTITY",
         "message": "Vui lòng chọn file để upload",
-        "statusCode": 400,
-        "timestamp": "string",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "fileTypeMismatch": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "Với type "audio", chỉ chấp nhận file âm thanh (MP3, WAV, OGG). File hiện tại: image/png",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "The file type is not supported or does not match the chosen type",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "Với type "audio", chỉ chấp nhận file âm thanh (MP3, WAV, OGG). File hiện tại: image/png",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Loại file không được hỗ trợ hoặc không khớp với loại đã chọn",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "imageNoFile": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "Vui lòng chọn file hình ảnh để upload",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "Vui lòng chọn file hình ảnh để upload",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "imageNoFolder": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "Vui lòng cung cấp tên folder",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "A folder name is required",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "Vui lòng cung cấp tên folder",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Vui lòng cung cấp tên folder",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "imageNotAnImage": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "Chỉ chấp nhận file hình ảnh (JPEG, PNG, WEBP, GIF)",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "The file type is not supported or does not match the chosen type",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "Chỉ chấp nhận file hình ảnh (JPEG, PNG, WEBP, GIF)",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Loại file không được hỗ trợ hoặc không khớp với loại đã chọn",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "noToken": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "auth.MISSING_ACCESS_TOKEN",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNAUTHORIZED",
+        "message": "Please log in to continue",
+        "statusCode": 401,
       },
-      "httpStatus": 400,
+      "httpStatus": 401,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "auth.MISSING_ACCESS_TOKEN",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNAUTHORIZED",
+        "message": "Vui lòng đăng nhập để tiếp tục",
+        "statusCode": 401,
       },
-      "httpStatus": 400,
+      "httpStatus": 401,
     },
   },
   "uploadNoFile": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "Cannot read properties of undefined (reading 'originalname')",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "Cannot read properties of undefined (reading 'originalname')",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "vocabularyFilesNone": {
     "en": {
       "body": {
-        "data": "null",
-        "message": "Upload files từ vựng thành công!",
-        "statusCode": 201,
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
       },
-      "httpStatus": 201,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "data": "null",
-        "message": "Upload files từ vựng thành công!",
-        "statusCode": 201,
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
       },
-      "httpStatus": 201,
+      "httpStatus": 422,
     },
   },
   "vocabularyImageNoFile": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "Cannot read properties of undefined (reading 'originalname')",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Please choose a file to upload",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "Cannot read properties of undefined (reading 'originalname')",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng chọn file để upload",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
 }
@@ -299,61 +304,67 @@ exports[`Upload contract (e2e) presign errors 1`] = `
   "badFolder": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "validation.INVALID_DATA",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "The folder name may only contain letters, digits, - and _, up to 50 characters",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "validation.INVALID_DATA",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Tên folder chỉ gồm chữ, số, dấu - và _, tối đa 50 ký tự",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "tooLarge": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "File image không được vượt quá 5MB",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "The file is too large",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "File image không được vượt quá 5MB",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "File vượt quá dung lượng cho phép",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "typeMismatch": {
     "en": {
       "body": {
-        "error": "Bad Request",
-        "message": "File type "image" không khớp với MIME type "audio/mpeg". Chỉ chấp nhận hình ảnh (JPEG, PNG, WEBP, GIF)",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "The file type is not supported or does not match the chosen type",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "Bad Request",
-        "message": "File type "image" không khớp với MIME type "audio/mpeg". Chỉ chấp nhận hình ảnh (JPEG, PNG, WEBP, GIF)",
-        "statusCode": 400,
-        "timestamp": "string",
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Loại file không được hỗ trợ hoặc không khớp với loại đã chọn",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
 }

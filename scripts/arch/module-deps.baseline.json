@@ -9,11 +9,11 @@
     "prismaOutsideRepoFiles": 0,
     "httpSchemasInEntities": 0,
     "handWrittenEnvelopes": 2,
-    "serviceEnvelopeFiles": 6,
+    "serviceEnvelopeFiles": 5,
     "controllerTranslateFiles": 3,
     "prismaOutsideRepoCalls": 0,
     "serviceStatusCodes": 11,
-    "serviceMessages": 19,
+    "serviceMessages": 18,
     "controllerTranslateCalls": 3
   },
   "details": {
@@ -68,7 +68,6 @@
       "modules/lesson-content/lesson-content.service.ts",
       "modules/payment/payment.service.ts",
       "modules/pokemon/pokemon.service.ts",
-      "modules/upload/upload.service.ts",
       "modules/vocabulary/vocabulary-import.service.ts"
     ],
     "controllerTranslateFiles": [
