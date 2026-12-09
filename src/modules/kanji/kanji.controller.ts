@@ -38,12 +38,10 @@ import {
   ApiResponse,
   ApiTags
 } from '@nestjs/swagger'
-import { KanjiWithMeaningsResponseSwaggerDTO } from './dto/kanji-with-meanings.dto'
 import {
+  KanjiWithMeaningsResponseSwaggerDTO,
   UpdateKanjiWithMeaningsSwaggerDTO,
-  UpdateKanjiWithMeaningsResponseSwaggerDTO
-} from './dto/update-kanji-with-meanings.dto'
-import {
+  UpdateKanjiWithMeaningsResponseSwaggerDTO,
   KanjiSwaggerResponseDTO,
   KanjiListSwaggerResponseDTO,
   GetKanjiListQuerySwaggerDTO,

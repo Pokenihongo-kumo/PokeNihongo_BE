@@ -4,7 +4,7 @@ import { MeaningService } from '@/modules/meaning/meaning.service'
 import { TranslationService } from '@/modules/translation/translation.service'
 import { MeaningAlreadyExistsException } from '@/modules/vocabulary/dto/vocabulary.error'
 import { Injectable, Logger } from '@nestjs/common'
-import type { Translations } from './dto/create-vocabulary-full.dto'
+import type { Translations } from './dto/vocabulary.zod-dto'
 import { VocabularyRepo } from './vocabulary.repo'
 
 @Injectable()
