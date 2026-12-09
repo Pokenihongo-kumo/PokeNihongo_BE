@@ -25,8 +25,6 @@ export const ShopRarityPriceSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetShopRarityPriceDetailSchema = ShopRarityPriceSchema
-
 // Type exports
 export type ShopRarityPrice = z.infer<typeof ShopRarityPriceSchema>
 // Field for query

@@ -33,8 +33,6 @@ export const GachaRollHistorySchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetGachaRollHistoryDetailSchema = GachaRollHistorySchema
-
 // Type exports
 export type GachaRollHistory = z.infer<typeof GachaRollHistorySchema>
 // Field for query

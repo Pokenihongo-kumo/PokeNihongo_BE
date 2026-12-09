@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GetUserSeasonHistoryDetailSchema,
-  UserSeasonHistorySchema
-} from '../entities/user-season-history.entity'
+import { UserSeasonHistorySchema } from '../entities/user-season-history.entity'
 
 // Create Schema
 
@@ -66,9 +63,7 @@ export class GetUserSeasonHistoryParamsDTO extends createZodDto(
   GetUserSeasonHistoryParamsSchema
 ) {}
 
-export const GetUserSeasonHistoryDetailResSchema = resSchema(
-  GetUserSeasonHistoryDetailSchema
-)
+export const GetUserSeasonHistoryDetailResSchema = resSchema(UserSeasonHistorySchema)
 
 export type GetUserSeasonHistoryDetailRes = z.infer<
   typeof GetUserSeasonHistoryDetailResSchema

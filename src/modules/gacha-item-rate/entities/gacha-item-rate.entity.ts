@@ -25,8 +25,6 @@ export const GachaItemRateSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetGachaItemRateDetailSchema = GachaItemRateSchema
-
 // Type exports
 export type GachaItemRate = z.infer<typeof GachaItemRateSchema>
 // Field for query

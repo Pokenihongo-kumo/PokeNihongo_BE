@@ -30,8 +30,6 @@ export const UserSubscriptionSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetUserSubscriptionDetailSchema = UserSubscriptionSchema
-
 // Type exports
 export type UserSubscription = z.infer<typeof UserSubscriptionSchema>
 // Field for query

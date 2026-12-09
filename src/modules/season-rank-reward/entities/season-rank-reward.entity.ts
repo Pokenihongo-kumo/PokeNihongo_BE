@@ -22,8 +22,6 @@ export const SeasonRankRewardSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetSeasonRankRewardDetailSchema = SeasonRankRewardSchema
-
 // Type exports
 export type SeasonRankReward = z.infer<typeof SeasonRankRewardSchema>
 // Field for query

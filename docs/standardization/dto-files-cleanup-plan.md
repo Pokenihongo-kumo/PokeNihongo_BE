@@ -1,6 +1,6 @@
 # Plan gom file và sửa tên trong `dto/`
 
-Trạng thái: **batch 1–4 xong**, batch 5 (tùy chọn) chưa làm, chờ người dùng quyết. Batch 1 `57be06d3` (merge `dev` @ `5963e68b`), batch 2 `43183032` (@ `82af5b43`), batch 3 `07afdb4b` (@ `0bb8ad96`), batch 4 `a14f2742` (@ `b96fda01`); chi tiết ở tracker mục 12. Từ 2026-12-09 không dùng worktree nữa: cắt nhánh từ `dev` ngay trên checkout chính, merge rồi xóa nhánh (thay cho hướng dẫn worktree bên dưới). Viết 2026-12-08, đối chiếu `dev` @ `b2f9b63b`. Quy tắc theo [backend-convention](backend-convention.md) mục 1–2 và [schema-dto-layout-plan](schema-dto-layout-plan.md). Không làm CQRS.
+Trạng thái: **xong cả 5 batch**. Batch 5 làm 2026-12-09 theo bảng đã duyệt (chỉ 4/21 là entity kèm quan hệ; 14 bí danh xóa, 3 shape response dời sang `dto/`), chi tiết ở tracker. Batch 1 `57be06d3` (merge `dev` @ `5963e68b`), batch 2 `43183032` (@ `82af5b43`), batch 3 `07afdb4b` (@ `0bb8ad96`), batch 4 `a14f2742` (@ `b96fda01`); chi tiết ở tracker mục 12. Từ 2026-12-09 không dùng worktree nữa: cắt nhánh từ `dev` ngay trên checkout chính, merge rồi xóa nhánh (thay cho hướng dẫn worktree bên dưới). Viết 2026-12-08, đối chiếu `dev` @ `b2f9b63b`. Quy tắc theo [backend-convention](backend-convention.md) mục 1–2 và [schema-dto-layout-plan](schema-dto-layout-plan.md). Không làm CQRS.
 
 ## 1. Đích
 

@@ -18,8 +18,6 @@ export const RoundQuestionsAnswerLogSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetRoundQuestionsAnswerLogDetailSchema = RoundQuestionsAnswerLogSchema
-
 // Type exports
 export type RoundQuestionsAnswerLog = z.infer<typeof RoundQuestionsAnswerLogSchema>
 // Field for query

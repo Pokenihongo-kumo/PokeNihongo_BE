@@ -33,11 +33,6 @@ export const NotificationSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetNotificationDetailSchema = NotificationSchema.extend({
-  title: z.string().nullable(),
-  body: z.string().nullable()
-})
-
 // Type exports
 export type Notification = z.infer<typeof NotificationSchema>
 // Field for query

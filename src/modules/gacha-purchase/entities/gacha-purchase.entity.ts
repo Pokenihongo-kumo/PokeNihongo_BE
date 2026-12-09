@@ -21,8 +21,6 @@ export const GachaPurchaseSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetGachaPurchaseDetailSchema = GachaPurchaseSchema.extend({})
-
 // Type exports
 export type GachaPurchase = z.infer<typeof GachaPurchaseSchema>
 

@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GetSubscriptionFeatureDetailSchema,
-  SubscriptionFeatureSchema
-} from '../entities/subscription-feature.entity'
+import { SubscriptionFeatureSchema } from '../entities/subscription-feature.entity'
 
 // Create Schema
 
@@ -68,9 +65,7 @@ export class GetSubscriptionFeatureParamsDTO extends createZodDto(
   GetSubscriptionFeatureParamsSchema
 ) {}
 
-export const GetSubscriptionFeatureDetailResSchema = resSchema(
-  GetSubscriptionFeatureDetailSchema
-)
+export const GetSubscriptionFeatureDetailResSchema = resSchema(SubscriptionFeatureSchema)
 
 export type GetSubscriptionFeatureDetailRes = z.infer<
   typeof GetSubscriptionFeatureDetailResSchema

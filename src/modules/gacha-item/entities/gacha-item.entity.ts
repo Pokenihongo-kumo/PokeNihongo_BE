@@ -31,7 +31,7 @@ export const GetRandomGachaItemTypeSchema = z.object({
   typeIds: z.array(z.number()).default([])
 })
 
-export const GetGachaItemDetailSchema = GachaItemSchema.extend({
+export const GachaItemWithRelationsSchema = GachaItemSchema.extend({
   pokemon: PokemonSchema.pick({
     id: true,
     nameJp: true,
