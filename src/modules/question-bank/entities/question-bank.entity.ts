@@ -1,11 +1,6 @@
 import { hasJapaneseText } from '@/common/utils/japanese-text'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
 import { QuestionType, RoleSpeaking } from '@prisma/client'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Japanese text, or a blank to fill in (_ or the full-width ＿)
 export const isQuestionText = (text: string) =>

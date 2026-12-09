@@ -1,10 +1,5 @@
 import { TranslationMessage } from '@/i18n/message-keys'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Segments start with a letter (module.field); see TRANSLATION_KEY_FORMAT
 const isValidTranslationKey = (key: string): boolean =>

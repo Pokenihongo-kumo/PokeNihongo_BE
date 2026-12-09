@@ -3,12 +3,7 @@ import {
   WalletTransactionSourceType,
   WalletTransactionType
 } from '@/common/constants/wallet-transaction.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 export const WalletTransactionSchema = z.object({
   id: z.number(),
   walletId: z.number(),

@@ -1,14 +1,8 @@
 import { TypeOfVerificationCode } from '@/common/constants/auth.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-
 // Emails are stored lowercase: every auth input is trimmed and lowercased the
 // same way (login already did; forgot-password, OTP and check-email did not)
 export const emailSchema = z.string().trim().toLowerCase().email()
-patchNestJsSwagger()
-
 export const DeviceSchema = z.object({
   id: z.number(),
   userId: z.number(),

@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreateMatchRoundBodyDTO,
@@ -31,7 +30,6 @@ import { MatchRoundService } from './match-round.service'
 
 @Controller('match-round')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class MatchRoundController {
   constructor(private readonly matchRoundService: MatchRoundService) {}
 

@@ -18,7 +18,6 @@ import {
   HttpCode,
   HttpStatus
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreatedWalletBodyDTO,
@@ -33,7 +32,6 @@ import { WalletService } from './wallet.service'
 
 @Controller('wallet')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class WalletController {
   constructor(private readonly walletService: WalletService) {}
 

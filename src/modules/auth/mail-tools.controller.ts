@@ -7,13 +7,6 @@ import { ResponseMessage } from '@/common/decorators/custom'
 import { RateLimit } from '@/common/decorators/rate-limit.decorator'
 import { RateLimitGuard } from '@/common/guards/rate-limit.guard'
 import { BadRequestException, Controller, Post, Query, UseGuards } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiOperation,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { OtpService } from './otp.service'
 import { OtpPurpose } from './otp-value'
 
@@ -37,24 +30,13 @@ const typeQuery = {
 // and the route permission (they were public), and share the OTP counters of
 // /auth, so they cannot be used to get around those limits
 @Controller('mail')
-@ApiTags('Mail')
-@ApiBearerAuth('access-token')
 export class MailToolsController {
   constructor(private readonly otpService: OtpService) {}
 
   @Post('send-otp')
   @UseGuards(RateLimitGuard)
   @RateLimit(otpSendLimits((req) => req.query?.email))
-  @ApiOperation({ summary: 'Gửi mã OTP qua email' })
-  @ApiResponse({ status: 200, description: 'Đã gửi mã OTP thành công' })
   @ResponseMessage('Đã gửi mã OTP thành công')
-  @ApiQuery({
-    name: 'email',
-    required: true,
-    type: String,
-    description: 'Email nhận mã OTP'
-  })
-  @ApiQuery(typeQuery)
   async sendOtp(@Query('email') email: string, @Query('type') type?: string) {
     const template = 'otp'
     const content = 'Mã OTP của bạn là: '
@@ -71,22 +53,7 @@ export class MailToolsController {
   @Post('verify-otp')
   @UseGuards(RateLimitGuard)
   @RateLimit(otpVerifyLimits((req) => req.query?.email))
-  @ApiOperation({ summary: 'Xác thực mã OTP' })
-  @ApiResponse({ status: 200, description: 'Xác thực mã OTP thành công' })
   @ResponseMessage('Xác thực mã OTP thành công')
-  @ApiQuery({
-    name: 'otp',
-    required: true,
-    type: String,
-    description: 'Mã OTP cần xác thực'
-  })
-  @ApiQuery({
-    name: 'email',
-    required: true,
-    type: String,
-    description: 'Email đã nhận mã OTP'
-  })
-  @ApiQuery(typeQuery)
   async verifyOtpController(
     @Query('email') email: string,
     @Query('otp') otp: string,

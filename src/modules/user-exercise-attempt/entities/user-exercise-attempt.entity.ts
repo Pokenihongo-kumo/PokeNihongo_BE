@@ -1,10 +1,5 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
 import { LessonContentsType } from '@prisma/client'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // ExerciseAttemptStatus enum
 export const ExerciseAttemptStatusSchema = z.enum([

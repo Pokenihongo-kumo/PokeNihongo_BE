@@ -15,28 +15,7 @@ import {
   Put,
   Query
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
-import {
-  CreateFlashcardCardSwaggerDTO,
-  CreateFlashcardDeckSwaggerDTO,
-  DeleteFlashcardCardsBodySwaggerDTO,
-  FlashcardImportCardsBodySwaggerDTO,
-  FlashcardReadBodySwaggerDTO,
-  FlashcardReviewActionSwaggerDTO,
-  FlashcardReviewQuerySwaggerDTO,
-  GetFlashcardCardListQuerySwaggerDTO,
-  GetFlashcardDeckListQuerySwaggerDTO,
-  UpdateFlashcardCardSwaggerDTO,
-  UpdateFlashcardDeckSwaggerDTO
-} from './dto/flashcard.dto'
 import {
   CreateFlashcardCardBody,
   CreateFlashcardCardBodyDTO,
@@ -61,16 +40,11 @@ import {
 } from './dto/flashcard.zod-dto'
 import { FlashcardService } from './flashcard.service'
 
-@ApiTags('Flashcards')
-@ApiBearerAuth()
 @Controller('flashcards')
 export class FlashcardController {
   constructor(private readonly flashcardService: FlashcardService) {}
 
   @Post('decks')
-  @ApiOperation({ summary: 'Tạo bộ flashcard mới' })
-  @ApiResponse({ status: 201, type: MessageResDTO })
-  @ApiBody({ type: CreateFlashcardDeckSwaggerDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.CREATE_DECK_SUCCESS)
   async createDeck(
@@ -81,9 +55,6 @@ export class FlashcardController {
   }
 
   @Put('decks/cards')
-  @ApiOperation({ summary: 'Cập nhật thông tin thẻ flashcard' })
-  @ApiResponse({ status: 200, type: MessageResDTO })
-  @ApiBody({ type: UpdateFlashcardCardSwaggerDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.UPDATE_CARD_SUCCESS)
   async updateCard(
@@ -101,9 +72,6 @@ export class FlashcardController {
   }
 
   @Put('read')
-  @ApiOperation({ summary: 'Đánh dấu đã đọc thẻ flashcard' })
-  @ApiResponse({ status: 200, type: MessageResDTO })
-  @ApiBody({ type: FlashcardReadBodySwaggerDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.UPDATE_CARD_SUCCESS)
   async markRead(
@@ -121,9 +89,6 @@ export class FlashcardController {
   }
 
   @Get('decks')
-  @ApiOperation({ summary: 'Lấy danh sách bộ flashcard của người dùng' })
-  @ApiResponse({ status: 200, type: PaginationResponseDTO })
-  @ApiQuery({ type: GetFlashcardDeckListQuerySwaggerDTO })
   @ZodSerializerDto(PaginationResponseDTO)
   @ResponseMessage(FlashcardMessage.GET_DECK_LIST_SUCCESS)
   async getDecks(
@@ -134,8 +99,6 @@ export class FlashcardController {
   }
 
   @Get('decks/:deckId')
-  @ApiOperation({ summary: 'Lấy chi tiết bộ flashcard (kèm danh sách thẻ)' })
-  @ApiResponse({ status: 200, type: MessageResDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.GET_DECK_SUCCESS)
   async getDeckById(
@@ -147,8 +110,6 @@ export class FlashcardController {
   }
 
   @Get('decks/:deckId/export')
-  @ApiOperation({ summary: 'Xuất dữ liệu bộ flashcard (phục vụ offline cache)' })
-  @ApiResponse({ status: 200, type: MessageResDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.EXPORT_DECK_SUCCESS)
   async exportDeck(
@@ -160,9 +121,6 @@ export class FlashcardController {
   }
 
   @Put('decks/:deckId')
-  @ApiOperation({ summary: 'Cập nhật thông tin bộ flashcard' })
-  @ApiResponse({ status: 200, type: MessageResDTO })
-  @ApiBody({ type: UpdateFlashcardDeckSwaggerDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.UPDATE_DECK_SUCCESS)
   async updateDeck(
@@ -178,9 +136,6 @@ export class FlashcardController {
   }
 
   @Delete('decks/cards')
-  @ApiOperation({ summary: 'Xóa cứng nhiều thẻ flashcard' })
-  @ApiBody({ type: DeleteFlashcardCardsBodySwaggerDTO })
-  @ApiResponse({ status: 200, type: MessageResDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.DELETE_CARD_SUCCESS)
   async deleteCards(
@@ -192,8 +147,6 @@ export class FlashcardController {
 
   // The app's delete deck (src/services/flashcard deleteDeck): soft delete
   @Delete('decks/:deckId')
-  @ApiOperation({ summary: 'Xóa bộ flashcard' })
-  @ApiResponse({ status: 200, type: MessageResDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.DELETE_DECK_SUCCESS)
   async deleteDeck(
@@ -204,9 +157,6 @@ export class FlashcardController {
   }
 
   @Get('decks/:deckId/cards')
-  @ApiOperation({ summary: 'Lấy danh sách thẻ trong bộ flashcard' })
-  @ApiResponse({ status: 200, type: PaginationResponseDTO })
-  @ApiQuery({ type: GetFlashcardCardListQuerySwaggerDTO })
   @ZodSerializerDto(PaginationResponseDTO)
   @ResponseMessage(FlashcardMessage.GET_DECK_SUCCESS)
   async getDeckCards(
@@ -224,9 +174,6 @@ export class FlashcardController {
   }
 
   @Post('decks/:deckId/cards')
-  @ApiOperation({ summary: 'Thêm một thẻ mới vào bộ flashcard' })
-  @ApiResponse({ status: 201, type: MessageResDTO })
-  @ApiBody({ type: CreateFlashcardCardSwaggerDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.CREATE_CARD_SUCCESS)
   async createCard(
@@ -245,11 +192,6 @@ export class FlashcardController {
 
   @Post('decks/:deckId/cards/import')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({
-    summary: 'Import nhiều thẻ từ Vocabulary/Kanji/Grammar vào bộ flashcard'
-  })
-  @ApiResponse({ status: 200, type: MessageResDTO })
-  @ApiBody({ type: FlashcardImportCardsBodySwaggerDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.IMPORT_CARD_SUCCESS)
   async importCards(
@@ -267,9 +209,6 @@ export class FlashcardController {
   }
 
   @Get('decks/:deckId/review')
-  @ApiOperation({ summary: 'Lấy danh sách thẻ đến hạn ôn tập (SRS)' })
-  @ApiResponse({ status: 200, type: PaginationResponseDTO })
-  @ApiQuery({ type: FlashcardReviewQuerySwaggerDTO })
   @ZodSerializerDto(PaginationResponseDTO)
   @ResponseMessage(FlashcardMessage.GET_REVIEW_LIST_SUCCESS)
   async getReviewCards(
@@ -288,9 +227,6 @@ export class FlashcardController {
 
   @Post('review')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Ghi nhận kết quả ôn tập của một thẻ flashcard' })
-  @ApiResponse({ status: 200, type: MessageResDTO })
-  @ApiBody({ type: FlashcardReviewActionSwaggerDTO })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(FlashcardMessage.REVIEW_CARD_SUCCESS)
   async reviewCard(

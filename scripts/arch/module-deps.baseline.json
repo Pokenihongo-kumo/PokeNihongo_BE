@@ -8,7 +8,7 @@
     "sharedModuleBusinessProviders": 0,
     "prismaOutsideRepoFiles": 0,
     "httpSchemasInEntities": 0,
-    "handWrittenEnvelopes": 3,
+    "handWrittenEnvelopes": 2,
     "serviceEnvelopeFiles": 6,
     "controllerTranslateFiles": 3,
     "prismaOutsideRepoCalls": 0,
@@ -60,7 +60,6 @@
     "prismaOutsideRepoFiles": [],
     "httpSchemasInEntities": [],
     "handWrittenEnvelopes": [
-      "common/decorators/api-errors.decorator.ts",
       "modules/match-round/dto/match-round.zod-dto.ts",
       "shared/models/response.model.ts"
     ],

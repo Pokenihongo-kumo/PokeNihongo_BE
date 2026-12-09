@@ -13,14 +13,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiParam,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
 import { AuthenticationGuard } from '@/common/guards/authentication.guard'
@@ -34,34 +26,17 @@ import {
   LessonCategoryResponseDTO,
   LessonCategoryListResponseDTO
 } from './dto/lesson-category.zod-dto'
-import {
-  LessonCategoryResponseSwaggerDTO,
-  LessonCategoryListResponseSwaggerDTO,
-  CreateLessonCategorySwaggerDTO,
-  UpdateLessonCategorySwaggerDTO
-} from './dto/lesson-category.dto'
 import { MessageResDTO } from '@/shared/dtos/response.dto'
 
-@ApiTags('Lesson Categories')
 @Controller('lesson-categories')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class LessonCategoryController {
   constructor(private readonly lessonCategoryService: LessonCategoryService) {}
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Tạo danh mục bài học mới' })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo danh mục bài học thành công',
-    type: LessonCategoryResponseSwaggerDTO
-  })
-  @ApiResponse({ status: 400, description: 'Dữ liệu không hợp lệ' })
-  @ApiResponse({ status: 409, description: 'Danh mục bài học đã tồn tại' })
   // Writes return the stored row (nameKey); was the translated view schema: 500
   @ZodSerializerDto(LessonCategoryEntityResponseDTO)
-  @ApiBody({ type: CreateLessonCategorySwaggerDTO })
   @ResponseMessage(LessonCategoryMessage.CREATE_SUCCESS)
   async createLessonCategory(@Body() body: CreateLessonCategoryBodyDTO) {
     return this.lessonCategoryService.createLessonCategory(body)
@@ -69,8 +44,6 @@ export class LessonCategoryController {
 
   @Post('create-defaults')
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Tạo các danh mục bài học mặc định' })
-  @ApiResponse({ status: 201, description: 'Tạo danh mục bài học mặc định thành công' })
   async createDefaultLessonCategories() {
     const results = await this.lessonCategoryService.createDefaultLessonCategories()
     // the page fields of this route's old answer are kept
@@ -85,16 +58,7 @@ export class LessonCategoryController {
   }
 
   @Put(':id')
-  @ApiOperation({ summary: 'Cập nhật danh mục bài học' })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật danh mục bài học thành công',
-    type: LessonCategoryResponseSwaggerDTO
-  })
-  @ApiResponse({ status: 404, description: 'Không tìm thấy danh mục bài học' })
-  @ApiResponse({ status: 409, description: 'Danh mục bài học đã tồn tại' })
   @ZodSerializerDto(LessonCategoryEntityResponseDTO)
-  @ApiBody({ type: UpdateLessonCategorySwaggerDTO })
   @ResponseMessage(LessonCategoryMessage.UPDATE_SUCCESS)
   async updateLessonCategory(
     @Param() params: GetLessonCategoryByIdParamsDTO,
@@ -105,10 +69,6 @@ export class LessonCategoryController {
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Xóa danh mục bài học' })
-  @ApiParam({ name: 'id', type: Number, description: 'ID của danh mục bài học' })
-  @ApiResponse({ status: 204, description: 'Xóa danh mục bài học thành công' })
-  @ApiResponse({ status: 404, description: 'Không tìm thấy danh mục bài học' })
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(LessonCategoryMessage.DELETE_SUCCESS)
   async deleteLessonCategory(@Param() params: GetLessonCategoryByIdParamsDTO) {
@@ -116,12 +76,6 @@ export class LessonCategoryController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Lấy danh sách danh mục bài học' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách danh mục bài học thành công',
-    type: LessonCategoryListResponseSwaggerDTO
-  })
   @ZodSerializerDto(LessonCategoryListResponseDTO)
   @ResponseMessage(LessonCategoryMessage.GET_LIST_SUCCESS)
   async getLessonCategoryList(
@@ -132,14 +86,6 @@ export class LessonCategoryController {
   }
 
   @Get('by-id/:id')
-  @ApiOperation({ summary: 'Lấy thông tin danh mục bài học theo ID' })
-  @ApiParam({ name: 'id', type: Number, description: 'ID của danh mục bài học' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thông tin danh mục bài học thành công',
-    type: LessonCategoryResponseSwaggerDTO
-  })
-  @ApiResponse({ status: 404, description: 'Không tìm thấy danh mục bài học' })
   @ZodSerializerDto(LessonCategoryResponseDTO)
   @ResponseMessage(LessonCategoryMessage.GET_SUCCESS)
   async getLessonCategoryById(
@@ -150,13 +96,6 @@ export class LessonCategoryController {
   }
 
   @Get('by-slug/:slug')
-  @ApiOperation({ summary: 'Lấy thông tin danh mục bài học theo slug' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thông tin danh mục bài học thành công',
-    type: LessonCategoryResponseSwaggerDTO
-  })
-  @ApiResponse({ status: 404, description: 'Không tìm thấy danh mục bài học' })
   @ZodSerializerDto(LessonCategoryResponseDTO)
   @ResponseMessage(LessonCategoryMessage.GET_SUCCESS)
   async getLessonCategoryBySlug(@Param('slug') slug: string, @I18nLang() lang: string) {

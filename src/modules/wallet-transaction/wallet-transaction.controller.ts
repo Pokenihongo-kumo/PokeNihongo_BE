@@ -15,7 +15,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   GetWalletTransactionDetailResDTO,
@@ -29,7 +28,6 @@ import { WalletTransactionService } from './wallet-transaction.service'
 // (GET list and GET :id used to be public)
 @Controller('wallet-transaction')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class WalletTransactionController {
   constructor(private readonly walletTransactionService: WalletTransactionService) {}
 

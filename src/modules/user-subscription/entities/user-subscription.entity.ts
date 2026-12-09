@@ -1,10 +1,5 @@
 import { UserSubscriptionStatus } from '@/common/constants/subscription.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base UserSubscription Schema
 export const UserSubscriptionSchema = z.object({

@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreatedShopBannerBodyInputDTO,
@@ -32,7 +31,6 @@ import { ShopBannerService } from './shop-banner.service'
 
 @Controller('shop-banner')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class ShopBannerController {
   constructor(private readonly shopBannerService: ShopBannerService) {}
 

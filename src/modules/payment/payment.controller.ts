@@ -13,7 +13,6 @@ import {
   Query,
   Res
 } from '@nestjs/common'
-import { ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { CreatePayOSPaymentBodyDTO, PaymentLinkResDTO } from './dto/payment.zod-dto'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { PaymentService } from './payment.service'
@@ -23,8 +22,6 @@ export class PaymentController {
   constructor(private readonly paymentService: PaymentService) {}
 
   @Post('/payos')
-  @ApiOperation({ summary: 'Tạo thanh toán PayOS' })
-  @ApiResponse({ status: 201, description: 'Tạo link thanh toán thành công' })
   @ZodSerializerDto(PaymentLinkResDTO)
   async createPayOSPayment(
     @Body() paymentData: CreatePayOSPaymentBodyDTO,
@@ -40,8 +37,6 @@ export class PaymentController {
 
   @Get('/payos/return')
   @IsPublic()
-  @ApiOperation({ summary: 'PayOS return URL handler' })
-  @ApiResponse({ status: 302, description: 'Redirect về frontend' })
   // code/status/cancel in the query are ignored: the state comes from PayOS
   async handlePayOSReturn(
     @Query('orderCode') orderCode: string,
@@ -59,8 +54,6 @@ export class PaymentController {
 
   @Get('/payos/cancel')
   @IsPublic()
-  @ApiOperation({ summary: 'PayOS cancel URL handler' })
-  @ApiResponse({ status: 302, description: 'Redirect về frontend' })
   async handlePayOSCancel(
     @Query('orderCode') orderCode: string,
     @Res() res: any,
@@ -79,8 +72,6 @@ export class PaymentController {
   @Post('/payos/webhook')
   @IsPublic()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'PayOS webhook' })
-  @ApiResponse({ status: 200, description: 'Webhook xử lý thành công' })
   @ResponseMessage(PaymentMessage.UPDATE_SUCCESS)
   async handlePayOSWebhook(@Body() body: unknown) {
     await this.paymentService.handlePayOSWebhook(body)

@@ -1,11 +1,6 @@
 import { GachaBannerStatus } from '@/common/constants/shop-banner.constant'
 import { PokemonSchema } from '@/modules/pokemon/entities/pokemon.entity'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 export const GachaBannerSchema = z.object({
   id: z.number(),
   nameKey: z.string(),

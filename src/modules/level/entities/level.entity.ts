@@ -1,12 +1,7 @@
 import { LEVEL_TYPE } from '@/common/constants/level.constant'
 import { LevelMessage } from '@/i18n/message-keys'
 import { RewardSchema } from '@/modules/reward/entities/reward.entity'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 // Data shapes only; request and response schemas live in dto/level.zod-dto.ts
 
 export const LevelSchema = z.object({

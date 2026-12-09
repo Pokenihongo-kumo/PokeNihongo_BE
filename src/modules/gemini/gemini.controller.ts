@@ -15,15 +15,6 @@ import {
   Logger
 } from '@nestjs/common'
 import { ZodSerializerDto } from 'nestjs-zod'
-import {
-  ApiTags,
-  ApiOperation,
-  ApiBody,
-  ApiBearerAuth,
-  ApiResponse,
-  ApiQuery,
-  ApiConsumes
-} from '@nestjs/swagger'
 import { FileInterceptor, AnyFilesInterceptor } from '@nestjs/platform-express'
 import { GeminiService } from './gemini.service'
 import {
@@ -42,9 +33,7 @@ import {
   PronunciationAssessmentResDTO
 } from './dto/pronunciation-assessment.dto'
 
-@ApiTags('Gemini')
 @Controller('gemini')
-@ApiBearerAuth()
 export class GeminiController {
   private readonly logger = new Logger(GeminiController.name)
 
@@ -55,14 +44,6 @@ export class GeminiController {
 
   @Post('recommendations')
   @UseInterceptors(AnyFilesInterceptor())
-  @ApiConsumes('multipart/form-data')
-  @ApiOperation({ summary: 'Lấy gợi ý cá nhân hóa dựa trên dữ liệu học tập' })
-  @ApiBody({ type: RecommendationsMultipartDto })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy gợi ý cá nhân hóa thành công',
-    type: Object
-  })
   async getPersonalizedRecommendations(
     @ActiveUser('userId') userId: number,
     @Body() body: RecommendationsMultipartDto
@@ -99,9 +80,6 @@ export class GeminiController {
   // SRS-only recommendations (Vocabulary/Grammar/Kanji) + tạo SRS
   @Post('recommendations/srs')
   @UseInterceptors(AnyFilesInterceptor())
-  @ApiConsumes('multipart/form-data')
-  @ApiOperation({ summary: 'Gợi ý ôn tập SRS (Vocabulary/Grammar/Kanji)' })
-  @ApiBody({ type: RecommendationsMultipartDto })
   async getSrsRecommendations(
     @ActiveUser('userId') userId: number,
     @Body() body: RecommendationsMultipartDto,
@@ -156,12 +134,6 @@ export class GeminiController {
   // Skill recommendations (Reading/Listening/Speaking) - tạo SRS cho TEST/EXERCISE
   @Post('recommendations/skills')
   @UseInterceptors(AnyFilesInterceptor())
-  @ApiConsumes('multipart/form-data')
-  @ApiOperation({
-    summary:
-      'Gợi ý luyện kỹ năng (Reading/Listening/Speaking) - recommend TEST/EXERCISE đã làm sai'
-  })
-  @ApiBody({ type: RecommendationsMultipartDto })
   async getSkillRecommendations(
     @ActiveUser('userId') userId: number,
     @Body() body: RecommendationsMultipartDto
@@ -210,12 +182,6 @@ export class GeminiController {
           : callback(new BadRequestException('File audio không hợp lệ'), false)
     })
   )
-  @ApiConsumes('multipart/form-data')
-  @ApiOperation({
-    summary: 'Chấm phát âm một câu tiếng Nhật so với câu mẫu',
-    description:
-      'multipart: audio (file ghi âm) + referenceText. Trả về JSON đánh giá của Gemini: Overall, TranscribedText, MatchScore, Syllables.'
-  })
   @ZodSerializerDto(PronunciationAssessmentResDTO)
   async assessPronunciation(
     @Body() body: PronunciationAssessmentBodyDTO,
@@ -230,9 +196,6 @@ export class GeminiController {
 
   // Saved recommendations
   @Get('recommendations/saved')
-  @ApiOperation({ summary: 'Danh sách recommendations đã lưu trong DB' })
-  @ApiQuery({ name: 'status', required: false })
-  @ApiQuery({ name: 'limit', required: false, type: Number })
   async listSaved(
     @ActiveUser('userId') userId: number,
     @Query() query: ListSavedRecommendationsQueryDto,
@@ -250,14 +213,12 @@ export class GeminiController {
 
   // Saved recommendations
   @Get('recommendations/my')
-  @ApiOperation({ summary: 'Danh sách recommendations của user' })
   async listMyRecommendations(@ActiveUser('userId') userId: number) {
     const data = await this.geminiService.listMyRecommendations(userId, 50, 'en')
     return { statusCode: 200, data, message: 'GET_SUCCESS' }
   }
 
   @Put('recommendations/:id/status')
-  @ApiOperation({ summary: 'Cập nhật trạng thái recommendation' })
   async updateRecStatus(
     @ActiveUser('userId') userId: number,
     @Param('id') id: string,
