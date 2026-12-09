@@ -16,8 +16,6 @@ export const MatchParticipantSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetMatchParticipantDetailSchema = MatchParticipantSchema
-
 // Type exports
 export type MatchParticipant = z.infer<typeof MatchParticipantSchema>
 // Field for query

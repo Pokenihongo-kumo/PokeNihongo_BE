@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GetShopRarityPriceDetailSchema,
-  ShopRarityPriceSchema
-} from '../entities/shop-rarity-price.entity'
+import { ShopRarityPriceSchema } from '../entities/shop-rarity-price.entity'
 
 // Create Schema
 
@@ -65,7 +62,7 @@ export class GetShopRarityPriceParamsDTO extends createZodDto(
   GetShopRarityPriceParamsSchema
 ) {}
 
-export const GetShopRarityPriceDetailResSchema = resSchema(GetShopRarityPriceDetailSchema)
+export const GetShopRarityPriceDetailResSchema = resSchema(ShopRarityPriceSchema)
 
 export type GetShopRarityPriceDetailRes = z.infer<
   typeof GetShopRarityPriceDetailResSchema

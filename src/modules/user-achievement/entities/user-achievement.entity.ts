@@ -24,8 +24,6 @@ export const UserAchievementSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetUserAchievementDetailSchema = UserAchievementSchema
-
 // Type exports
 export type UserAchievement = z.infer<typeof UserAchievementSchema>
 // Field for query

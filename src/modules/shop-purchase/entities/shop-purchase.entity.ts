@@ -23,7 +23,7 @@ export const ShopPurchaseSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetShopPurchaseDetailSchema = ShopPurchaseSchema.extend({
+export const ShopPurchaseWithRelationsSchema = ShopPurchaseSchema.extend({
   shopItem: ShopItemSchema.nullable().optional(),
   walletTrans: WalletTransactionSchema.nullable().optional()
 })

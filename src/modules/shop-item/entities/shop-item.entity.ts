@@ -24,7 +24,7 @@ export const ShopItemSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetShopItemDetailSchema = ShopItemSchema.extend({
+export const ShopItemWithRelationsSchema = ShopItemSchema.extend({
   // Use lazy to break circular dependency with ShopBannerSchema
   shopBanner: z
     .lazy(() => require('../../shop-banner/entities/shop-banner.entity').ShopBannerSchema)

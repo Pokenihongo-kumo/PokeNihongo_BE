@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GachaRollHistorySchema,
-  GetGachaRollHistoryDetailSchema
-} from '../entities/gacha-roll-history.entity'
+import { GachaRollHistorySchema } from '../entities/gacha-roll-history.entity'
 
 // Create Schema
 
@@ -72,9 +69,7 @@ export class GetGachaRollHistoryParamsDTO extends createZodDto(
   GetGachaRollHistoryParamsSchema
 ) {}
 
-export const GetGachaRollHistoryDetailResSchema = resSchema(
-  GetGachaRollHistoryDetailSchema
-)
+export const GetGachaRollHistoryDetailResSchema = resSchema(GachaRollHistorySchema)
 
 export type GetGachaRollHistoryDetailRes = z.infer<
   typeof GetGachaRollHistoryDetailResSchema

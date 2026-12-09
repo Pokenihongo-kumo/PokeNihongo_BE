@@ -26,8 +26,6 @@ export const UserSeasonHistorySchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetUserSeasonHistoryDetailSchema = UserSeasonHistorySchema
-
 // Type exports
 export type UserSeasonHistory = z.infer<typeof UserSeasonHistorySchema>
 // Field for query

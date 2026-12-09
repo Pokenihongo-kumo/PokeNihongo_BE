@@ -21,8 +21,6 @@ export const SubscriptionFeatureSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetSubscriptionFeatureDetailSchema = SubscriptionFeatureSchema
-
 // Type exports
 export type SubscriptionFeature = z.infer<typeof SubscriptionFeatureSchema>
 // Field for query

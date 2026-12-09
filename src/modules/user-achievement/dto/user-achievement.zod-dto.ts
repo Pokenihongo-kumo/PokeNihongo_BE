@@ -4,10 +4,7 @@ import { ENTITY_MESSAGE, UserAchievementMessage } from '@/i18n/message-keys'
 import { PaginationQuerySchema } from '@/shared/models/request.model'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GetUserAchievementDetailSchema,
-  UserAchievementSchema
-} from '../entities/user-achievement.entity'
+import { UserAchievementSchema } from '../entities/user-achievement.entity'
 
 // Create Schema
 
@@ -64,7 +61,7 @@ export class GetUserAchievementParamsDTO extends createZodDto(
   GetUserAchievementParamsSchema
 ) {}
 
-export const GetUserAchievementDetailResSchema = resSchema(GetUserAchievementDetailSchema)
+export const GetUserAchievementDetailResSchema = resSchema(UserAchievementSchema)
 
 export type GetUserAchievementDetailRes = z.infer<
   typeof GetUserAchievementDetailResSchema

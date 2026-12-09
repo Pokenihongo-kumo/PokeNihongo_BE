@@ -23,8 +23,6 @@ export const UserGachaPitySchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetUserGachaPityDetailSchema = UserGachaPitySchema.nullable()
-
 // Type exports
 export type UserGachaPity = z.infer<typeof UserGachaPitySchema>
 // Field for query

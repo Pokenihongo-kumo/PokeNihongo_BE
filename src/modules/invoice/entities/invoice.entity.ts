@@ -23,8 +23,6 @@ export const InvoiceSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetInvoiceDetailSchema = InvoiceSchema
-
 // Type exports
 export type Invoice = z.infer<typeof InvoiceSchema>
 // Field for query

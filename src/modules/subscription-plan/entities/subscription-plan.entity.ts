@@ -27,7 +27,7 @@ export const SubscriptionPlanSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetSubscriptionPlanDetailSchema = SubscriptionPlanSchema.extend({
+export const SubscriptionPlanWithRelationsSchema = SubscriptionPlanSchema.extend({
   subscription: SubscriptionSchema.extend({
     nameTranslation: z.string().nullable().optional(),
     nameTranslations: TranslationInputSchema.nullable().optional(),

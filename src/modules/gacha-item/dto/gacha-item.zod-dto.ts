@@ -7,7 +7,7 @@ import { GachaStarType } from '@prisma/client'
 import { z } from 'zod'
 import {
   GachaItemSchema,
-  GetGachaItemDetailSchema,
+  GachaItemWithRelationsSchema,
   GetRandomGachaItemTypeSchema
 } from '../entities/gacha-item.entity'
 
@@ -97,7 +97,7 @@ export type GetGachaItemParams = z.infer<typeof GetGachaItemParamsSchema>
 
 export class GetGachaItemParamsDTO extends createZodDto(GetGachaItemParamsSchema) {}
 
-export const GetGachaItemDetailResSchema = resSchema(GetGachaItemDetailSchema)
+export const GetGachaItemDetailResSchema = resSchema(GachaItemWithRelationsSchema)
 
 export type GetGachaItemDetailRes = z.infer<typeof GetGachaItemDetailResSchema>
 
