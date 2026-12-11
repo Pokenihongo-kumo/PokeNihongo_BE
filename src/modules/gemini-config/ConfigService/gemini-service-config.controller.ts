@@ -1,57 +1,63 @@
-import { ResponseMessage } from '@/i18n/response-message'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
+import { ResponseMessage } from '@/i18n/response-message'
+import { MessageResDTO } from '@/shared/dtos/response.dto'
 import { Body, Controller, Delete, Get, Param, Patch, Post, Put } from '@nestjs/common'
 import { ZodSerializerDto } from 'nestjs-zod'
-import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
-import { ActiveUser } from '@/common/decorators/active-user.decorator'
+import {
+  CreateServiceConfigBodyDTO,
+  IdParamsDTO,
+  ServiceConfigDetailResDTO,
+  ServiceConfigListResDTO,
+  ServiceConfigResDTO,
+  ToggleServiceConfigBodyDTO,
+  UpdateServiceConfigBodyDTO
+} from '../dto/gemini-config.zod-dto'
 import { GeminiConfigService } from '../gemini-config.service'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
 
+// Which prompt each AI service uses (one default per service type)
 @Controller('gemini-config/service-configs')
 export class GeminiServiceConfigController {
   constructor(private readonly geminiConfigService: GeminiConfigService) {}
 
   @Post()
-  create(
-    @Body()
-    body: {
-      serviceType: any
-      geminiConfigId: number
-      isDefault?: boolean
-      isActive?: boolean
-    },
-    @ActiveUser('userId') _userId: number,
-    @I18nLang() lang: string
-  ) {
-    return this.geminiConfigService.createServiceConfig(body as any)
+  @ZodSerializerDto(ServiceConfigResDTO)
+  @ResponseMessage(ENTITY_MESSAGE.CREATE_SUCCESS)
+  create(@Body() body: CreateServiceConfigBodyDTO) {
+    return this.geminiConfigService.createServiceConfig(body)
   }
 
   @Get()
-  list(@I18nLang() _lang: string) {
+  @ZodSerializerDto(ServiceConfigListResDTO)
+  @ResponseMessage(ENTITY_MESSAGE.GET_LIST_SUCCESS)
+  list() {
     return this.geminiConfigService.listServiceConfigs()
   }
 
   @Patch(':id/set-default')
-  setDefault(@Param('id') id: number) {
-    return this.geminiConfigService.setDefaultServiceConfig(Number(id))
+  @ZodSerializerDto(ServiceConfigResDTO)
+  @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
+  setDefault(@Param() { id }: IdParamsDTO) {
+    return this.geminiConfigService.setDefaultServiceConfig(id)
   }
 
   @Put(':id')
-  // in the request language (was always Vietnamese, P5d D-P5d-4)
+  @ZodSerializerDto(ServiceConfigDetailResDTO)
   @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
-  update(@Param('id') id: number, @Body() body: { geminiConfigId: number }) {
-    return this.geminiConfigService.updateServiceConfig(Number(id), body.geminiConfigId)
+  update(@Param() { id }: IdParamsDTO, @Body() body: UpdateServiceConfigBodyDTO) {
+    return this.geminiConfigService.updateServiceConfig(id, body.geminiConfigId)
   }
 
   @Patch(':id/toggle')
-  toggle(@Param('id') id: number, @Body() body: { isActive: boolean }) {
-    return this.geminiConfigService.toggleServiceConfig(Number(id), !!body.isActive)
+  @ZodSerializerDto(ServiceConfigResDTO)
+  @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
+  toggle(@Param() { id }: IdParamsDTO, @Body() body: ToggleServiceConfigBodyDTO) {
+    return this.geminiConfigService.toggleServiceConfig(id, body.isActive)
   }
 
   @Delete(':id')
   @ZodSerializerDto(MessageResDTO)
-  async delete(@Param('id') id: number) {
-    await this.geminiConfigService.deleteServiceConfig(Number(id))
-    return { statusCode: 200, data: null, message: 'DELETE_SUCCESS' }
+  @ResponseMessage(ENTITY_MESSAGE.DELETE_SUCCESS)
+  delete(@Param() { id }: IdParamsDTO) {
+    return this.geminiConfigService.deleteServiceConfig(id)
   }
 }

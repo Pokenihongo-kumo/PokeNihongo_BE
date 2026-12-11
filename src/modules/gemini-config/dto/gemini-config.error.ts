@@ -9,3 +9,14 @@ export class GeminiConfigAlreadyExistsException extends ConflictException {
     })
   }
 }
+
+// The service already uses this prompt (serviceType + geminiConfigId is unique);
+// was a hard-coded Vietnamese 400
+export class GeminiServiceConfigAlreadyExistsException extends ConflictException {
+  constructor() {
+    super({
+      message: ENTITY_MESSAGE.ALREADY_EXISTS,
+      errorKey: ENTITY_MESSAGE.ALREADY_EXISTS
+    })
+  }
+}
