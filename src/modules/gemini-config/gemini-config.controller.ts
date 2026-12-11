@@ -1,41 +1,50 @@
-import { ResponseMessage } from '@/i18n/response-message'
-import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { ActiveUser } from '@/common/decorators/active-user.decorator'
+import { ENTITY_MESSAGE } from '@/i18n/message-keys'
+import { ResponseMessage } from '@/i18n/response-message'
+import { GetGeminiConfigResDTO } from '@/modules/gemini-config/dto/gemini-config.zod-dto'
 import { PaginationQueryDTO } from '@/shared/dtos/request.dto'
+import { MessageResDTO } from '@/shared/dtos/response.dto'
 import { PaginationResponseSchema } from '@/shared/models/response.model'
 import {
   Body,
   Controller,
   Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
+  Patch,
   Post,
   Put,
-  Query,
-  Patch,
-  HttpCode,
-  HttpStatus
+  Query
 } from '@nestjs/common'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
+  AdminSchemaFieldsQueryDTO,
+  AdminSchemaFieldsResDTO,
+  AdminSchemaQueryDTO,
+  AdminSchemaResDTO,
+  ApplyPresetBodyDTO,
+  ApplyPresetResDTO,
   CreateGeminiConfigBodyDTO,
-  CreateGeminiConfigResDTO,
-  GetGeminiConfigResDTO,
-  GetParamsGeminiConfigDTO,
-  UpdateGeminiConfigBodyDTO,
-  UpdateGeminiConfigResDTO
-} from '@/modules/gemini-config/dto/gemini-config.zod-dto'
-import { GeminiConfigType } from '@prisma/client'
-import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
-import { GeminiConfigService } from './gemini-config.service'
-import {
   CreateGeminiConfigModelBodyDTO,
+  CreateGeminiConfigResDTO,
+  GeminiConfigModelDetailResDTO,
+  GeminiConfigModelResDTO,
+  GeminiModelListResDTO,
+  GeminiPresetListResDTO,
+  GetParamsGeminiConfigDTO,
+  IdParamsDTO,
+  SeedGeminiModelsResDTO,
+  SetConfigModelPolicyBodyDTO,
+  UpdateGeminiConfigBodyDTO,
   UpdateGeminiConfigModelBodyDTO,
-  GeminiConfigModelResDTO
+  UpdateGeminiConfigResDTO
 } from './dto/gemini-config.zod-dto'
+import { GeminiConfigService } from './gemini-config.service'
 import { SchemaIntrospectService } from './schema-introspect.service'
 
+// Admin AI pages of the web. Static paths before ":id" ones.
 @Controller('gemini-config')
 export class GeminiConfigController {
   constructor(
@@ -45,214 +54,185 @@ export class GeminiConfigController {
 
   @Get('promt')
   @ZodSerializerDto(PaginationResponseSchema)
-  @ResponseMessage(ENTITY_MESSAGE.GET_SUCCESS)
-  async list(@Query() query: PaginationQueryDTO, @I18nLang() lang: string) {
-    return this.geminiConfigService.list(query, lang)
+  @ResponseMessage(ENTITY_MESSAGE.GET_LIST_SUCCESS)
+  list(@Query() query: PaginationQueryDTO) {
+    return this.geminiConfigService.list(query)
   }
-
-  // Removed legacy endpoints: findByConfigType and seedDefault (moved/replaced by new architecture)
 
   @Get('models')
-  @ResponseMessage(ENTITY_MESSAGE.GET_SUCCESS)
-  async listModels(@I18nLang() lang: string) {
-    return this.geminiConfigService.listModels(lang)
+  @ZodSerializerDto(GeminiModelListResDTO)
+  @ResponseMessage(ENTITY_MESSAGE.GET_LIST_SUCCESS)
+  listModels() {
+    return this.geminiConfigService.listModels()
   }
 
-  // Presets
   @Get('presets')
-  @ResponseMessage(ENTITY_MESSAGE.GET_SUCCESS)
-  async listPresets(@I18nLang() lang: string) {
-    return this.geminiConfigService.listPresets(lang)
+  @ZodSerializerDto(GeminiPresetListResDTO)
+  @ResponseMessage(ENTITY_MESSAGE.GET_LIST_SUCCESS)
+  listPresets() {
+    return this.geminiConfigService.listPresets()
   }
 
+  // Idempotent upserts: 200 (not 201)
   @Post('presets/seed-default')
   @HttpCode(HttpStatus.OK)
+  @ZodSerializerDto(GeminiPresetListResDTO)
   @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
-  async seedPresets(@I18nLang() lang: string) {
-    return this.geminiConfigService.seedDefaultPresets(lang)
+  seedPresets() {
+    return this.geminiConfigService.seedDefaultPresets()
   }
 
   @Post('models/seed-default')
   @HttpCode(HttpStatus.OK)
+  @ZodSerializerDto(SeedGeminiModelsResDTO)
   @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
-  async seedDefaultModels(@I18nLang() lang: string) {
-    return this.geminiConfigService.seedDefaultModels(lang)
+  seedDefaultModels() {
+    return this.geminiConfigService.seedDefaultModels()
   }
 
-  // GeminiConfigModel endpoints (static paths first to avoid conflict with ":geminiConfigId")
   @Get('config-models')
   @ZodSerializerDto(PaginationResponseSchema)
-  @ResponseMessage(ENTITY_MESSAGE.GET_SUCCESS)
-  async listConfigModels(@Query() query: PaginationQueryDTO, @I18nLang() lang: string) {
-    return this.geminiConfigService.listConfigModels(query as any, lang)
+  @ResponseMessage(ENTITY_MESSAGE.GET_LIST_SUCCESS)
+  listConfigModels(@Query() query: PaginationQueryDTO) {
+    return this.geminiConfigService.listConfigModels(query)
   }
 
   @Get('admin/schema')
-  getAdminSchema(@Query('q') q?: string) {
+  @ZodSerializerDto(AdminSchemaResDTO)
+  @ResponseMessage(ENTITY_MESSAGE.GET_LIST_SUCCESS)
+  getAdminSchema(@Query() { q }: AdminSchemaQueryDTO) {
     const names = this.schemaIntrospectService.listModels().map((m) => m.name)
-    const filtered = q
-      ? names.filter((n) => n.toLowerCase().includes(String(q).toLowerCase()))
-      : names
-    return { statusCode: 200, data: filtered, message: 'GET_SUCCESS' }
+    return q ? names.filter((n) => n.toLowerCase().includes(q.toLowerCase())) : names
   }
 
+  // Unknown model names are left out
   @Get('admin/schema/fields')
-  getAdminSchemaFields(@Query('entities') entities?: string) {
-    const models = this.schemaIntrospectService.listModels()
-    const nameToFields = new Map<string, string[]>(
-      models.map((m) => [m.name, (m.fields || []).map((f: any) => f.name)])
+  @ZodSerializerDto(AdminSchemaFieldsResDTO)
+  @ResponseMessage(ENTITY_MESSAGE.GET_SUCCESS)
+  getAdminSchemaFields(@Query() { entities }: AdminSchemaFieldsQueryDTO) {
+    const fieldsByModel = new Map<string, string[]>(
+      this.schemaIntrospectService
+        .listModels()
+        .map((m) => [m.name, (m.fields || []).map((f: { name: string }) => f.name)])
     )
-    const requested = (entities || '')
-      .split(',')
-      .map((s) => s.trim())
-      .filter((s) => !!s)
-
     const data: Record<string, string[]> = {}
-    for (const n of requested) {
-      if (nameToFields.has(n)) data[n] = nameToFields.get(n) as string[]
+    for (const name of (entities || '').split(',').map((s) => s.trim())) {
+      const fields = fieldsByModel.get(name)
+      if (fields) data[name] = fields
     }
-
-    return { statusCode: 200, data, message: 'GET_SUCCESS' }
+    return data
   }
 
   @Get('config-models/:id')
-  @ZodSerializerDto(GeminiConfigModelResDTO)
+  @ZodSerializerDto(GeminiConfigModelDetailResDTO)
   @ResponseMessage(ENTITY_MESSAGE.GET_SUCCESS)
-  async getConfigModelById(@Param('id') id: number, @I18nLang() lang: string) {
-    return this.geminiConfigService.findConfigModelById(Number(id), lang)
+  getConfigModelById(@Param() { id }: IdParamsDTO) {
+    return this.geminiConfigService.findConfigModelById(id)
   }
 
   @Post('config-models')
-  @HttpCode(HttpStatus.OK)
   @ZodSerializerDto(GeminiConfigModelResDTO)
   @ResponseMessage(ENTITY_MESSAGE.CREATE_SUCCESS)
-  async createConfigModel(
+  createConfigModel(
     @Body() body: CreateGeminiConfigModelBodyDTO,
-    @ActiveUser('userId') userId: number,
-    @I18nLang() lang: string
+    @ActiveUser('userId') userId: number
   ) {
-    return this.geminiConfigService.createConfigModel(
-      { data: body, createdById: userId },
-      lang
-    )
+    return this.geminiConfigService.createConfigModel({ data: body, createdById: userId })
   }
 
   @Put('config-models/:id')
   @ZodSerializerDto(GeminiConfigModelResDTO)
   @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
-  async updateConfigModel(
-    @Param('id') id: number,
+  updateConfigModel(
+    @Param() { id }: IdParamsDTO,
     @Body() body: UpdateGeminiConfigModelBodyDTO,
-    @ActiveUser('userId') userId: number,
-    @I18nLang() lang: string
+    @ActiveUser('userId') userId: number
   ) {
-    return this.geminiConfigService.updateConfigModel(
-      { id: Number(id), data: body, updatedById: userId },
-      lang
-    )
+    return this.geminiConfigService.updateConfigModel({
+      id,
+      data: body,
+      updatedById: userId
+    })
   }
 
+  // Stored as extraParams.policy
   @Patch('config-models/:id/policy')
+  @ZodSerializerDto(GeminiConfigModelResDTO)
   @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
-  async setConfigModelPolicy(
-    @Param('id') id: number,
-    @Body() body: { policy?: any; purpose?: string; entities?: any[] },
-    @ActiveUser('userId') userId: number,
-    @I18nLang() lang: string
+  setConfigModelPolicy(
+    @Param() { id }: IdParamsDTO,
+    @Body() body: SetConfigModelPolicyBodyDTO,
+    @ActiveUser('userId') userId: number
   ) {
-    // Nếu body có "policy" key thì dùng luôn, nếu không thì wrap toàn bộ body thành policy
-    const policy = body?.policy || (body?.purpose || body?.entities ? body : {})
-    return this.geminiConfigService.updateConfigModelPolicy(
-      { id: Number(id), policy, updatedById: userId },
-      lang
-    )
+    const policy = body.policy || (body.purpose || body.entities ? body : {})
+    return this.geminiConfigService.updateConfigModelPolicy({
+      id,
+      policy,
+      updatedById: userId
+    })
   }
 
   @Patch('config-models/:id/preset')
+  @ZodSerializerDto(ApplyPresetResDTO)
   @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
-  async applyPreset(
-    @Param('id') id: number,
-    @Body() body: { presetKey: string },
-    @ActiveUser('userId') userId: number,
-    @I18nLang() lang: string
+  applyPreset(
+    @Param() { id }: IdParamsDTO,
+    @Body() body: ApplyPresetBodyDTO,
+    @ActiveUser('userId') userId: number
   ) {
-    return this.geminiConfigService.applyPresetToConfigModel(
-      { id: Number(id), presetKey: body?.presetKey, updatedById: userId },
-      lang
-    )
+    return this.geminiConfigService.applyPresetToConfigModel({
+      id,
+      presetKey: body.presetKey,
+      updatedById: userId
+    })
   }
 
   @Delete('config-models/:id')
+  @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(ENTITY_MESSAGE.DELETE_SUCCESS)
-  async deleteConfigModel(
-    @Param('id') id: number,
-    @ActiveUser('userId') userId: number,
-    @I18nLang() lang: string
-  ) {
-    return this.geminiConfigService.deleteConfigModel(
-      { id: Number(id), deletedById: userId },
-      lang
-    )
+  deleteConfigModel(@Param() { id }: IdParamsDTO, @ActiveUser('userId') userId: number) {
+    return this.geminiConfigService.deleteConfigModel({ id, deletedById: userId })
   }
 
-  // Base GeminiConfig endpoints (dynamic path placed AFTER static routes)
   @Get('promt/:geminiConfigId')
   @ZodSerializerDto(GetGeminiConfigResDTO)
   @ResponseMessage(ENTITY_MESSAGE.GET_SUCCESS)
-  async findById(@Param() params: GetParamsGeminiConfigDTO, @I18nLang() lang: string) {
-    return this.geminiConfigService.findById(params.geminiConfigId, lang)
+  findById(@Param() params: GetParamsGeminiConfigDTO) {
+    return this.geminiConfigService.findById(params.geminiConfigId)
   }
 
   @Post('promt')
   @ZodSerializerDto(CreateGeminiConfigResDTO)
   @ResponseMessage(ENTITY_MESSAGE.CREATE_SUCCESS)
-  async create(
-    @Body() body: CreateGeminiConfigBodyDTO,
-    @ActiveUser('userId') userId: number,
-    @I18nLang() lang: string
-  ) {
-    return this.geminiConfigService.create(
-      {
-        data: body,
-        createdById: userId
-      },
-      lang
-    )
+  create(@Body() body: CreateGeminiConfigBodyDTO, @ActiveUser('userId') userId: number) {
+    return this.geminiConfigService.create({ data: body, createdById: userId })
   }
 
   @Put('promt/:geminiConfigId')
   @ZodSerializerDto(UpdateGeminiConfigResDTO)
   @ResponseMessage(ENTITY_MESSAGE.UPDATE_SUCCESS)
-  async update(
+  update(
     @Body() body: UpdateGeminiConfigBodyDTO,
     @Param() params: GetParamsGeminiConfigDTO,
-    @ActiveUser('userId') userId: number,
-    @I18nLang() lang: string
+    @ActiveUser('userId') userId: number
   ) {
-    return this.geminiConfigService.update(
-      {
-        data: body,
-        id: params.geminiConfigId,
-        updatedById: userId
-      },
-      lang
-    )
+    return this.geminiConfigService.update({
+      data: body,
+      id: params.geminiConfigId,
+      updatedById: userId
+    })
   }
 
   @Delete('promt/:geminiConfigId')
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(ENTITY_MESSAGE.DELETE_SUCCESS)
-  async delete(
+  delete(
     @Param() params: GetParamsGeminiConfigDTO,
-    @ActiveUser('userId') userId: number,
-    @I18nLang() lang: string
+    @ActiveUser('userId') userId: number
   ) {
-    return this.geminiConfigService.delete(
-      {
-        id: params.geminiConfigId,
-        deletedById: userId
-      },
-      lang
-    )
+    return this.geminiConfigService.delete({
+      id: params.geminiConfigId,
+      deletedById: userId
+    })
   }
 }

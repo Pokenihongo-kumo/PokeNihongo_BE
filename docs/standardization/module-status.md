@@ -4,10 +4,10 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 
 ## 1. Tổng quan
 
-- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 629 file code (không tính spec), 95706 dòng.
+- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 631 file code (không tính spec), 95865 dòng.
 - Bucket ngoài modules: `app.module.ts`, `common`, `config`, `cronjobs`, `i18n`, `infrastructure`, `main.ts`, `shared`, `websockets`.
-- Trạng thái: inventoried 85/85 · contract-covered 69 (+1 module không có route) · standardized 51 (+21 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 59.
-- Tín hiệu toàn modules: `console.*` 0, `any` 1110, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
+- Trạng thái: inventoried 85/85 · contract-covered 70 (+1 module không có route) · standardized 52 (+21 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 60.
+- Tín hiệu toàn modules: `console.*` 0, `any` 1103, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
 
 ## 2. Quy tắc trạng thái
 
@@ -27,7 +27,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | attendence-config | 5 | 5 | 0 | 2 | attendence-config.repo.ts (130) | 0 | ✓ | ✓ | không cần | ✓ |  |
 | elemental-type | 6 | 6 | 0 | 1 | elemental-type.repo.ts (137) | 0 | ✓ | ✓ | không cần | ✓ |  |
 | feature | 5 | 5 | 0 | 0 | feature.service.ts (387) | 32 | ✗ | ✓ | không cần | ✗ |  |
-| gemini-config | 24 | 10 | 1 | 0 | gemini-config.service.ts (379) | 29 | ✗ | ✗ | không cần | ✗ | serializer thiếu 14 |
+| gemini-config | 24 | 24 | 1 | 1 | gemini-config.repo.ts (358) | 22 | ✓ | ✓ | không cần | ✓ |  |
 | grammar | 5 | 5 | 1 | 1 | grammar.repo.ts (252) | 0 | ✓ | ✓ | không cần | ✓ |  |
 | grammar-usage | 5 | 5 | 1 | 1 | grammar-usage.repo.ts (126) | 0 | ✓ | ✓ | không cần | ✓ |  |
 | kanji-reading | 10 | 8 +2 msg/204 | 1 | 1 | kanji-reading.service.ts (154) | 0 | ✓ | ✓ | không cần | ✓ |  |

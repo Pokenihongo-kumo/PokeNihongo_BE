@@ -35,19 +35,31 @@ exports[`Gemini config contract (e2e) errors 1`] = `
   "configModelBadId": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
   },
   "configModelDuplicate": {
@@ -72,9 +84,9 @@ exports[`Gemini config contract (e2e) errors 1`] = `
           "updatedById": "null",
         },
         "message": "Record created successfully",
-        "statusCode": 200,
+        "statusCode": 201,
       },
-      "httpStatus": 200,
+      "httpStatus": 201,
     },
     "vi": {
       "body": {
@@ -97,9 +109,9 @@ exports[`Gemini config contract (e2e) errors 1`] = `
           "updatedById": "null",
         },
         "message": "Tạo bản ghi thành công",
-        "statusCode": 200,
+        "statusCode": 201,
       },
-      "httpStatus": 200,
+      "httpStatus": 201,
     },
   },
   "configModelNotFound": {
@@ -159,19 +171,19 @@ exports[`Gemini config contract (e2e) errors 1`] = `
   "deleteServiceConfigNotFound": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
       },
-      "httpStatus": 500,
+      "httpStatus": 404,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
       },
-      "httpStatus": 500,
+      "httpStatus": 404,
     },
   },
   "policyNotFound": {
@@ -327,71 +339,85 @@ exports[`Gemini config contract (e2e) errors 1`] = `
   "serviceConfigBadBody": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid data provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
   },
   "serviceConfigDuplicate": {
     "en": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Mapping serviceType + geminiConfigId đã tồn tại",
-        "statusCode": 400,
+        "error": "CONFLICT",
+        "message": "Record already exists",
+        "statusCode": 409,
       },
-      "httpStatus": 400,
+      "httpStatus": 409,
     },
     "vi": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Mapping serviceType + geminiConfigId đã tồn tại",
-        "statusCode": 400,
+        "error": "CONFLICT",
+        "message": "Bản ghi đã tồn tại",
+        "statusCode": 409,
       },
-      "httpStatus": 400,
+      "httpStatus": 409,
     },
   },
   "setDefaultNotFound": {
     "en": {
       "body": {
-        "data": "null",
-        "statusCode": 200,
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
       },
-      "httpStatus": 200,
+      "httpStatus": 404,
     },
     "vi": {
       "body": {
-        "data": "null",
-        "statusCode": 200,
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
       },
-      "httpStatus": 200,
+      "httpStatus": 404,
     },
   },
   "toggleNotFound": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
       },
-      "httpStatus": 500,
+      "httpStatus": 404,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
       },
-      "httpStatus": 500,
+      "httpStatus": 404,
     },
   },
   "updateConfigModelNotFound": {
@@ -458,7 +484,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
       "data": [
         "string",
       ],
-      "message": "GET_SUCCESS",
+      "message": "Lấy danh sách bản ghi thành công",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -470,7 +496,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
           "string",
         ],
       },
-      "message": "GET_SUCCESS",
+      "message": "Lấy chi tiết bản ghi thành công",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -500,9 +526,9 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
         "updatedById": "null",
       },
       "message": "Tạo bản ghi thành công",
-      "statusCode": 200,
+      "statusCode": 201,
     },
-    "httpStatus": 200,
+    "httpStatus": 201,
   },
   "createPrompt": {
     "body": {
@@ -534,6 +560,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
         "serviceType": "string",
         "updatedAt": "string",
       },
+      "message": "Tạo bản ghi thành công",
       "statusCode": 201,
     },
     "httpStatus": 201,
@@ -557,7 +584,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
   "deleteServiceConfig": {
     "body": {
       "data": "null",
-      "message": "DELETE_SUCCESS",
+      "message": "Xóa bản ghi thành công",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -572,12 +599,23 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
         "extraParams": {
           "responseMimeType": "string",
         },
+        "geminiModel": {
+          "createdAt": "string",
+          "description": "null",
+          "displayName": "string",
+          "id": "number",
+          "isEnabled": "boolean",
+          "key": "string",
+          "provider": "string",
+          "updatedAt": "string",
+        },
         "geminiModelId": "number",
         "id": "number",
         "isEnabled": "boolean",
         "jsonMode": "boolean",
         "maxTokens": "number",
         "name": "string",
+        "preset": "null",
         "presetId": "null",
         "safetySettings": {
           "HARASSMENT": "string",
@@ -655,7 +693,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
           },
         ],
       },
-      "message": "Lấy chi tiết bản ghi thành công",
+      "message": "Lấy danh sách bản ghi thành công",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -674,7 +712,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
           "updatedAt": "string",
         },
       ],
-      "message": "Record retrieved successfully",
+      "message": "Record list retrieved successfully",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -695,7 +733,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
           "updatedAt": "string",
         },
       ],
-      "message": "Lấy chi tiết bản ghi thành công",
+      "message": "Lấy danh sách bản ghi thành công",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -724,7 +762,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
           },
         ],
       },
-      "message": "Lấy chi tiết bản ghi thành công",
+      "message": "Lấy danh sách bản ghi thành công",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -799,6 +837,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
           "updatedAt": "string",
         },
       ],
+      "message": "Lấy danh sách bản ghi thành công",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -955,6 +994,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
         "serviceType": "string",
         "updatedAt": "string",
       },
+      "message": "Record updated successfully",
       "statusCode": 200,
     },
     "httpStatus": 200,
@@ -970,6 +1010,7 @@ exports[`Gemini config contract (e2e) one flow over every route 1`] = `
         "serviceType": "string",
         "updatedAt": "string",
       },
+      "message": "Cập nhật bản ghi thành công",
       "statusCode": 200,
     },
     "httpStatus": 200,

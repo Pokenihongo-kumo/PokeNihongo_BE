@@ -9,11 +9,11 @@
     "prismaOutsideRepoFiles": 0,
     "httpSchemasInEntities": 0,
     "handWrittenEnvelopes": 2,
-    "serviceEnvelopeFiles": 5,
+    "serviceEnvelopeFiles": 4,
     "controllerTranslateFiles": 3,
     "prismaOutsideRepoCalls": 0,
-    "serviceStatusCodes": 11,
-    "serviceMessages": 18,
+    "serviceStatusCodes": 9,
+    "serviceMessages": 16,
     "controllerTranslateCalls": 3
   },
   "details": {
@@ -64,7 +64,6 @@
       "shared/models/response.model.ts"
     ],
     "serviceEnvelopeFiles": [
-      "modules/gemini-config/gemini-config.service.ts",
       "modules/lesson-content/lesson-content.service.ts",
       "modules/payment/payment.service.ts",
       "modules/pokemon/pokemon.service.ts",

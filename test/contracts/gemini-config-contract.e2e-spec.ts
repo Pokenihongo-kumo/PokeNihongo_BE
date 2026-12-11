@@ -7,17 +7,16 @@ import { App } from 'supertest/types'
 import { responseShape } from '../support/response-shape'
 import { loginAsTestAdmin, TEST_USER_AGENT, TestRoute } from '../support/test-admin'
 
-// Phase 7 Z2c-5d: the 25 gemini-config routes as they are (the web admin's AI
-// pages call 18 of them and read data.data; on error they show message).
+// Phase 7 Z2c-5d: the 24 gemini-config routes (the web admin's AI
+// pages call 17 of them and read data.data; on error they show message).
 // One flow over a fresh config model, prompt and service mapping, plus the
 // error cases, in vi and en. Rows the test creates are removed afterwards.
+// No language rows are seeded: the routes no longer look the language up.
 describe('Gemini config contract (e2e)', () => {
   let app: INestApplication<App>
   let prisma: PrismaService
   let token: string
   const before = { models: [] as number[], presets: [] as number[] }
-  // every route looks up the request language first (404 without it)
-  const languages: number[] = []
 
   const P = '/gemini-config'
   const routes: TestRoute[] = [
@@ -74,13 +73,6 @@ describe('Gemini config contract (e2e)', () => {
     before.presets = (
       await prisma.geminiModelPreset.findMany({ select: { id: true } })
     ).map((p) => p.id)
-    for (const [code, name] of [
-      ['vi', 'Tiếng Việt'],
-      ['en', 'English']
-    ]) {
-      if (await prisma.languages.findUnique({ where: { code } })) continue
-      languages.push((await prisma.languages.create({ data: { code, name } })).id)
-    }
     token = await loginAsTestAdmin(app, routes)
   })
 
@@ -102,7 +94,6 @@ describe('Gemini config contract (e2e)', () => {
         where: { id: { notIn: before.presets } }
       })
       await prisma.geminiModel.deleteMany({ where: { id: { notIn: before.models } } })
-      await prisma.languages.deleteMany({ where: { id: { in: languages } } })
     }
     await app?.close()
   })
