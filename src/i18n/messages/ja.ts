@@ -1531,5 +1531,19 @@ export const jaMessages = {
     TYPE_INVALID: 'type は image, audio, video, document のいずれかです',
     STORAGE_FAILED: 'ファイルの保存に失敗しました。もう一度お試しください',
     PRESIGN_UNAVAILABLE: 'このサーバーでは直接アップロードを利用できません'
+  },
+  gemini: {
+    RECOMMENDATIONS_SUCCESS: 'おすすめを取得しました',
+    PRONUNCIATION_SUCCESS: '発音を評価しました',
+    LIMIT_INVALID: 'limit は1〜50の整数で指定してください',
+    STATUS_INVALID: 'ステータスが正しくありません',
+    REFERENCE_TEXT_INVALID: '例文は1〜500文字で入力してください',
+    RECOMMENDATION_NOT_FOUND: 'おすすめが見つかりません',
+    RECOMMENDATIONS_NOT_CONFIGURED: 'おすすめ機能が設定されていません',
+    RECOMMENDATIONS_FAILED: 'おすすめを作成できませんでした。もう一度お試しください',
+    PREMIUM_REQUIRED: 'この機能を使うにはプランをアップグレードしてください',
+    AUDIO_REQUIRED: '音声ファイルを送信してください',
+    AUDIO_INVALID: '音声ファイルが正しくありません',
+    PRONUNCIATION_FAILED: '発音を評価できませんでした。もう一度お試しください'
   }
 }

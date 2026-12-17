@@ -147,8 +147,8 @@ describe('Pronunciation assessment proxy (e2e)', () => {
       contentType: 'audio/mp4'
     })
 
-    expect(noAudio.status).toBe(400)
-    expect(notAudio.status).toBe(400)
+    expect(noAudio.status).toBe(422)
+    expect(notAudio.status).toBe(422)
     expect(noText.status).toBe(422)
     expect(noText.body.errors).toEqual(
       expect.arrayContaining([expect.objectContaining({ field: 'referenceText' })])

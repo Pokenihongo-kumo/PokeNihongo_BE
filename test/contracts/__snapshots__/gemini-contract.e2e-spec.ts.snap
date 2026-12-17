@@ -5,37 +5,37 @@ exports[`Gemini contract (e2e) pronunciation assessment 1`] = `
   "badAudioType": {
     "en": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "File audio không hợp lệ",
-        "statusCode": 400,
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Invalid audio file",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "BAD_REQUEST",
+        "error": "UNPROCESSABLE_ENTITY",
         "message": "File audio không hợp lệ",
-        "statusCode": 400,
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "noAudio": {
     "en": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Thiếu file audio",
-        "statusCode": 400,
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "An audio file is required",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Thiếu file audio",
-        "statusCode": 400,
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Vui lòng gửi file audio",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "noReferenceText": {
@@ -45,7 +45,7 @@ exports[`Gemini contract (e2e) pronunciation assessment 1`] = `
         "errors": [
           {
             "field": "string",
-            "message": "This field is required",
+            "message": "The reference text must be 1 to 500 characters",
           },
         ],
         "message": "Invalid data provided",
@@ -59,7 +59,7 @@ exports[`Gemini contract (e2e) pronunciation assessment 1`] = `
         "errors": [
           {
             "field": "string",
-            "message": "Trường này là bắt buộc",
+            "message": "Câu mẫu phải có từ 1 đến 500 ký tự",
           },
         ],
         "message": "Dữ liệu không hợp lệ",
@@ -72,7 +72,7 @@ exports[`Gemini contract (e2e) pronunciation assessment 1`] = `
     "en": {
       "body": {
         "data": {},
-        "message": "Đánh giá phát âm thành công",
+        "message": "Pronunciation assessed",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -94,37 +94,61 @@ exports[`Gemini contract (e2e) recommendations with the prompt (fake model) 1`] 
   "limitNotANumber": {
     "en": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Limit phải là số từ 1 đến 50",
-        "statusCode": 400,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "limit must be a whole number from 1 to 50",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Limit phải là số từ 1 đến 50",
-        "statusCode": 400,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Limit phải là số nguyên từ 1 đến 50",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "limitTooHigh": {
     "en": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Limit phải là số từ 1 đến 50",
-        "statusCode": 400,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "limit must be a whole number from 1 to 50",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Limit phải là số từ 1 đến 50",
-        "statusCode": 400,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Limit phải là số nguyên từ 1 đến 50",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 400,
+      "httpStatus": 422,
     },
   },
   "noToken": {
@@ -152,10 +176,10 @@ exports[`Gemini contract (e2e) recommendations with the prompt (fake model) 1`] 
           "items": [],
           "title": "string",
         },
-        "message": "Lấy gợi ý cá nhân hóa thành công",
-        "statusCode": 201,
+        "message": "Personalized recommendations retrieved",
+        "statusCode": 200,
       },
-      "httpStatus": 201,
+      "httpStatus": 200,
     },
     "vi": {
       "body": {
@@ -164,9 +188,9 @@ exports[`Gemini contract (e2e) recommendations with the prompt (fake model) 1`] 
           "title": "string",
         },
         "message": "Lấy gợi ý cá nhân hóa thành công",
-        "statusCode": 201,
+        "statusCode": 200,
       },
-      "httpStatus": 201,
+      "httpStatus": 200,
     },
   },
   "skills": {
@@ -176,10 +200,10 @@ exports[`Gemini contract (e2e) recommendations with the prompt (fake model) 1`] 
           "items": [],
           "title": "string",
         },
-        "message": "GET_SUCCESS",
-        "statusCode": 201,
+        "message": "Personalized recommendations retrieved",
+        "statusCode": 200,
       },
-      "httpStatus": 201,
+      "httpStatus": 200,
     },
     "vi": {
       "body": {
@@ -187,10 +211,10 @@ exports[`Gemini contract (e2e) recommendations with the prompt (fake model) 1`] 
           "items": [],
           "title": "string",
         },
-        "message": "GET_SUCCESS",
-        "statusCode": 201,
+        "message": "Lấy gợi ý cá nhân hóa thành công",
+        "statusCode": 200,
       },
-      "httpStatus": 201,
+      "httpStatus": 200,
     },
   },
   "srs": {
@@ -200,10 +224,10 @@ exports[`Gemini contract (e2e) recommendations with the prompt (fake model) 1`] 
           "items": [],
           "title": "string",
         },
-        "message": "GET_SUCCESS",
-        "statusCode": 201,
+        "message": "Personalized recommendations retrieved",
+        "statusCode": 200,
       },
-      "httpStatus": 201,
+      "httpStatus": 200,
     },
     "vi": {
       "body": {
@@ -211,10 +235,10 @@ exports[`Gemini contract (e2e) recommendations with the prompt (fake model) 1`] 
           "items": [],
           "title": "string",
         },
-        "message": "GET_SUCCESS",
-        "statusCode": 201,
+        "message": "Lấy gợi ý cá nhân hóa thành công",
+        "statusCode": 200,
       },
-      "httpStatus": 201,
+      "httpStatus": 200,
     },
   },
 }
@@ -225,44 +249,44 @@ exports[`Gemini contract (e2e) recommendations without a configured prompt, and 
   "noPrompt": {
     "en": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Không thể lấy gợi ý cá nhân hóa: PERSONALIZED_RECOMMENDATIONS policy is required but not configured",
-        "statusCode": 400,
+        "error": "SERVICE_UNAVAILABLE",
+        "message": "Recommendations are not configured",
+        "statusCode": 503,
       },
-      "httpStatus": 400,
+      "httpStatus": 503,
     },
     "vi": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Không thể lấy gợi ý cá nhân hóa: PERSONALIZED_RECOMMENDATIONS policy is required but not configured",
-        "statusCode": 400,
+        "error": "SERVICE_UNAVAILABLE",
+        "message": "Tính năng gợi ý chưa được cấu hình",
+        "statusCode": 503,
       },
-      "httpStatus": 400,
+      "httpStatus": 503,
     },
   },
   "noPromptSkills": {
     "en": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Không thể lấy gợi ý cá nhân hóa: PERSONALIZED_RECOMMENDATIONS policy is required but not configured",
-        "statusCode": 400,
+        "error": "SERVICE_UNAVAILABLE",
+        "message": "Recommendations are not configured",
+        "statusCode": 503,
       },
-      "httpStatus": 400,
+      "httpStatus": 503,
     },
     "vi": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Không thể lấy gợi ý cá nhân hóa: PERSONALIZED_RECOMMENDATIONS policy is required but not configured",
-        "statusCode": 400,
+        "error": "SERVICE_UNAVAILABLE",
+        "message": "Tính năng gợi ý chưa được cấu hình",
+        "statusCode": 503,
       },
-      "httpStatus": 400,
+      "httpStatus": 503,
     },
   },
   "srsWithoutFeature": {
     "en": {
       "body": {
         "error": "FORBIDDEN",
-        "message": "Bạn cần nâng cấp gói để sử dụng tính năng này",
+        "message": "Upgrade your plan to use this feature",
         "statusCode": 403,
       },
       "httpStatus": 403,
@@ -284,19 +308,41 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
   "my": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "data": {
+          "items": [
+            {
+              "createdAt": "string",
+              "id": "number",
+              "reason": "string",
+              "status": "string",
+              "type": "string",
+            },
+          ],
+          "title": "string",
+        },
+        "message": "Record list retrieved successfully",
+        "statusCode": 200,
       },
-      "httpStatus": 500,
+      "httpStatus": 200,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "data": {
+          "items": [
+            {
+              "createdAt": "string",
+              "id": "number",
+              "reason": "string",
+              "status": "string",
+              "type": "string",
+            },
+          ],
+          "title": "string",
+        },
+        "message": "Lấy danh sách bản ghi thành công",
+        "statusCode": 200,
       },
-      "httpStatus": 500,
+      "httpStatus": 200,
     },
   },
   "saved": {
@@ -314,7 +360,7 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
           ],
           "title": "string",
         },
-        "message": "GET_SUCCESS",
+        "message": "Record list retrieved successfully",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -333,7 +379,7 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
           ],
           "title": "string",
         },
-        "message": "GET_SUCCESS",
+        "message": "Lấy danh sách bản ghi thành công",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -342,19 +388,31 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
   "savedBadStatus": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid status",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Trạng thái không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
   },
   "savedPending": {
@@ -372,7 +430,7 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
           ],
           "title": "string",
         },
-        "message": "GET_SUCCESS",
+        "message": "Record list retrieved successfully",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -391,7 +449,7 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
           ],
           "title": "string",
         },
-        "message": "GET_SUCCESS",
+        "message": "Lấy danh sách bản ghi thành công",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -400,37 +458,61 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
   "setBadId": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
   },
   "setBadStatus": {
     "en": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "An error occurred",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid status",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
     "vi": {
       "body": {
-        "error": "INTERNAL_SERVER_ERROR",
-        "message": "Đã xảy ra lỗi",
-        "statusCode": 500,
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Trạng thái không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
       },
-      "httpStatus": 500,
+      "httpStatus": 422,
     },
   },
   "setDone": {
@@ -440,7 +522,7 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
           "id": "number",
           "status": "string",
         },
-        "message": "UPDATE_SUCCESS",
+        "message": "Record updated successfully",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -451,7 +533,7 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
           "id": "number",
           "status": "string",
         },
-        "message": "UPDATE_SUCCESS",
+        "message": "Cập nhật bản ghi thành công",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -460,19 +542,19 @@ exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
   "setNotFound": {
     "en": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Recommendation không tồn tại",
-        "statusCode": 400,
+        "error": "NOT_FOUND",
+        "message": "Recommendation not found",
+        "statusCode": 404,
       },
-      "httpStatus": 400,
+      "httpStatus": 404,
     },
     "vi": {
       "body": {
-        "error": "BAD_REQUEST",
-        "message": "Recommendation không tồn tại",
-        "statusCode": 400,
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy gợi ý",
+        "statusCode": 404,
       },
-      "httpStatus": 400,
+      "httpStatus": 404,
     },
   },
 }
