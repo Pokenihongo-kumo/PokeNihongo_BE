@@ -1536,5 +1536,19 @@ export const viMessages = {
     TYPE_INVALID: 'Type phải là một trong: image, audio, video, document',
     STORAGE_FAILED: 'Lưu file thất bại, vui lòng thử lại',
     PRESIGN_UNAVAILABLE: 'Máy chủ này chưa hỗ trợ upload trực tiếp'
+  },
+  gemini: {
+    RECOMMENDATIONS_SUCCESS: 'Lấy gợi ý cá nhân hóa thành công',
+    PRONUNCIATION_SUCCESS: 'Đánh giá phát âm thành công',
+    LIMIT_INVALID: 'Limit phải là số nguyên từ 1 đến 50',
+    STATUS_INVALID: 'Trạng thái không hợp lệ',
+    REFERENCE_TEXT_INVALID: 'Câu mẫu phải có từ 1 đến 500 ký tự',
+    RECOMMENDATION_NOT_FOUND: 'Không tìm thấy gợi ý',
+    RECOMMENDATIONS_NOT_CONFIGURED: 'Tính năng gợi ý chưa được cấu hình',
+    RECOMMENDATIONS_FAILED: 'Không thể tạo gợi ý lúc này, vui lòng thử lại',
+    PREMIUM_REQUIRED: 'Bạn cần nâng cấp gói để sử dụng tính năng này',
+    AUDIO_REQUIRED: 'Vui lòng gửi file audio',
+    AUDIO_INVALID: 'File audio không hợp lệ',
+    PRONUNCIATION_FAILED: 'Không thể đánh giá phát âm lúc này, vui lòng thử lại'
   }
 }

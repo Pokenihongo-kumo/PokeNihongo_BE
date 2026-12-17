@@ -1532,5 +1532,19 @@ export const enMessages = {
     TYPE_INVALID: 'type must be one of: image, audio, video, document',
     STORAGE_FAILED: 'Storing the file failed, please try again',
     PRESIGN_UNAVAILABLE: 'Direct upload is not available on this server'
+  },
+  gemini: {
+    RECOMMENDATIONS_SUCCESS: 'Personalized recommendations retrieved',
+    PRONUNCIATION_SUCCESS: 'Pronunciation assessed',
+    LIMIT_INVALID: 'limit must be a whole number from 1 to 50',
+    STATUS_INVALID: 'Invalid status',
+    REFERENCE_TEXT_INVALID: 'The reference text must be 1 to 500 characters',
+    RECOMMENDATION_NOT_FOUND: 'Recommendation not found',
+    RECOMMENDATIONS_NOT_CONFIGURED: 'Recommendations are not configured',
+    RECOMMENDATIONS_FAILED: 'Recommendations could not be created, please try again',
+    PREMIUM_REQUIRED: 'Upgrade your plan to use this feature',
+    AUDIO_REQUIRED: 'An audio file is required',
+    AUDIO_INVALID: 'Invalid audio file',
+    PRONUNCIATION_FAILED: 'Pronunciation could not be assessed, please try again'
   }
 }

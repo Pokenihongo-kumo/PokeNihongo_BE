@@ -1,10 +1,4 @@
-import {
-  Injectable,
-  Logger,
-  BadRequestException,
-  BadGatewayException,
-  Inject
-} from '@nestjs/common'
+import { HttpException, Inject, Injectable, Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { LlmClient } from '@/infrastructure/integrations/ai/llm-client.port'
 import { PrismaService } from '@/shared/services/prisma.service'
@@ -16,6 +10,12 @@ import { UploadService } from '@/modules/upload/upload.service'
 import { SpeakingService } from '@/modules/speaking/speaking.service'
 import { DataAccessService } from '@/shared/services/data-access.service'
 import { PersonalizedRecommendationsResponse } from './dto/gemini.response.dto'
+import {
+  PronunciationFailedException,
+  RecommendationNotFoundException,
+  RecommendationsFailedException,
+  RecommendationsNotConfiguredException
+} from './dto/gemini.error'
 import { GEMINI_DEFAULT_CONFIGS } from './config/gemini-default-configs'
 import {
   PRONUNCIATION_MODELS,
@@ -237,10 +237,8 @@ export class GeminiService {
         // this.logger.log(`[RECOMMEND] UserId: ${userId}`)
         // this.logger.log(`[RECOMMEND] Options: ${JSON.stringify(options)}`)
       } else {
-        // Bắt buộc phải có policy, nếu không thì từ chối xử lý
-        throw new BadRequestException(
-          'PERSONALIZED_RECOMMENDATIONS policy is required but not configured'
-        )
+        // A prompt with a data policy is required
+        throw new RecommendationsNotConfiguredException()
       }
 
       // Xác định ngôn ngữ cho reason (vi: tiếng Việt, en: tiếng Anh)
@@ -306,24 +304,52 @@ export class GeminiService {
       )
       return payload
     } catch (error) {
+      // A typed error goes out as it is; the model failing (or a bad API key)
+      // is a 502 without the internal text (was a 400 carrying it)
+      if (error instanceof HttpException) throw error
       this.logger.error('Error getting personalized recommendations:', error)
+      throw new RecommendationsFailedException()
+    }
+  }
 
-      // Kiểm tra nếu là lỗi 403 Forbidden (API key issue)
-      if (
-        error &&
-        typeof error === 'object' &&
-        'status' in error &&
-        error.status === 403
-      ) {
-        throw new BadRequestException(
-          'Lỗi xác thực API key. Vui lòng kiểm tra GEMINI_API_KEY trong file .env'
-        )
-      }
-
-      throw new BadRequestException(
-        'Không thể lấy gợi ý cá nhân hóa: ' +
-          (error instanceof Error ? error.message : String(error))
+  // The three recommendation routes: which content types, whether SRS reviews
+  // are created, and the list the app shows (was repeated in the controller)
+  async getRecommendationList(
+    userId: number,
+    limit: number,
+    kind: 'all' | 'srs' | 'skills',
+    lang: string
+  ) {
+    const options =
+      kind === 'srs'
+        ? { createSrs: true, allowedTypes: ['VOCABULARY', 'GRAMMAR', 'KANJI'], lang }
+        : kind === 'skills'
+          ? { createSrs: true, allowedTypes: ['TEST', 'EXERCISE'] }
+          : undefined
+    const result = await this.getPersonalizedRecommendations(userId, limit, options)
+    const rawItems: any[] = result.recommendations || []
+    const items = rawItems.filter((r: any) => Number(r.targetId || r.contentId) > 0)
+    if (rawItems.length !== items.length) {
+      this.logger.warn(
+        `[RECOMMEND][UI] filtered out ${rawItems.length - items.length} invalid ${kind} items`
       )
+    }
+    const titles = {
+      all: 'Làm lại để cải thiện',
+      srs: 'Ôn lại để ghi nhớ',
+      skills: 'Luyện kỹ năng để cải thiện'
+    }
+    return {
+      title: titles[kind],
+      items: items.map((r: any) => ({
+        contentType: r.targetType || r.contentType,
+        contentId: r.targetId || r.contentId,
+        ...(kind === 'srs'
+          ? { questionBankId: r.sourceQuestionBankId || r.questionBankId }
+          : {}),
+        reason: r.reason,
+        priority: r.priority
+      }))
     }
   }
 
@@ -374,45 +400,10 @@ export class GeminiService {
     }
   }
 
+  // The latest saved recommendations, any status. Was always a 500: it read an
+  // undeclared `status` (the DOM typings declare one, so tsc did not object)
   async listMyRecommendations(userId: number, limit: number = 50, lang: string = 'vi') {
-    const where: any = { userId }
-    if (status) where.status = status
-    const rows = await (this.prisma as any).userAIRecommendation.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-      take: limit
-    })
-
-    // Lấy thông tin question cho các item có targetType = QUESTION_BANK
-    const questionBankMap = await this.getQuestionBankMapForRecommendations(rows)
-
-    // Chuẩn hoá UI với hỗ trợ đa ngôn ngữ
-    const title = lang === 'en' ? 'Review to improve' : 'Làm lại để cải thiện'
-    return {
-      title,
-      items: rows.map((r: any) => {
-        const item: any = {
-          type: r.targetType.toLowerCase(),
-          id: r.targetId,
-          reason: r.reason,
-          status: r.status,
-          createdAt: r.createdAt
-        }
-
-        // Thêm thông tin question nếu là QUESTION_BANK
-        if (r.targetType === 'QUESTION_BANK' && questionBankMap[r.targetId]) {
-          const question = questionBankMap[r.targetId]
-          item.question = {
-            questionJp: question.questionJp,
-            questionType: question.questionType,
-            levelN: question.levelN,
-            audioUrl: question.audioUrl
-          }
-        }
-
-        return item
-      })
-    }
+    return this.listSavedRecommendations(userId, undefined, limit, lang)
   }
 
   /**
@@ -634,10 +625,7 @@ export class GeminiService {
     const rec = await (this.prisma as any).userAIRecommendation.findFirst({
       where: { id, userId }
     })
-    if (!rec)
-      throw new (require('@nestjs/common').BadRequestException)(
-        'Recommendation không tồn tại'
-      )
+    if (!rec) throw new RecommendationNotFoundException()
     const updated = await (this.prisma as any).userAIRecommendation.update({
       where: { id },
       data: { status }
@@ -692,7 +680,7 @@ export class GeminiService {
     }
 
     this.logger.error('Pronunciation assessment failed', lastError as Error)
-    throw new BadGatewayException('Không thể đánh giá phát âm lúc này, vui lòng thử lại')
+    throw new PronunciationFailedException()
   }
 
   /**

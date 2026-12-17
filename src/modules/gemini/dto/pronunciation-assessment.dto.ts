@@ -1,3 +1,4 @@
+import { GeminiMessage } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
@@ -9,7 +10,11 @@ import { z } from 'zod'
 
 export const PronunciationAssessmentBodySchema = z
   .object({
-    referenceText: z.string().trim().min(1).max(500)
+    referenceText: z
+      .string({ required_error: GeminiMessage.REFERENCE_TEXT_INVALID })
+      .trim()
+      .min(1, GeminiMessage.REFERENCE_TEXT_INVALID)
+      .max(500, GeminiMessage.REFERENCE_TEXT_INVALID)
   })
   .strict()
 
