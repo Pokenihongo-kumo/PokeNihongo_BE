@@ -10,9 +10,11 @@ import { toPaginationMeta } from '@/shared/utils/pagination'
 import { isNotFoundPrismaError } from '@/shared/utils/prisma-errors'
 import { HttpException, Injectable, Logger } from '@nestjs/common'
 import { ProgressStatus, UserRewardSourceType } from '@prisma/client'
+import { RewardGrantResult } from '@/modules/reward/dto/reward.zod-dto'
 import { RewardService } from '../reward/reward.service'
 import {
   AttemptNotOwnedException,
+  ExerciseAttemptAlreadySubmittedException,
   ExerciseAttemptNotInProgressException,
   ExerciseHasNoTestSetException,
   InvalidUserExerciseAttemptDataException,
@@ -22,10 +24,21 @@ import {
   UserExerciseAttemptNotFoundException
 } from './dto/user-exercise-attempt.error'
 import {
+  ExerciseCheckCompletion,
+  ExerciseQuestions,
+  ExerciseReview,
+  ExerciseSubmitCompletion,
   GetUserExerciseAttemptListQuery,
   UpdateUserExerciseAttemptBody
 } from './dto/user-exercise-attempt.zod-dto'
 import { UserExerciseAttemptRepo } from './user-exercise-attempt.repo'
+
+type ReviewAnswer = NonNullable<
+  ExerciseReview['testSet']
+>['testSetQuestionBanks'][number]['questionBank']['answers'][number]
+
+// An answer label that is an explanation ("<word>" in …) keeps the quoted word
+const shortLabel = (text: string) => text.match(/"([^"]+)"/)?.[1]?.trim() ?? text.trim()
 
 @Injectable()
 export class UserExerciseAttemptService {
@@ -162,7 +175,13 @@ export class UserExerciseAttemptService {
   }
 
   // Only reads the result, writes nothing
-  async checkExerciseCompletion(userExerciseAttemptId: number, userId: number) {
+  async checkExerciseCompletion(
+    userExerciseAttemptId: number,
+    userId: number
+  ): Promise<{
+    outcome: 'not-all-answered' | 'all-correct' | 'some-incorrect'
+    data: ExerciseCheckCompletion
+  }> {
     const { allQuestions, userAnswers, unansweredQuestions } = await this.gradeAttempt(
       userExerciseAttemptId,
       userId
@@ -203,9 +222,16 @@ export class UserExerciseAttemptService {
     userExerciseAttemptId: number,
     userId: number,
     timeSeconds?: number
-  ) {
+  ): Promise<{
+    outcome: 'no-answer' | 'incomplete' | 'all-correct' | 'some-incorrect'
+    data: ExerciseSubmitCompletion
+  }> {
     const { attempt, exercise, allQuestions, userAnswers, unansweredQuestions, score } =
       await this.gradeAttempt(userExerciseAttemptId, userId)
+    // Graded once: a finished or abandoned attempt is not graded (nor paid) again
+    if (attempt.status !== 'IN_PROGRESS' && attempt.status !== 'NOT_STARTED') {
+      throw new ExerciseAttemptAlreadySubmittedException()
+    }
     const time = timeSeconds !== undefined ? { time: timeSeconds } : {}
 
     // Nothing answered, or not everything: FAILED
@@ -253,7 +279,7 @@ export class UserExerciseAttemptService {
     )
     this.logger.log(`Updated attempt ${userExerciseAttemptId} to ${newStatus}`)
 
-    let rewardResults: unknown = null
+    let rewardResults: RewardGrantResult | null = null
     if (allCorrect) {
       // A completed exercise keeps the lesson IN_PROGRESS
       await this.updateUserProgressOnExerciseCompletion(
@@ -350,390 +376,223 @@ export class UserExerciseAttemptService {
     return result
   }
 
-  async getExerciseAttemptByExerciseId(id: number, userId: number, languageCode: string) {
-    try {
-      // Lấy attempt base để biết exerciseId
-      const baseAttemptRes = await this.findOne(id)
-      const baseAttempt = baseAttemptRes as any
+  // The questions of the attempt's exercise in the user's language. The latest
+  // attempt decides which one is used: NOT_STARTED becomes IN_PROGRESS, a
+  // finished or skipped one is replaced by a new attempt, an abandoned one is
+  // resumed with its chosen answers marked
+  async getExerciseAttemptByExerciseId(
+    id: number,
+    userId: number,
+    languageCode: string
+  ): Promise<ExerciseQuestions> {
+    const baseAttempt = await this.findOne(id)
+    if (baseAttempt.userId !== userId) throw new AttemptNotOwnedException()
+    const exerciseId = baseAttempt.exerciseId
 
-      // Kiểm tra attempt có thuộc về user này không
-      if (baseAttempt?.userId !== userId) {
-        throw new AttemptNotOwnedException()
-      }
+    // Priority: IN_PROGRESS > ABANDONED > SKIPPED > COMPLETED/FAILED
+    const latestAttempt = await this.userExerciseAttemptRepository.findLatestByPriority(
+      userId,
+      exerciseId
+    )
+    if (!latestAttempt) throw new UserExerciseAttemptNotFoundException()
 
-      const exerciseId = baseAttempt.exerciseId
-
-      // Tìm attempt gần nhất theo thứ tự ưu tiên: IN_PROGRESS > ABANDONED > SKIPPED > COMPLETED/FAILED
-      const latestAttempt = await this.userExerciseAttemptRepository.findLatestByPriority(
-        userId,
-        exerciseId
+    let attempt = latestAttempt
+    if (latestAttempt.status === 'NOT_STARTED') {
+      attempt = await this.userExerciseAttemptRepository.update(
+        { id: latestAttempt.id },
+        { status: 'IN_PROGRESS' }
       )
+    } else if (['SKIPPED', 'COMPLETED', 'FAILED'].includes(latestAttempt.status)) {
+      attempt = await this.create(userId, exerciseId)
+    }
 
-      if (!latestAttempt) {
-        throw new UserExerciseAttemptNotFoundException()
-      }
+    const logs = (await this.userAnswerLogService.findByUserExerciseAttemptId(attempt.id))
+      .results
+    // Only an abandoned attempt being resumed shows what was chosen
+    const chosen = new Set<number>(
+      attempt.status === 'ABANDONED' ? logs.map((log) => log.answerId) : []
+    )
 
-      // Nếu attempt gần nhất là SKIPPED, COMPLETED hoặc FAILED → tạo attempt mới hoàn toàn
-      let attempt = latestAttempt
-      let userExerciseAttemptId = latestAttempt.id
-      let shouldLoadOldAnswers = false // Chỉ load answers cũ nếu là ABANDONED
-
-      if (latestAttempt.status === 'NOT_STARTED') {
-        // Nếu là NOT_STARTED, update thành IN_PROGRESS
-        this.logger.log(
-          `Latest attempt is NOT_STARTED, updating to IN_PROGRESS for user ${userId}, exercise ${exerciseId}`
-        )
-        const updatedAttempt = await this.userExerciseAttemptRepository.update(
-          { id: latestAttempt.id },
-          { status: 'IN_PROGRESS' }
-        )
-        attempt = updatedAttempt as any
-        userExerciseAttemptId = attempt.id
-        shouldLoadOldAnswers = false
-      } else if (
-        latestAttempt.status === 'SKIPPED' ||
-        latestAttempt.status === 'COMPLETED' ||
-        latestAttempt.status === 'FAILED'
-      ) {
-        this.logger.log(
-          `Latest attempt is ${latestAttempt.status}, creating new attempt for user ${userId}, exercise ${exerciseId}`
-        )
-        const createAttempt = await this.create(userId, exerciseId)
-        attempt = createAttempt as any
-        userExerciseAttemptId = attempt.id
-        // Khi tạo mới từ SKIPPED/COMPLETED/FAILED, không load answers cũ
-        shouldLoadOldAnswers = false
-      } else if (latestAttempt.status === 'ABANDONED') {
-        // Nếu là ABANDONED, load answers cũ để khôi phục
-        shouldLoadOldAnswers = true
-      }
-
-      // replaced below by the mapped questions (as any: another shape)
-      let result: any =
-        await this.exercisesService.getExercisesByIdHaveQuestionBanks(exerciseId)
-      // Map translations: question strictly from translation; answers from translation or parsed composite string
-      const testSet = (result as any)?.testSet
-      const normalizedLang = (languageCode || '').toLowerCase().split('-')[0] || 'vi'
-      // Load user answer logs chỉ nếu cần khôi phục (ABANDONED)
-      let selectedAnswerIds = new Set<number>()
-      let answeredCount = 0
-      if (shouldLoadOldAnswers) {
-        try {
-          const logsRes =
-            await this.userAnswerLogService.findByUserExerciseAttemptId(
-              userExerciseAttemptId
-            )
-          const logs = (logsRes?.results || []) as any[]
-          answeredCount = logs.length
-          // Chỉ mark choices nếu là ABANDONED (để khôi phục)
-          if (attempt?.status === 'ABANDONED') {
-            const ids = logs
-              .map((log: any) => log.answerId)
-              .filter((v: any) => typeof v === 'number')
-            selectedAnswerIds = new Set<number>(ids)
-          }
-        } catch (e) {
-          this.logger.warn('Cannot load user answer logs', e as any)
+    const exercise =
+      await this.exercisesService.getExercisesByIdHaveQuestionBanks(exerciseId)
+    const lang = this.normalizeLang(languageCode)
+    const banks = exercise.testSet?.testSetQuestionBanks ?? []
+    const testSetQuestionBanks = await Promise.all(
+      banks.map(async (item) => ({
+        id: item.id,
+        questionOrder: item.questionOrder,
+        questionBank: {
+          id: item.questionBank.id,
+          question: await this.questionText(item.questionBank, lang),
+          answers: item.questionBank.answers.map((ans) => ({
+            id: ans.id,
+            answer: pickLabelFromComposite(ans.answerJp || '', lang),
+            ...(chosen.has(ans.id) ? { choose: 'choose' as const } : {})
+          }))
         }
-      } else {
-        // Nếu là attempt mới (từ SKIPPED/COMPLETED/FAILED) hoặc IN_PROGRESS, không load answers cũ
-        // answeredCount sẽ là 0, selectedAnswerIds sẽ là empty
-        try {
-          const logsRes =
-            await this.userAnswerLogService.findByUserExerciseAttemptId(
-              userExerciseAttemptId
-            )
-          const logs = (logsRes?.results || []) as any[]
-          answeredCount = logs.length
-        } catch (e) {
-          this.logger.warn('Cannot load user answer logs', e as any)
-        }
-      }
-      if (testSet?.testSetQuestionBanks?.length) {
-        const mappedBanks = await Promise.all(
-          testSet.testSetQuestionBanks.map(async (item: any) => {
-            const qb = item.questionBank
-            // Question: only via translation key; if missing translation, return empty string
-            let questionText = ''
-            if (qb?.questionKey) {
-              const triedLang = normalizedLang
-              const keyCandidates = [
-                qb.questionKey,
-                qb.questionKey.endsWith('.meaning.1')
-                  ? qb.questionKey
-                  : `${qb.questionKey}.meaning.1`,
-                qb.questionKey.endsWith('.question')
-                  ? qb.questionKey
-                  : `${qb.questionKey}.question`
-              ]
-              for (const key of keyCandidates) {
-                questionText =
-                  (await this.translationHelper.getTranslation(key, triedLang)) || ''
-                if (!questionText) {
-                  questionText =
-                    (await this.translationHelper.getTranslation(key, 'vi')) || ''
-                }
-                if (questionText) break
-              }
-            }
-            if (!questionText) {
-              // fallback to JP original if translation is missing
-              questionText = qb?.questionJp || ''
-            }
+      }))
+    )
 
-            const mappedAnswers = await Promise.all(
-              (qb?.answers || []).map(async (ans: any) => {
-                // Always derive from answerJp composite string based on language
-                const answerLabel = pickLabelFromComposite(
-                  ans?.answerJp || '',
-                  normalizedLang
-                )
-                const isChosen = selectedAnswerIds.has(ans.id)
-                return {
-                  id: ans.id,
-                  answer: answerLabel,
-                  ...(isChosen ? { choose: 'choose' } : {})
-                }
-              })
-            )
-
-            return {
-              id: item.id,
-              questionOrder: item.questionOrder,
-              questionBank: {
-                id: qb?.id,
-                question: questionText,
-                answers: mappedAnswers
-              }
-            }
-          })
-        )
-
-        result = {
-          id: (result as any).id,
-          exerciseType: (result as any).exerciseType,
-          isBlocked: (result as any).isBlocked,
-          testSetId: (result as any).testSetId,
-          testSet: {
-            id: testSet.id,
-            testSetQuestionBanks: mappedBanks
-          }
-        } as any
-      }
-
-      this.logger.log(
-        `Getting exercise attempt for user ${userId} in exercise ${exerciseId}, using attempt ${userExerciseAttemptId} with status ${attempt?.status}`
-      )
-
-      return {
-        ...result,
-        userExerciseAttemptId,
-        totalQuestions: (result as any)?.testSet?.testSetQuestionBanks?.length || 0,
-        answeredQuestions: answeredCount,
-        time: Number(attempt?.time ?? 0)
-      }
-    } catch (error) {
-      this.logger.error('Error getting the exercise questions:', error)
-      throw error
+    return {
+      id: exercise.id,
+      exerciseType: exercise.exerciseType,
+      isBlocked: exercise.isBlocked,
+      testSetId: exercise.testSetId,
+      testSet: exercise.testSet
+        ? { id: exercise.testSet.id, testSetQuestionBanks }
+        : null,
+      userExerciseAttemptId: attempt.id,
+      totalQuestions: testSetQuestionBanks.length,
+      answeredQuestions: logs.length,
+      time: Number(attempt.time ?? 0)
     }
   }
 
-  async getExerciseAttemptReview(id: number, userId: number, languageCode: string) {
-    try {
-      const attemptRes = await this.findOne(id)
-      const attempt = attemptRes as any
+  // The answers of a finished (COMPLETED/FAILED) attempt: the right one and a
+  // wrong one the user chose, with their explanations. Needs 80% right unless
+  // the exercise was completed once; otherwise only the status is returned
+  async getExerciseAttemptReview(
+    id: number,
+    userId: number,
+    languageCode: string
+  ): Promise<
+    | { completed: true; data: ExerciseReview }
+    | { completed: false; data: { status: ExerciseReview['status'] } }
+  > {
+    const attempt = await this.findOne(id)
+    if (attempt.userId !== userId) throw new AttemptNotOwnedException()
+    if (attempt.status !== 'COMPLETED' && attempt.status !== 'FAILED') {
+      return { completed: false, data: { status: attempt.status } }
+    }
 
-      // Kiểm tra attempt có thuộc về user này không
-      if ((attempt as any)?.userId !== userId) {
-        throw new AttemptNotOwnedException()
-      }
+    const exercise = await this.exercisesService.getExercisesByIdHaveQuestionBanks(
+      attempt.exerciseId
+    )
+    const banks = exercise.testSet?.testSetQuestionBanks ?? []
+    const logs = (await this.userAnswerLogService.findByUserExerciseAttemptId(id)).results
+    const selectedByQuestion = new Map<number, number>(
+      logs.map((log) => [log.questionBankId, log.answerId])
+    )
 
-      const normalizedLang = (languageCode || '').toLowerCase().split('-')[0] || 'vi'
-
-      // Only build review when attempt is COMPLETED or FAILED
-      // NOT_STARTED không được xem review
-      if (attempt.status !== 'COMPLETED' && attempt.status !== 'FAILED') {
-        return {
-          completed: false,
-          data: { status: attempt.status }
-        }
-      }
-
-      const exerciseRes = await this.exercisesService.getExercisesByIdHaveQuestionBanks(
+    // Two decimals, to avoid 79.999… for 80%
+    const rightCount = logs.filter((log) => log.isCorrect).length
+    const percentage =
+      banks.length > 0 ? Math.round((rightCount / banks.length) * 10000) / 100 : 0
+    const hasCompletedAttempt =
+      await this.userExerciseAttemptRepository.hasCompletedAttempt(
+        userId,
         attempt.exerciseId
       )
-      const testSet = (exerciseRes as any)?.testSet
+    if (!hasCompletedAttempt && percentage < 80) {
+      throw new ReviewInsufficientScoreException()
+    }
 
-      // Load user answer logs for this attempt
-      const logsRes = await this.userAnswerLogService.findByUserExerciseAttemptId(id)
-      const logs: Array<{
-        questionBankId: number
-        answerId: number
-        isCorrect: boolean
-      }> = (logsRes?.results || []) as any
-      const selectedByQuestion = new Map<number, number>(
-        logs.map((l) => [Number(l.questionBankId), Number(l.answerId)])
-      )
-
-      // Tính tỷ lệ đúng trước khi xử lý review
-      const totalQuestions = testSet?.testSetQuestionBanks?.length || 0
-      const answeredCorrectCount = logs.filter((l: any) => l.isCorrect).length
-      const correctPercentage =
-        totalQuestions > 0 ? (answeredCorrectCount / totalQuestions) * 100 : 0
-      const roundedPercentage = Math.round(correctPercentage * 100) / 100 // Làm tròn 2 chữ số thập phân để tránh floating point precision issues
-
-      // Kiểm tra xem exercise này có ít nhất 1 lần làm COMPLETED không
-      const hasCompletedAttempt =
-        await this.userExerciseAttemptRepository.hasCompletedAttempt(
-          userId,
-          attempt.exerciseId
-        )
-
-      // Logic kiểm tra quyền xem review:
-      // - Nếu exercise có ít nhất 1 lần làm COMPLETED → được quyền xem (không cần đúng 80%)
-      // - Nếu chưa có lần nào COMPLETED → phải đúng >= 80% mới được xem
-      if (!hasCompletedAttempt && roundedPercentage < 80) {
-        throw new ReviewInsufficientScoreException()
-      }
-
-      const translateOrFallback = async (key?: string, jp?: string): Promise<string> => {
-        if (key) {
-          const t =
-            (await this.translationHelper.getTranslation(key, normalizedLang)) ||
-            (await this.translationHelper.getTranslation(key, 'vi'))
-          if (t) return t
+    const lang = this.normalizeLang(languageCode)
+    let answeredCorrect = 0
+    let answeredInCorrect = 0
+    const testSetQuestionBanks = await Promise.all(
+      banks.map(async (item) => {
+        const qb = item.questionBank
+        const correct = qb.answers.find((a) => a.isCorrect)
+        const selectedId = selectedByQuestion.get(qb.id)
+        const isCorrect = Boolean(correct && selectedId === correct.id)
+        if (selectedId) {
+          if (isCorrect) answeredCorrect++
+          else answeredInCorrect++
         }
-        return jp || ''
-      }
-
-      if (testSet?.testSetQuestionBanks?.length) {
-        let answeredCorrect = 0
-        let answeredInCorrect = 0
-        const mappedBanks = await Promise.all(
-          testSet.testSetQuestionBanks.map(async (item: any) => {
-            const qb = item.questionBank
-            // Resolve question via translation keys with variants, fallback JP
-            let question = ''
-            if (qb?.questionKey) {
-              const keyCandidates = [
-                qb.questionKey,
-                qb.questionKey.endsWith('.meaning.1')
-                  ? qb.questionKey
-                  : `${qb.questionKey}.meaning.1`,
-                qb.questionKey.endsWith('.question')
-                  ? qb.questionKey
-                  : `${qb.questionKey}.question`
-              ]
-              for (const key of keyCandidates) {
-                const t =
-                  (await this.translationHelper.getTranslation(key, normalizedLang)) ||
-                  (await this.translationHelper.getTranslation(key, 'vi'))
-                if (t) {
-                  question = t
-                  break
-                }
-              }
+        const answers = await Promise.all(
+          qb.answers.map(async (a) => {
+            const entry: ReviewAnswer = {
+              id: a.id,
+              answer: shortLabel(pickLabelFromComposite(a.answerJp || '', lang))
             }
-            if (!question) {
-              question = qb?.questionJp || ''
+            const type =
+              correct && a.id === correct.id
+                ? ('correct_answer' as const)
+                : selectedId && a.id === selectedId
+                  ? ('user_selected_incorrect' as const)
+                  : undefined
+            if (type) {
+              entry.type = type
+              entry.explantion = await this.translateOr(a.answerKey, a.answerJp, lang)
             }
-
-            const answers = qb?.answers || []
-            const correct = answers.find((a: any) => a.isCorrect)
-            const userSelectedId = selectedByQuestion.get(qb.id)
-            const userSelected = answers.find((a: any) => a.id === userSelectedId)
-            const isCorrect = Boolean(
-              correct && userSelectedId && userSelectedId === correct.id
-            )
-            if (userSelectedId) {
-              if (isCorrect) answeredCorrect++
-              else answeredInCorrect++
-            }
-
-            // Build full answer list; mark correct answer và user-selected incorrect answer
-            // Lưu ý: Chỉ khi tỷ lệ đúng >= 80% mới được vào phần này (đã check ở trên)
-            // Vì vậy, đáp án đúng sẽ được hiển thị với type: 'correct_answer' và có explanation
-            const reviewAnswers: any[] = []
-            const toShortLabel = (text: string): string => {
-              if (!text) return ''
-              // If it looks like an explanation string: "<word>" trong tiếng..., keep the quoted word
-              const match = text.match(/"([^"]+)"/)
-              if (match && match[1]) return match[1].trim()
-              return text.trim()
-            }
-            for (const a of answers) {
-              const label = toShortLabel(
-                pickLabelFromComposite(a?.answerJp || '', normalizedLang)
-              )
-              const explanation = await translateOrFallback(a?.answerKey, a?.answerJp)
-              const entry: any = { id: a.id, answer: label }
-              // Đánh dấu đáp án đúng (chỉ hiển thị khi tỷ lệ đúng >= 80%)
-              if (correct && a.id === correct.id) {
-                entry.type = 'correct_answer'
-                entry.explantion = explanation
-              } else if (
-                userSelectedId &&
-                a.id === userSelectedId &&
-                (!correct || userSelectedId !== correct.id)
-              ) {
-                // Đánh dấu đáp án user chọn nhưng sai
-                entry.type = 'user_selected_incorrect'
-                entry.explantion = explanation
-              }
-              reviewAnswers.push(entry)
-            }
-
-            return {
-              id: item.id,
-              questionOrder: item.questionOrder,
-              questionBank: {
-                id: qb?.id,
-                question,
-                isCorrect,
-                answers: reviewAnswers
-              }
-            }
+            return entry
           })
         )
-
-        // Tính score: (số câu đúng / tổng số câu) * 100, max 100 điểm
-        const totalQuestions = mappedBanks.length
-        const score = calculateScore(answeredCorrect, totalQuestions)
-
-        const data = {
-          id: (exerciseRes as any).id,
-          exerciseType: (exerciseRes as any).exerciseType,
-          isBlocked: (exerciseRes as any).isBlocked,
-          testSetId: (exerciseRes as any).testSetId,
-          testSet: {
-            id: testSet.id,
-            testSetQuestionBanks: mappedBanks
-          },
-          totalQuestions,
-          answeredCorrect,
-          answeredInCorrect,
-          score,
-          time: Number((attempt as any)?.time ?? 0),
-          status: (attempt as any)?.status
-        }
-
         return {
-          completed: true,
-          data
+          id: item.id,
+          questionOrder: item.questionOrder,
+          questionBank: {
+            id: qb.id,
+            question: await this.questionText(qb, lang),
+            isCorrect,
+            answers
+          }
         }
-      }
+      })
+    )
 
-      return {
-        completed: true,
-        data: exerciseRes
+    return {
+      completed: true,
+      data: {
+        id: exercise.id,
+        exerciseType: exercise.exerciseType,
+        isBlocked: exercise.isBlocked,
+        testSetId: exercise.testSetId,
+        testSet: exercise.testSet
+          ? { id: exercise.testSet.id, testSetQuestionBanks }
+          : null,
+        totalQuestions: testSetQuestionBanks.length,
+        answeredCorrect,
+        answeredInCorrect,
+        score: calculateScore(answeredCorrect, testSetQuestionBanks.length),
+        time: Number(attempt.time ?? 0),
+        status: attempt.status
       }
-    } catch (error) {
-      this.logger.error('Error building exercise attempt review:', error)
-      throw error
     }
   }
 
   //#region helpers
+  private normalizeLang(languageCode: string) {
+    return (languageCode || '').toLowerCase().split('-')[0] || 'vi'
+  }
+
+  // A question's text: its translation key (or the .meaning.1 / .question
+  // variants), in the language then in vi; the Japanese text when none exists
+  private async questionText(
+    qb: { questionKey: string | null; questionJp: string | null },
+    lang: string
+  ) {
+    if (qb.questionKey) {
+      const key = qb.questionKey
+      const candidates = [
+        key,
+        key.endsWith('.meaning.1') ? key : `${key}.meaning.1`,
+        key.endsWith('.question') ? key : `${key}.question`
+      ]
+      for (const candidate of candidates) {
+        const text = await this.translateOr(candidate, undefined, lang)
+        if (text) return text
+      }
+    }
+    return qb.questionJp || ''
+  }
+
+  // The translation of key in lang, then in vi, else the fallback text
+  private async translateOr(
+    key: string | null | undefined,
+    fallback: string | null | undefined,
+    lang: string
+  ) {
+    if (key) {
+      const text =
+        (await this.translationHelper.getTranslation(key, lang)) ||
+        (await this.translationHelper.getTranslation(key, 'vi'))
+      if (text) return text
+    }
+    return fallback || ''
+  }
+
   // The attempt, when it is the user's
   private async ownAttempt(id: number, userId: number) {
     const attempt = await this.userExerciseAttemptRepository.findById(id)

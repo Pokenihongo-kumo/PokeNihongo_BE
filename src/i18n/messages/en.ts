@@ -1128,6 +1128,7 @@ export const enMessages = {
     LESSON_PREREQUISITE_NOT_MET:
       'Start lesson {previousLessonId} before lesson {lessonId}.',
     NOT_IN_PROGRESS: 'Only an exercise in progress can be abandoned',
+    ALREADY_SUBMITTED: 'Only an exercise in progress can be submitted',
     EXERCISE_HAS_NO_TEST_SET: 'The exercise has no test set',
     INVALID_DATA: 'Invalid exercise attempt data',
     INVALID_ID: 'Invalid exercise attempt ID',

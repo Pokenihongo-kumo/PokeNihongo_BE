@@ -1,6 +1,7 @@
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { UserExerciseAttemptMessage as M } from '@/i18n/message-keys'
 import { paginatedResSchema } from '@/shared/utils/pagination'
+import { RewardGrantResultSchema } from '@/modules/reward/dto/reward.zod-dto'
 import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
@@ -148,3 +149,138 @@ export type CheckExerciseCompletionBody = z.infer<
 export class CheckExerciseCompletionBodyDTO extends createZodDto(
   CheckExerciseCompletionBodySchema
 ) {}
+
+// === Grading (check, submit, questions, review) ===
+
+const GradingStatusSchema = z.enum(['IN_PROGRESS', 'COMPLETED', 'FAILED'])
+
+// GET :id/check-completion — unansweredQuestionIds only while some are left
+export const ExerciseCheckCompletionSchema = z.object({
+  isCompleted: z.boolean(),
+  totalQuestions: z.number(),
+  answeredQuestions: z.number(),
+  unansweredQuestions: z.number(),
+  unansweredQuestionIds: z.array(z.number()).optional(),
+  allCorrect: z.boolean(),
+  status: GradingStatusSchema
+})
+
+export type ExerciseCheckCompletion = z.infer<typeof ExerciseCheckCompletionSchema>
+
+export const ExerciseCheckCompletionResSchema = resSchema(ExerciseCheckCompletionSchema)
+
+export type ExerciseCheckCompletionRes = z.infer<typeof ExerciseCheckCompletionResSchema>
+
+export class ExerciseCheckCompletionResDTO extends createZodDto(
+  ExerciseCheckCompletionResSchema
+) {}
+
+// PUT :id/submit-completion — rewards only when every answer is right
+export const ExerciseSubmitCompletionSchema = ExerciseCheckCompletionSchema.extend({
+  score: z.number(),
+  rewards: RewardGrantResultSchema.nullable()
+})
+
+export type ExerciseSubmitCompletion = z.infer<typeof ExerciseSubmitCompletionSchema>
+
+export const ExerciseSubmitCompletionResSchema = resSchema(ExerciseSubmitCompletionSchema)
+
+export type ExerciseSubmitCompletionRes = z.infer<
+  typeof ExerciseSubmitCompletionResSchema
+>
+
+export class ExerciseSubmitCompletionResDTO extends createZodDto(
+  ExerciseSubmitCompletionResSchema
+) {}
+
+// GET exercise/:id — the questions in the user's language; `choose` marks the
+// answers of an abandoned attempt being resumed
+export const ExerciseQuestionsSchema = z.object({
+  id: z.number(),
+  exerciseType: z.string(),
+  isBlocked: z.boolean(),
+  testSetId: z.number().nullable(),
+  testSet: z
+    .object({
+      id: z.number(),
+      testSetQuestionBanks: z.array(
+        z.object({
+          id: z.number(),
+          questionOrder: z.number(),
+          questionBank: z.object({
+            id: z.number(),
+            question: z.string(),
+            answers: z.array(
+              z.object({
+                id: z.number(),
+                answer: z.string(),
+                choose: z.literal('choose').optional()
+              })
+            )
+          })
+        })
+      )
+    })
+    .nullable(),
+  userExerciseAttemptId: z.number(),
+  totalQuestions: z.number(),
+  answeredQuestions: z.number(),
+  time: z.number()
+})
+
+export type ExerciseQuestions = z.infer<typeof ExerciseQuestionsSchema>
+
+export const ExerciseQuestionsResSchema = resSchema(ExerciseQuestionsSchema)
+
+export type ExerciseQuestionsRes = z.infer<typeof ExerciseQuestionsResSchema>
+
+export class ExerciseQuestionsResDTO extends createZodDto(ExerciseQuestionsResSchema) {}
+
+// GET exercise/:id/review — the answers of a finished attempt (the app reads
+// `explantion`, spelled so); only the status while it is not finished
+const ExerciseReviewAnswerSchema = z.object({
+  id: z.number(),
+  answer: z.string(),
+  type: z.enum(['correct_answer', 'user_selected_incorrect']).optional(),
+  explantion: z.string().optional()
+})
+
+export const ExerciseReviewSchema = z.object({
+  id: z.number(),
+  exerciseType: z.string(),
+  isBlocked: z.boolean(),
+  testSetId: z.number().nullable(),
+  testSet: z
+    .object({
+      id: z.number(),
+      testSetQuestionBanks: z.array(
+        z.object({
+          id: z.number(),
+          questionOrder: z.number(),
+          questionBank: z.object({
+            id: z.number(),
+            question: z.string(),
+            isCorrect: z.boolean(),
+            answers: z.array(ExerciseReviewAnswerSchema)
+          })
+        })
+      )
+    })
+    .nullable(),
+  totalQuestions: z.number(),
+  answeredCorrect: z.number(),
+  answeredInCorrect: z.number(),
+  score: z.number(),
+  time: z.number(),
+  status: ExerciseAttemptStatusSchema
+})
+
+export type ExerciseReview = z.infer<typeof ExerciseReviewSchema>
+
+export const ExerciseReviewResSchema = resSchema(
+  z.union([ExerciseReviewSchema, z.object({ status: ExerciseAttemptStatusSchema })])
+)
+
+export type ExerciseReviewRes = z.infer<typeof ExerciseReviewResSchema>
+
+export class ExerciseReviewResDTO extends createZodDto(ExerciseReviewResSchema) {}

@@ -11,6 +11,10 @@ import {
   UserExerciseAttemptResDTO,
   LatestExerciseAttemptsByLessonResDTO,
   CheckExerciseCompletionBodyDTO,
+  ExerciseCheckCompletionResDTO,
+  ExerciseQuestionsResDTO,
+  ExerciseReviewResDTO,
+  ExerciseSubmitCompletionResDTO,
   UserExerciseAttemptLessonParamsDTO
 } from '@/modules/user-exercise-attempt/dto/user-exercise-attempt.zod-dto'
 import {
@@ -85,6 +89,7 @@ export class UserExerciseAttemptController {
   }
 
   @Put(':id/submit-completion')
+  @ZodSerializerDto(ExerciseSubmitCompletionResDTO)
   async submitCompletion(
     @Param() { id }: GetUserExerciseAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,
@@ -103,6 +108,7 @@ export class UserExerciseAttemptController {
   }
 
   @Get(':id/check-completion')
+  @ZodSerializerDto(ExerciseCheckCompletionResDTO)
   async checkCompletion(
     @Param() { id }: GetUserExerciseAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number
@@ -160,6 +166,7 @@ export class UserExerciseAttemptController {
   }
 
   @Get('/exercise/:id')
+  @ZodSerializerDto(ExerciseQuestionsResDTO)
   @ResponseMessage(M.QUESTIONS_SUCCESS)
   async getExerciseAttemptByExerciseId(
     @Param() { id }: GetUserExerciseAttemptByIdParamsDTO,
@@ -174,6 +181,7 @@ export class UserExerciseAttemptController {
   }
 
   @Get('/exercise/:id/review')
+  @ZodSerializerDto(ExerciseReviewResDTO)
   async getExerciseAttemptReview(
     @Param() { id }: GetUserExerciseAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,

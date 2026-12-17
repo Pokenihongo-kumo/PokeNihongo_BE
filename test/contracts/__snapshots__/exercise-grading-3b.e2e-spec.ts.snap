@@ -37,11 +37,11 @@ exports[`Exercise grading 3b contract (e2e) abandoned, and someone else attempt 
     },
   },
   "balances": {
-    "exp": 24,
-    "rewardHistory": 6,
+    "exp": 22,
+    "rewardHistory": 4,
     "wallets": [
       {
-        "balance": 12,
+        "balance": 11,
         "type": "POKE_COINS",
       },
     ],
@@ -142,40 +142,9 @@ exports[`Exercise grading 3b contract (e2e) abandoned, and someone else attempt 
     "en": {
       "body": {
         "data": {
-          "answeredCorrect": "number",
-          "answeredInCorrect": "number",
-          "exerciseType": "string",
-          "id": "number",
-          "isBlocked": "boolean",
-          "score": "number",
           "status": "string",
-          "testSet": {
-            "id": "number",
-            "testSetQuestionBanks": [
-              {
-                "id": "number",
-                "questionBank": {
-                  "answers": [
-                    {
-                      "answer": "string",
-                      "explantion": "string",
-                      "id": "number",
-                      "type": "string",
-                    },
-                  ],
-                  "id": "number",
-                  "isCorrect": "boolean",
-                  "question": "string",
-                },
-                "questionOrder": "number",
-              },
-            ],
-          },
-          "testSetId": "number",
-          "time": "number",
-          "totalQuestions": "number",
         },
-        "message": "Exercise review retrieved successfully",
+        "message": "Exercise not completed yet",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -183,40 +152,9 @@ exports[`Exercise grading 3b contract (e2e) abandoned, and someone else attempt 
     "vi": {
       "body": {
         "data": {
-          "answeredCorrect": "number",
-          "answeredInCorrect": "number",
-          "exerciseType": "string",
-          "id": "number",
-          "isBlocked": "boolean",
-          "score": "number",
           "status": "string",
-          "testSet": {
-            "id": "number",
-            "testSetQuestionBanks": [
-              {
-                "id": "number",
-                "questionBank": {
-                  "answers": [
-                    {
-                      "answer": "string",
-                      "explantion": "string",
-                      "id": "number",
-                      "type": "string",
-                    },
-                  ],
-                  "id": "number",
-                  "isCorrect": "boolean",
-                  "question": "string",
-                },
-                "questionOrder": "number",
-              },
-            ],
-          },
-          "testSetId": "number",
-          "time": "number",
-          "totalQuestions": "number",
         },
-        "message": "Lấy thông tin đáp án bài tập thành công",
+        "message": "Bài tập chưa hoàn thành",
         "statusCode": 200,
       },
       "httpStatus": 200,
@@ -225,43 +163,19 @@ exports[`Exercise grading 3b contract (e2e) abandoned, and someone else attempt 
   "submitAbandoned": {
     "en": {
       "body": {
-        "data": {
-          "allCorrect": "boolean",
-          "answeredQuestions": "number",
-          "isCompleted": "boolean",
-          "rewards": "null",
-          "score": "number",
-          "status": "string",
-          "totalQuestions": "number",
-          "unansweredQuestionIds": [
-            "number",
-          ],
-          "unansweredQuestions": "number",
-        },
-        "message": "You submitted without answering all the questions",
-        "statusCode": 200,
+        "error": "CONFLICT",
+        "message": "Only an exercise in progress can be submitted",
+        "statusCode": 409,
       },
-      "httpStatus": 200,
+      "httpStatus": 409,
     },
     "vi": {
       "body": {
-        "data": {
-          "allCorrect": "boolean",
-          "answeredQuestions": "number",
-          "isCompleted": "boolean",
-          "rewards": "null",
-          "score": "number",
-          "status": "string",
-          "totalQuestions": "number",
-          "unansweredQuestionIds": [
-            "number",
-          ],
-          "unansweredQuestions": "number",
-        },
-        "message": "Bạn đã nộp bài nhưng chưa trả lời đủ câu hỏi",
-        "statusCode": 200,
+        "error": "CONFLICT",
+        "message": "Chỉ có thể nộp bài tập đang làm",
+        "statusCode": 409,
       },
-      "httpStatus": 200,
+      "httpStatus": 409,
     },
   },
 }
@@ -270,11 +184,11 @@ exports[`Exercise grading 3b contract (e2e) abandoned, and someone else attempt 
 exports[`Exercise grading 3b contract (e2e) all right: rewards the first time, reduced the next time 1`] = `
 {
   "afterAgain": {
-    "exp": 24,
-    "rewardHistory": 6,
+    "exp": 22,
+    "rewardHistory": 4,
     "wallets": [
       {
-        "balance": 12,
+        "balance": 11,
         "type": "POKE_COINS",
       },
     ],
@@ -381,37 +295,11 @@ exports[`Exercise grading 3b contract (e2e) all right: rewards the first time, r
   "submitAgain": {
     "en": {
       "body": {
-        "data": {
-          "allCorrect": "boolean",
-          "answeredQuestions": "number",
-          "isCompleted": "boolean",
-          "rewards": {
-            "levelRewards": [],
-            "levelsGained": "number",
-            "pokeCoins": {
-              "balance": "number",
-              "createdAt": "string",
-              "createdById": "null",
-              "deletedAt": "null",
-              "deletedById": "null",
-              "id": "number",
-              "type": "string",
-              "updatedAt": "string",
-              "updatedById": "null",
-              "userId": "number",
-            },
-            "pokemons": [],
-            "sparkles": "null",
-          },
-          "score": "number",
-          "status": "string",
-          "totalQuestions": "number",
-          "unansweredQuestions": "number",
-        },
-        "message": "Congratulations! You finished the exercise with every answer correct",
-        "statusCode": 200,
+        "error": "CONFLICT",
+        "message": "Only an exercise in progress can be submitted",
+        "statusCode": 409,
       },
-      "httpStatus": 200,
+      "httpStatus": 409,
     },
     "vi": {
       "body": {
@@ -533,23 +421,11 @@ exports[`Exercise grading 3b contract (e2e) not all answered: check, submit 1`] 
   "submit": {
     "en": {
       "body": {
-        "data": {
-          "allCorrect": "boolean",
-          "answeredQuestions": "number",
-          "isCompleted": "boolean",
-          "rewards": "null",
-          "score": "number",
-          "status": "string",
-          "totalQuestions": "number",
-          "unansweredQuestionIds": [
-            "number",
-          ],
-          "unansweredQuestions": "number",
-        },
-        "message": "You submitted without answering all the questions",
-        "statusCode": 200,
+        "error": "CONFLICT",
+        "message": "Only an exercise in progress can be submitted",
+        "statusCode": 409,
       },
-      "httpStatus": 200,
+      "httpStatus": 409,
     },
     "vi": {
       "body": {

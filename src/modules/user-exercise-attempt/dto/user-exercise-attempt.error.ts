@@ -2,7 +2,8 @@ import { UserExerciseAttemptMessage as M } from '@/i18n/message-keys'
 import {
   BadRequestException,
   ForbiddenException,
-  NotFoundException
+  NotFoundException,
+  ConflictException
 } from '@nestjs/common'
 
 // A new instance per throw; `message` is translated from errorKey by
@@ -47,6 +48,14 @@ export class ExerciseAttemptNotInProgressException extends BadRequestException {
 }
 
 // The exercise has no questions to check (was a 500 from new Error)
+// Submitting an attempt that is finished or abandoned (was graded and paid
+// again; the app submits once and continues an abandoned attempt first)
+export class ExerciseAttemptAlreadySubmittedException extends ConflictException {
+  constructor() {
+    super({ message: M.ALREADY_SUBMITTED, errorKey: M.ALREADY_SUBMITTED })
+  }
+}
+
 export class ExerciseHasNoTestSetException extends BadRequestException {
   constructor() {
     super({ message: M.EXERCISE_HAS_NO_TEST_SET, errorKey: M.EXERCISE_HAS_NO_TEST_SET })

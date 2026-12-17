@@ -119,3 +119,20 @@ export const ConvertRewardsResSchema = resSchema(
 export type ConvertRewardsRes = z.infer<typeof ConvertRewardsResSchema>
 
 export class ConvertRewardsResDTO extends createZodDto(ConvertRewardsResSchema) {}
+
+// What RewardService.convertRewardsWithUser returns, as the grading routes
+// (exercise and test submit) send it: the wallets it changed, the pokemons it
+// gave, the levels gained and the rewards of those levels
+const RewardWalletSchema = z
+  .object({ id: z.number(), userId: z.number(), type: z.string(), balance: z.number() })
+  .passthrough()
+
+export const RewardGrantResultSchema = z.object({
+  pokeCoins: RewardWalletSchema.nullable(),
+  sparkles: RewardWalletSchema.nullable(),
+  pokemons: z.array(z.unknown()),
+  levelsGained: z.number(),
+  levelRewards: z.array(z.unknown())
+})
+
+export type RewardGrantResult = z.infer<typeof RewardGrantResultSchema>
