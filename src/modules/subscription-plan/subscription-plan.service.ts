@@ -209,7 +209,7 @@ export class SubscriptionPlanService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existSubscriptionPlan = await this.subscriptionPlanRepo.findById(id)
       if (!existSubscriptionPlan) {
@@ -227,7 +227,7 @@ export class SubscriptionPlanService {
   }
 
   async getPlansForUser(lang: string = 'vi') {
-    const langId = await this.languagesService.getIdByCode(lang)
+    await this.languagesService.getIdByCode(lang)
   }
 
   async getDiscountToSubPlan(subscriptionPlanId: number, userId: number) {

@@ -8,10 +8,6 @@ import { CreateTranslationBody } from '../translation/dto/translation.zod-dto'
 import { CreateAchievementBody, UpdateAchievementBody } from './dto/achievement.zod-dto'
 import { ACHIEVEMENT_FIELDS, Achievement } from './entities/achievement.entity'
 
-type AchievementPrismaType = Omit<Achievement, 'nameKey'> & {
-  name: string
-}
-
 @Injectable()
 export class AchievementRepo {
   constructor(private prismaService: PrismaService) {}
@@ -203,7 +199,6 @@ export class AchievementRepo {
     // Support filtering by nameTranslation/nameTranslations via relational filter
     const nameFilterRaw =
       (rawWhere as any).nameTranslation ?? (rawWhere as any).nameTranslations
-    let childNameIncludeWhere: any = {}
     if (nameFilterRaw && langId) {
       const toContainsFilter = (raw: any) => {
         if (typeof raw === 'object' && raw !== null) {
@@ -222,9 +217,6 @@ export class AchievementRepo {
           value: searchFilter
         }
       }
-      childNameIncludeWhere = { languageId: langId, value: searchFilter }
-    } else if (langId) {
-      childNameIncludeWhere = { languageId: langId }
     }
 
     const [totalItems, data] = await Promise.all([

@@ -99,7 +99,6 @@ export class SubscriptionFeatureService {
       if (!existing) {
         throw new SubscriptionFeatureNotFoundException()
       }
-      const effectivefeatureId = data.featureId || existing.featureId
       // if (
       //   effectivefeatureId === featureId.COIN_MULTIPLIER ||
       //   effectivefeatureId === featureId.XP_MULTIPLIER
@@ -135,7 +134,7 @@ export class SubscriptionFeatureService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existSubscriptionFeature = await this.subscriptionFeatureRepo.findById(id)
       if (!existSubscriptionFeature) {

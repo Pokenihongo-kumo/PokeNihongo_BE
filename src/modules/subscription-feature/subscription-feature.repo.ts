@@ -41,7 +41,7 @@ export class SubscriptionFeatureRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateSubscriptionFeatureBody

@@ -1,7 +1,6 @@
 import { ResponseMessage } from '@/i18n/response-message'
 import { GachaPurchaseMessage } from '@/i18n/message-keys'
 import { ActiveUser } from '@/common/decorators/active-user.decorator'
-import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
 import { PaginationQueryDTO } from '@/shared/dtos/request.dto'
 import { PaginationResponseDTO } from '@/shared/dtos/response.dto'
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common'
@@ -37,7 +36,7 @@ export class GachaPurchaseController {
   @ResponseMessage(GachaPurchaseMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetGachaPurchaseParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.gachaPurchaseService.findById(params.gachaPurchaseId)
   }

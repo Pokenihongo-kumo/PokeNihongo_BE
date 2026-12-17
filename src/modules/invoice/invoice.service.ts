@@ -237,7 +237,7 @@ export class InvoiceService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existInvoice = await this.invoiceRepo.findById(id)
       if (!existInvoice) {

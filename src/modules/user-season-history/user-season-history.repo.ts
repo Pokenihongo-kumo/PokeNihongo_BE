@@ -49,7 +49,7 @@ export class UserSeasonHistoryRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateUserSeasonHistoryBody

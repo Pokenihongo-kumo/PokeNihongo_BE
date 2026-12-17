@@ -11,8 +11,6 @@ import { Pokemon } from '../pokemon/entities/pokemon.entity'
 import { CreateGachaBannerBody, UpdateGachaBannerBody } from './dto/gacha-banner.zod-dto'
 import { GACHA_BANNER_FIELDS, GachaBanner } from './entities/gacha-banner.entity'
 
-type GachaBannerPrismaType = Omit<GachaBanner, 'nameKey'> & { name: string }
-
 @Injectable()
 export class GachaBannerRepo {
   constructor(private prismaService: PrismaService) {}
@@ -209,7 +207,6 @@ export class GachaBannerRepo {
     // Support filtering by nameTranslation/nameTranslations via relational filter
     const nameFilterRaw =
       (rawWhere as any).nameTranslation ?? (rawWhere as any).nameTranslations
-    let childNameIncludeWhere: any = {}
     if (nameFilterRaw && langId) {
       const toContainsFilter = (raw: any) => {
         if (typeof raw === 'object' && raw !== null) {
@@ -228,9 +225,6 @@ export class GachaBannerRepo {
           value: searchFilter
         }
       }
-      childNameIncludeWhere = { languageId: langId, value: searchFilter }
-    } else if (langId) {
-      childNameIncludeWhere = { languageId: langId }
     }
 
     const [totalItems, data] = await Promise.all([

@@ -75,14 +75,12 @@ describe('User batch 5f contract (e2e)', () => {
   it('achievements of the app user (as achievements.tsx asks)', async () => {
     expect({
       mine: capture(
-        await http()
-          .get('/user-achievement/user')
-          .query({
-            qs: 'sort:id',
-            currentPage: '1',
-            achPageSize: '3',
-            achCurrentPage: '1'
-          })
+        await http().get('/user-achievement/user').query({
+          qs: 'sort:id',
+          currentPage: '1',
+          achPageSize: '3',
+          achCurrentPage: '1'
+        })
       )
     }).toMatchSnapshot()
   })

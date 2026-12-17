@@ -102,7 +102,7 @@ export class RoundQuestionService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existRoundQuestion = await this.roundQuestionRepo.findById(id)
       if (!existRoundQuestion) {

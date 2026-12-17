@@ -129,20 +129,13 @@ export class FeatureService {
     }
   }
 
-  async findByIdWithAllLang(id: number, lang: string = 'vi') {
-    const langId = await this.languagesService.getIdByCode(lang)
-
+  async findByIdWithAllLang(id: number, _lang: string = 'vi') {
     const feature: any = await this.featureRepo.findByIdWithAllLang(id)
     if (!feature) {
       throw new NotFoundRecordException()
     }
 
     // derive single-language name for current lang if available
-    const nameTranslation = langId
-      ? (feature.nameTranslations?.find((t: any) => t.languageId === langId)?.value ??
-        null)
-      : null
-
     // map array to { key: code, value }
     const languages = await this.languagesService.getWithListId(
       Array.from(new Set((feature.nameTranslations ?? []).map((t: any) => t.languageId)))
@@ -252,7 +245,7 @@ export class FeatureService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -293,7 +286,7 @@ export class FeatureService {
         }
 
         // Handle translations if provided
-        let nameTranslationRecords: CreateTranslationBody[] = []
+        const nameTranslationRecords: CreateTranslationBody[] = []
 
         if (data.nameTranslations) {
           const nameList = data.nameTranslations?.map((t) => t.key) || []

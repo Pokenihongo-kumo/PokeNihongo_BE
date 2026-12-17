@@ -2,7 +2,6 @@ import { AuthenticationGuard } from '@/common/guards/authentication.guard'
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
 import { WordTypeMessage } from '@/i18n/message-keys'
 import { ResponseMessage } from '@/i18n/response-message'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
 import {
   Body,
   Controller,

@@ -12,8 +12,6 @@ import { PrismaService } from '@/shared/services/prisma.service'
 import { CreateShopBannerBody, UpdateShopBannerBody } from './dto/shop-banner.zod-dto'
 import { REWARD_FIELDS, ShopBanner } from './entities/shop-banner.entity'
 
-type ShopBannerPrismaType = Omit<ShopBanner, 'nameKey'> & { name: string }
-
 @Injectable()
 export class ShopBannerRepo {
   constructor(private prismaService: PrismaService) {}
@@ -193,7 +191,6 @@ export class ShopBannerRepo {
     // Support filtering by nameTranslation/nameTranslations via relational filter
     const nameFilterRaw =
       (rawWhere as any).nameTranslation ?? (rawWhere as any).nameTranslations
-    let childNameIncludeWhere: any = {}
     if (nameFilterRaw && langId) {
       const toContainsFilter = (raw: any) => {
         if (typeof raw === 'object' && raw !== null) {
@@ -212,9 +209,6 @@ export class ShopBannerRepo {
           value: searchFilter
         }
       }
-      childNameIncludeWhere = { languageId: langId, value: searchFilter }
-    } else if (langId) {
-      childNameIncludeWhere = { languageId: langId }
     }
 
     const [totalItems, data] = await Promise.all([

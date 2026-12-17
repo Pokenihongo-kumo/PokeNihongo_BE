@@ -1455,9 +1455,9 @@ export class DashboardRepo {
    * - List các gacha với pagination
    */
   async getGachaStatsOverview(
-    lang: string = 'vi',
-    page: number = 1,
-    pageSize: number = 10
+    _lang: string = 'vi',
+    _page: number = 1,
+    _pageSize: number = 10
   ) {
     // Đếm banner theo trạng thái
     const [totalActive, totalExpired, totalPreview] = await Promise.all([

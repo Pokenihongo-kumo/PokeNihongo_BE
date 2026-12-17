@@ -28,9 +28,7 @@ import {
   YouHasMatchException
 } from './dto/match-queue.error'
 import { MatchQueueRepo } from './match-queue.repo'
-import { MatchmakingQueueManager } from './matchmaking-queue-manager'
-
-const TIME_KICK_USER_MS = 10000 // 10s
+import { MatchmakingQueueManager } from './matchmaking-queue-manager' // 10s
 // Acceptance timeout (was 35000ms mislabeled). Use 25000ms = 25s
 const TIME_OUT_USER_MS = 25000 // 25s
 
@@ -143,8 +141,6 @@ export class MatchQueueService implements OnModuleInit {
         this.logger.error('[MatchmakingRun] No active leaderboard season found')
         return
       }
-
-      let createdMatchId: number = 0
       let matchData: any
       let participant1Data: any
       let participant2Data: any
@@ -161,7 +157,6 @@ export class MatchQueueService implements OnModuleInit {
           prismaTx
         )
 
-        createdMatchId = match.id
         matchData = match
 
         // 2. Tạo 2 MatchParticipant
@@ -211,12 +206,7 @@ export class MatchQueueService implements OnModuleInit {
           { delay: TIME_OUT_USER_MS }
         )
 
-        const [state1, state2] = await Promise.all([
-          // @ts-ignore
-          job1.getState?.(),
-          // @ts-ignore
-          job2.getState?.()
-        ])
+        const [state1, state2] = await Promise.all([job1.getState?.(), job2.getState?.()])
 
         this.logger.log(
           `[MatchmakingRun] Scheduled timeout jobs: p1=${participant1.id}/job=${job1.id}/state=${state1}, p2=${participant2.id}/job=${job2.id}/state=${state2}, delay=${TIME_OUT_USER_MS}ms`

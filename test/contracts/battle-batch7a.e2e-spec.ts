@@ -115,7 +115,10 @@ describe('Battle batch 7a contract (e2e)', () => {
       await prisma.userSeasonHistory.deleteMany({ where: { seasonId: { in: seasons } } })
       await prisma.seasonRankReward.deleteMany({ where: { seasonId: { in: seasons } } })
       await prisma.translation.deleteMany({
-        where: { key: { startsWith: 'leaderboardSeason.' }, value: { startsWith: 'Contract 7a' } }
+        where: {
+          key: { startsWith: 'leaderboardSeason.' },
+          value: { startsWith: 'Contract 7a' }
+        }
       })
       await prisma.leaderboardSeason.deleteMany({ where: { id: { in: seasons } } })
       // what claiming the reward wrote
@@ -254,11 +257,11 @@ describe('Battle batch 7a contract (e2e)', () => {
       seasonBadId: await both((l) => http(l).get('/leaderboard-season/abc')),
       seasonMissing: await both((l) => http(l).get('/leaderboard-season/99999999')),
       seasonCreateEmpty: await both((l) => http(l).post('/leaderboard-season').send({})),
-      seasonDeleteMissing: await both((l) => http(l).delete('/leaderboard-season/99999999')),
+      seasonDeleteMissing: await both((l) =>
+        http(l).delete('/leaderboard-season/99999999')
+      ),
       rankRewardsMissingSeason: await both((l) =>
-        http(l)
-          .put('/season-rank-reward/list')
-          .send({ seasonId: 99999999, items: [] })
+        http(l).put('/season-rank-reward/list').send({ seasonId: 99999999, items: [] })
       ),
       claimBadId: await both((l) => http(l).put('/user-season-history/get-reward/abc')),
       claimMissing: await both((l) =>

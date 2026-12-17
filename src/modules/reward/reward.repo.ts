@@ -8,8 +8,6 @@ import { CreateTranslationBody } from '../translation/dto/translation.zod-dto'
 import { CreateRewardBody, UpdateRewardBody } from './dto/reward.zod-dto'
 import { REWARD_FIELDS, Reward } from './entities/reward.entity'
 
-type RewardPrismaType = Omit<Reward, 'nameKey'> & { name: string }
-
 @Injectable()
 export class RewardRepo {
   constructor(private prismaService: PrismaService) {}

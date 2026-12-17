@@ -375,7 +375,7 @@ export class GachaItemService {
   async getListPokemonWithGachaBannerId({
     bannerId,
     query,
-    lang
+    lang: _lang
   }: {
     bannerId: number
     query: PaginationQueryDTO
@@ -388,7 +388,7 @@ export class GachaItemService {
   async getListItemsByBannerId({
     bannerId,
     query,
-    lang
+    lang: _lang
   }: {
     bannerId: number
     query: PaginationQueryDTO

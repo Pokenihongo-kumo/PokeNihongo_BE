@@ -26,7 +26,7 @@ export class KanjiImportService {
   async importFromXlsx(
     file: Express.Multer.File,
     language: string = 'vi',
-    createdById?: number
+    _createdById?: number
   ) {
     try {
       if (!file || !file.buffer) {
@@ -162,7 +162,7 @@ export class KanjiImportService {
                     reading: kunReading.trim()
                   })
                   readings.push(reading)
-                } catch (err) {
+                } catch {
                   this.logger.warn(`Failed to create kun reading: ${kunReading}`)
                 }
               }
@@ -178,7 +178,7 @@ export class KanjiImportService {
                     reading: onReading.trim()
                   })
                   readings.push(reading)
-                } catch (err) {
+                } catch {
                   this.logger.warn(`Failed to create on reading: ${onReading}`)
                 }
               }
@@ -337,7 +337,7 @@ export class KanjiImportService {
                     reading: kunReading.trim()
                   })
                   readings.push(reading)
-                } catch (err) {
+                } catch {
                   this.logger.warn(`Failed to create kun reading: ${kunReading}`)
                 }
               }
@@ -353,7 +353,7 @@ export class KanjiImportService {
                     reading: onReading.trim()
                   })
                   readings.push(reading)
-                } catch (err) {
+                } catch {
                   this.logger.warn(`Failed to create on reading: ${onReading}`)
                 }
               }

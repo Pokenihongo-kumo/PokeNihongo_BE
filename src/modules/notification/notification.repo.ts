@@ -38,7 +38,7 @@ export class NotificationRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateNotificationBody
@@ -113,7 +113,7 @@ export class NotificationRepo {
   async getUserSubWithSubPlan(
     pagination: PaginationQuery,
     userId: number,
-    langId?: number
+    _langId?: number
   ) {
     const { where, orderBy } = parseQs(pagination.qs, USER_SEASON_HISTORY_FIELDS)
 

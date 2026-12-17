@@ -55,7 +55,6 @@ export class RewardController {
     @Body() body: ConvertRewardsBodyDTO,
     @ActiveUser('userId') userId: number
   ) {
-    const targetUserId = body.userId ?? userId
     return this.rewardService.convertRewards({
       rewardIds: body.rewardIds,
       userId,

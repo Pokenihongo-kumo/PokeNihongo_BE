@@ -41,7 +41,7 @@ export class GachaRollHistoryRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateGachaRollHistoryBody

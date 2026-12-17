@@ -33,7 +33,7 @@ export class SeasonRankRewardController {
   @ResponseMessage(SeasonRankRewardMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetSeasonRankRewardParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.seasonRankRewardService.findById(params.seasonRankRewardId)
   }

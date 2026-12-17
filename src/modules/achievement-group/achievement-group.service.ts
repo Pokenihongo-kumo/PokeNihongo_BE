@@ -108,8 +108,6 @@ export class AchievementGroupService {
     // Remove raw nameTranslations from shopBanner
     const { nameTranslations: _, ...leaderboardWithoutTranslations } =
       achievementGroup as any
-
-    const data = {}
     const result = {
       ...leaderboardWithoutTranslations,
       nameTranslation: currentTranslation?.value ?? null,
@@ -177,7 +175,6 @@ export class AchievementGroupService {
     try {
       return await this.achievementGroupRepo.withTransaction(async (prismaTx) => {
         const nameKey = `achievementGroup.name.${Date.now()}`
-        let hasOpened = false
 
         const dataCreate: CreateAchievementGroupBody = {
           nameKey,
@@ -262,7 +259,7 @@ export class AchievementGroupService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -291,8 +288,7 @@ export class AchievementGroupService {
 
     try {
       return await this.achievementGroupRepo.withTransaction(async (prismaTx) => {
-        let hasOpen = false
-        let translationRecords: CreateTranslationBody[] = []
+        const translationRecords: CreateTranslationBody[] = []
         // Get current record
         existingAchievementGroup = await this.achievementGroupRepo.findById(id)
         if (!existingAchievementGroup) throw new NotFoundRecordException()

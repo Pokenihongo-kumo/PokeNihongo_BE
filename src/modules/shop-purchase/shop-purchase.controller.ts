@@ -39,7 +39,7 @@ export class ShopPurchaseController {
   @ResponseMessage(ShopPurchaseMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetShopPurchaseParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.shopPurchaseService.findById(params.shopPurchaseId)
   }

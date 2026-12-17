@@ -6,7 +6,6 @@ import { MeaningService } from '@/modules/meaning/meaning.service'
 import { TranslationService } from '@/modules/translation/translation.service'
 import { isNotFoundPrismaError, isUniqueConstraintPrismaError } from '@/shared/helpers'
 import { Injectable, Logger } from '@nestjs/common'
-import * as XLSX from 'xlsx'
 import {
   InvalidVocabularyDataException,
   VocabularyAlreadyExistsException,
@@ -382,7 +381,7 @@ export class VocabularyService {
     lang: string,
     currentPage: number,
     pageSize: number,
-    userId?: number
+    _userId?: number
   ) {
     try {
       // Search vocabulary
@@ -452,7 +451,7 @@ export class VocabularyService {
     userId: number,
     currentPage: number,
     pageSize: number,
-    lang: string
+    _lang: string
   ) {
     try {
       const result = await this.vocabularyRepository.findSearchHistory(
@@ -460,15 +459,6 @@ export class VocabularyService {
         currentPage,
         pageSize
       )
-
-      // Get language ID
-      let languageId: number | undefined
-      try {
-        const language = await this.languagesService.findByCode({ code: lang })
-        languageId = language?.id
-      } catch {
-        languageId = undefined
-      }
 
       // Map results với meaning nếu có vocabulary
       const results = await Promise.all(

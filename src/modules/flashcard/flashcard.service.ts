@@ -404,29 +404,9 @@ export class FlashcardService {
           }
         }
 
-        // Map id + contentType thành vocabularyId/kanjiId/grammarId
-        let contentRef: {
-          vocabulary?: {
-            id: number
-            wordJp: string
-            reading: string | null
-            levelN: number | null
-          }
-          kanji?: {
-            id: number
-            character: string
-            meaningKey: string
-            jlptLevel: number | null
-          }
-          grammar?: { id: number; structure: string; level: string | null }
-        } = {}
-
+        // The content must exist and not be in the deck yet
         if (body.contentType !== 'CUSTOM') {
-          contentRef = await this.ensureContentAvailability(
-            deckId,
-            body.contentType,
-            body.id
-          )
+          await this.ensureContentAvailability(deckId, body.contentType, body.id)
         }
       }
 

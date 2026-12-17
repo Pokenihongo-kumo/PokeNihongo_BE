@@ -15,10 +15,6 @@ import {
   AchievementGroup
 } from './entities/achievement-group.entity'
 
-type AchievementGroupPrismaType = Omit<AchievementGroup, 'nameKey'> & {
-  name: string
-}
-
 @Injectable()
 export class AchievementGroupRepo {
   constructor(private prismaService: PrismaService) {}
@@ -149,7 +145,6 @@ export class AchievementGroupRepo {
     // Support filtering by nameTranslation/nameTranslations via relational filter
     const nameFilterRaw =
       (rawWhere as any).nameTranslation ?? (rawWhere as any).nameTranslations
-    let childNameIncludeWhere: any = {}
     if (nameFilterRaw && langId) {
       const toContainsFilter = (raw: any) => {
         if (typeof raw === 'object' && raw !== null) {
@@ -168,9 +163,6 @@ export class AchievementGroupRepo {
           value: searchFilter
         }
       }
-      childNameIncludeWhere = { languageId: langId, value: searchFilter }
-    } else if (langId) {
-      childNameIncludeWhere = { languageId: langId }
     }
 
     const [totalItems, data] = await Promise.all([

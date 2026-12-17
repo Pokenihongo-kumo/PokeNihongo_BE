@@ -29,9 +29,7 @@ export class SpeakingRepo {
   async findMany(
     query: GetUserSpeakingAttemptListQuery
   ): Promise<{ data: UserSpeakingAttempt[]; total: number }> {
-    const { currentPage, pageSize, userId, questionBankId, minScore, maxScore, search } =
-      query
-    const skip = (currentPage - 1) * pageSize
+    const { userId, questionBankId, minScore, maxScore, search } = query
 
     const where: any = {}
 
@@ -85,9 +83,7 @@ export class SpeakingRepo {
     return []
   }
 
-  async getStatistics(userId?: number): Promise<any> {
-    const where = userId ? { userId } : {}
-
+  async getStatistics(_userId?: number): Promise<any> {
     return {
       totalAttempts: 0,
       averageScore: 0,

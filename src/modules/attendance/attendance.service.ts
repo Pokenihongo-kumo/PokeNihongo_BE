@@ -78,7 +78,7 @@ export class AttendanceService {
     return data
   }
 
-  async create({ createdById }: { createdById: number }, lang: string = 'vi') {
+  async create({ createdById }: { createdById: number }, _lang: string = 'vi') {
     try {
       const date = todayUTCWith0000()
 

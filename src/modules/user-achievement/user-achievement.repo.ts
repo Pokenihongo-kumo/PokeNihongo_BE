@@ -42,7 +42,7 @@ export class UserAchievementRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateUserAchievementBody

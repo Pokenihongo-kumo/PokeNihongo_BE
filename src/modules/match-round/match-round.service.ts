@@ -176,7 +176,7 @@ export class MatchRoundService {
     createdById: number
     data: CreateMatchRoundBody
   }) {
-    let createdMatchRound: any = null
+    const createdMatchRound: any = null
 
     try {
       // Check match có tồn tại không
@@ -311,7 +311,7 @@ export class MatchRoundService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -369,7 +369,13 @@ export class MatchRoundService {
     }
   }
 
-  async delete({ id, deletedById }: { id: number; deletedById: number }) {
+  async delete({
+    id: _id,
+    deletedById: _deletedById
+  }: {
+    id: number
+    deletedById: number
+  }) {
     try {
       return
     } catch (error) {

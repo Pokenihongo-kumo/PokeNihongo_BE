@@ -143,7 +143,7 @@ export class MatchRoundParticipantTimeoutProcessor implements OnModuleInit {
               try {
                 await current.promote()
                 this.logger.log(`[RoundParticipant Timeout] ✅ Promoted job ${jobId}`)
-              } catch (e) {
+              } catch {
                 try {
                   await current.retry()
                   this.logger.log(`[RoundParticipant Timeout] ✅ Retried job ${jobId}`)
@@ -589,9 +589,6 @@ export class MatchRoundParticipantTimeoutProcessor implements OnModuleInit {
       // Fetch participants with their first questions
       const roundParticipants =
         await this.matchRoundParticipantRepo.findLiveInRoundForStart(matchRoundId)
-
-      // Schedule first question timeout for each participant and send socket
-      let participantIndex = 0
       for (const participant of roundParticipants) {
         const firstQuestion = await this.roundQuestionService.findFirstQuestion(
           participant.id

@@ -10,7 +10,7 @@ import {
   isUniqueConstraintPrismaError
 } from '@/shared/helpers'
 import { PaginationQuery } from '@/shared/models/request.model'
-import { HttpStatus, Injectable, Logger } from '@nestjs/common'
+import { Injectable, Logger } from '@nestjs/common'
 import { PrismaClient } from '@prisma/client'
 import { WalletAlreadyExistsException } from './dto/wallet.error'
 import { CreateWalletBody, UpdateWalletBody } from './dto/wallet.zod-dto'
@@ -114,7 +114,11 @@ export class WalletService {
   }
 
   // Generate wallets for all users (create missing wallet types per user)
-  async generateWalletForAllUsers({ createdById }: { createdById: number }) {
+  async generateWalletForAllUsers({
+    createdById: _createdById
+  }: {
+    createdById: number
+  }) {
     // We'll paginate through users to avoid loading all users into memory
     const pageSize = 1000
     let currentPage = 1
@@ -127,7 +131,7 @@ export class WalletService {
         // generateWalletByUserId is idempotent
         try {
           await this.generateWalletByUserId(userId)
-        } catch (err) {
+        } catch {
           // ignore per-user errors so the batch continues; collect/logging could be added
           continue
         }

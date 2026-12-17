@@ -215,7 +215,6 @@ export class AchievementService {
         const nameKey = `achievement.name.${Date.now()}`
         const descriptionKey = `achievement.description.${Date.now()}`
         const conditionTextKey = `achievement.conditionText.${Date.now()}`
-        let hasOpened = false
 
         const dataCreate: CreateAchievementBody = {
           nameKey,
@@ -336,7 +335,7 @@ export class AchievementService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -365,10 +364,9 @@ export class AchievementService {
 
     try {
       return await this.achievementRepo.withTransaction(async (prismaTx) => {
-        let hasOpen = false
-        let nameTranslationRecords: CreateTranslationBody[] = []
-        let descriptionTranslationRecords: CreateTranslationBody[] = []
-        let conditionTextTranslationRecords: CreateTranslationBody[] = []
+        const nameTranslationRecords: CreateTranslationBody[] = []
+        const descriptionTranslationRecords: CreateTranslationBody[] = []
+        const conditionTextTranslationRecords: CreateTranslationBody[] = []
 
         // Get current record
         existingAchievement = await this.achievementRepo.findById(id)

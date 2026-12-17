@@ -332,7 +332,7 @@ export class GachaBannerService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -574,7 +574,7 @@ export class GachaBannerService {
     }
   }
 
-  async getByToday(lang: string = 'vi', userId?: number) {
+  async getByToday(lang: string = 'vi', _userId?: number) {
     try {
       const date = todayUTCWith0000()
       const langId = await this.languagesService.getIdByCode(lang)

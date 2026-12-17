@@ -4,7 +4,7 @@ import {
   isNotFoundPrismaError,
   isUniqueConstraintPrismaError
 } from '@/shared/utils/prisma-errors'
-import { HttpStatus, Injectable } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { AttendenceConfigRepo } from './attendence-config.repo'
 import { AttendenceConfigAlreadyExistsException } from './dto/attendence-config.error'
 import {

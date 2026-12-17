@@ -5,7 +5,7 @@ import {
   isUniqueConstraintPrismaError
 } from '@/shared/helpers'
 import { PaginationQuery } from '@/shared/models/request.model'
-import { HttpStatus, Injectable } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { WalletTransactionAlreadyExistsException } from './dto/wallet-transaction.error'
 import {
   CreateWalletTransactionBody,

@@ -253,7 +253,7 @@ export class MatchParticipantService {
       ]
 
       await this.matchParticipantRepo.withTransaction(async (prismaTx) => {
-        let previousOrderMapping: Map<number, number> = new Map() // matchParticipantId -> orderSelected
+        const previousOrderMapping: Map<number, number> = new Map() // matchParticipantId -> orderSelected
 
         for (let roundIndex = 0; roundIndex < roundNumbers.length; roundIndex++) {
           const roundNumber = roundNumbers[roundIndex]
@@ -369,7 +369,6 @@ export class MatchParticipantService {
           )
 
           // Log job id and current state for diagnostics
-          // @ts-ignore
           const state = await job.getState?.()
           this.logger.log(
             `[MatchParticipant] Set endTime and Bull job for first participant of Round ONE (id: ${firstParticipant.id}), jobId=${job.id}, state=${state}`
@@ -469,7 +468,7 @@ export class MatchParticipantService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existMatchParticipant = await this.matchParticipantRepo.findById(id)
       if (!existMatchParticipant) {
@@ -486,7 +485,7 @@ export class MatchParticipantService {
     }
   }
 
-  async getListPokemonByUser(userId: number, lang: string = 'vi') {}
+  async getListPokemonByUser(userId: number, _lang: string = 'vi') {}
 
   // ---- For other modules (module-boundary plan B6) ----
   // Same arguments and results as the repo methods.

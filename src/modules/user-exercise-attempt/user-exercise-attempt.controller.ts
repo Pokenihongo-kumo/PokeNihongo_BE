@@ -2,7 +2,6 @@ import { ResponseMessage, msg } from '@/i18n/response-message'
 import { UserExerciseAttemptMessage as M } from '@/i18n/message-keys'
 import { ActiveUser } from '@/common/decorators/active-user.decorator'
 import {
-  CreateUserExerciseAttemptBodyDTO,
   CreateUserExerciseAttemptParamsDTO,
   GetUserExerciseAttemptByIdParamsDTO,
   GetUserExerciseAttemptListQueryDTO,

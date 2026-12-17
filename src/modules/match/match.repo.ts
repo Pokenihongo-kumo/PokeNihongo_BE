@@ -9,8 +9,6 @@ import { MatchParticipant } from '../match-participant/entities/match-participan
 import { CreateMatchBody, UpdateMatchBody } from './dto/match.zod-dto'
 import { MATCH_FIELDS, Match } from './entities/match.entity'
 
-type MatchPrismaType = Omit<Match, 'nameKey'> & { name: string }
-
 @Injectable()
 export class MatchRepo {
   constructor(private prismaService: PrismaService) {}
@@ -22,7 +20,7 @@ export class MatchRepo {
 
   create(
     {
-      createdById,
+      createdById: _createdById,
       data
     }: {
       createdById: number | null
@@ -41,7 +39,7 @@ export class MatchRepo {
   async update(
     {
       id,
-      updatedById,
+      updatedById: _updatedById,
       data
     }: {
       id: number
@@ -65,7 +63,7 @@ export class MatchRepo {
   async delete(
     {
       id,
-      deletedById
+      deletedById: _deletedById
     }: {
       id: number
       deletedById: number
@@ -92,7 +90,7 @@ export class MatchRepo {
     return result
   }
 
-  async list(pagination: PaginationQuery, langId?: number) {
+  async list(pagination: PaginationQuery, _langId?: number) {
     const { where: rawWhere = {}, orderBy } = parseQs(pagination.qs, MATCH_FIELDS)
 
     const skip = (pagination.currentPage - 1) * pagination.pageSize

@@ -24,7 +24,7 @@ export class MatchRoundParticipantRepo {
   }
   create(
     {
-      createdById,
+      createdById: _createdById,
       data
     }: {
       createdById: number
@@ -60,7 +60,7 @@ export class MatchRoundParticipantRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateMatchRoundParticipantBody

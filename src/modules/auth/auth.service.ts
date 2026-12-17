@@ -333,7 +333,7 @@ export class AuthService {
   }
 
   async resetPassword(body: ResetPasswordBody, userId: number) {
-    const { newPassword, email, confirmNewPassword } = body
+    const { newPassword, email, confirmNewPassword: _confirmNewPassword } = body
     // 1. Kiểm tra email đã tồn tại trong database chưa
     const user = await this.userCoreService.findUnique({ email })
 

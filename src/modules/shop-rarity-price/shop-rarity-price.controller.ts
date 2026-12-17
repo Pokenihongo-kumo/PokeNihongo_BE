@@ -31,7 +31,7 @@ export class ShopRarityPriceController {
   @ResponseMessage(ShopRarityPriceMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetShopRarityPriceParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.shopRarityPriceService.findById(params.shopRarityPriceId)
   }

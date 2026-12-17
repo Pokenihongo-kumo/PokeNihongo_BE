@@ -19,12 +19,6 @@ const purposeOf = (type?: string): OtpPurpose => {
   }
   return purpose
 }
-const typeQuery = {
-  name: 'type',
-  required: false,
-  enum: PURPOSES,
-  description: 'Mục đích của mã OTP (mặc định REGISTER)'
-}
 
 // Mail tools for staff: no web or mobile screen calls them. They need a login
 // and the route permission (they were public), and share the OTP counters of

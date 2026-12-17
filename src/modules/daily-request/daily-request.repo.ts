@@ -77,9 +77,8 @@ export class DailyRequestRepo {
       deletedById: number
     },
     isHard?: boolean,
-    prismaTx?: PrismaClient
+    _prismaTx?: PrismaClient
   ): Promise<DailyRequest> {
-    const client = prismaTx || this.prismaService
     return isHard
       ? this.prismaService.dailyRequest.delete({
           where: {

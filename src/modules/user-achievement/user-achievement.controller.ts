@@ -52,7 +52,7 @@ export class UserAchievementController {
   @ResponseMessage(UserAchievementMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetUserAchievementParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.userAchievementService.findById(params.userAchievementId)
   }

@@ -410,7 +410,7 @@ export class GeminiService {
    * Build compact analysis from safeData (policy result) to minimize tokens
    * Focus on incorrect answers for SRS mapping
    */
-  private buildSummaryFromSafeData(safeData: Record<string, any[]>, limit: number) {
+  private buildSummaryFromSafeData(safeData: Record<string, any[]>, _limit: number) {
     // Data đã được limit ở DataAccessService theo policy config, không cần slice nữa
     const answerLogs = safeData['UserAnswerLog'] || []
     const testAnswerLogs = safeData['UserTestAnswerLog'] || []
@@ -712,7 +712,7 @@ export class GeminiService {
     limit: number,
     cacheKey: string,
     currentDataHash: string,
-    today: string
+    _today: string
   ): Promise<PersonalizedRecommendationsResponse | null> {
     // Kiểm tra cache từ Redis cho ngày hôm nay
     const redisKey = `${this.CACHE_PREFIX}${cacheKey}`
@@ -1220,7 +1220,7 @@ Chỉ trả về JSON array, không có text thừa. Sắp xếp theo priority t
     }
   }
 
-  private parseRecommendationsResponse(text: string, analysis: any): any[] {
+  private parseRecommendationsResponse(text: string, _analysis: any): any[] {
     try {
       // Tìm JSON array trong response
       const jsonMatch = text.match(/\[[\s\S]*\]/)

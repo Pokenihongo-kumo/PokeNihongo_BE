@@ -97,7 +97,7 @@ export function parseQs(
 
     // --- Relation fields ---
     if (relationFields.includes(field)) {
-      let targetField = 'id'
+      const targetField = 'id'
       if (Array.isArray(parsedValue)) {
         where.AND = where.AND || []
         for (const val of parsedValue) {

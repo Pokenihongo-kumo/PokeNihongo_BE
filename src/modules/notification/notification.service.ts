@@ -92,7 +92,7 @@ export class NotificationService {
       throw error
     }
   }
-  async updateRead({ id, userId }: { id: number; userId?: number }) {
+  async updateRead({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const notification = await this.notificationRepo.update({
         id,
@@ -146,7 +146,7 @@ export class NotificationService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existNotification = await this.notificationRepo.findById(id)
       if (!existNotification) {

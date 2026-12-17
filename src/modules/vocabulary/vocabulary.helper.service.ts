@@ -278,15 +278,6 @@ export class VocabularyHelperService {
         throw new Error(`Vocabulary with id ${vocabularyId} not found`)
       }
 
-      // Tạo meaningKey tự động
-      const existingMeaningsCount =
-        await this.meaningService.countForVocabulary(vocabularyId)
-
-      const meaningKey = `vocabulary.${vocabularyId}.meaning.${existingMeaningsCount + 1}`
-      const exampleSentenceKey = meaningData.exampleSentenceJp
-        ? `vocabulary.${vocabularyId}.example.${existingMeaningsCount + 1}`
-        : undefined
-
       // Tạo meaning mới
       const meaning = await this.meaningService.create({
         vocabularyId,

@@ -1,4 +1,3 @@
-import { PokemonSchema } from '@/modules/pokemon/entities/pokemon.entity'
 import { z } from 'zod'
 
 // Base ShopItem Schema
@@ -17,14 +16,6 @@ export const ShopItemSchema = z.object({
   deletedAt: z.date().nullable(),
   createdAt: z.date(),
   updatedAt: z.date()
-})
-
-export const ShopItemWithRelationsSchema = ShopItemSchema.extend({
-  // Use lazy to break circular dependency with ShopBannerSchema
-  shopBanner: z
-    .lazy(() => require('../../shop-banner/entities/shop-banner.entity').ShopBannerSchema)
-    .optional(),
-  pokemon: PokemonSchema.optional()
 })
 
 // Type exports

@@ -46,7 +46,7 @@ export class UserSubscriptionRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateUserSubscriptionBody

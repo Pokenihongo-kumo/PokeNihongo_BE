@@ -237,7 +237,7 @@ export class SeasonRankRewardService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existSeasonRankReward = await this.seasonRankRewardRepo.findById(id)
       if (!existSeasonRankReward) {

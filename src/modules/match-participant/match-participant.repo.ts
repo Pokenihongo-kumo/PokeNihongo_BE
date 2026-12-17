@@ -41,7 +41,7 @@ export class MatchParticipantRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateMatchParticipantBody

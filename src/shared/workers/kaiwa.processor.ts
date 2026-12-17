@@ -4,7 +4,7 @@ import { Job } from 'bull'
 import { LlmClient } from '@/infrastructure/integrations/ai/llm-client.port'
 import { SpeechToTextService } from '@/modules/speech/speech-to-text.service'
 import { TextToSpeechService } from '@/modules/speech/text-to-speech.service'
-import { BullAction, BullQueue } from '@/common/constants/bull-action.constant'
+import { BullQueue } from '@/common/constants/bull-action.constant'
 
 export interface KaiwaJobData {
   conversationId: string
@@ -36,7 +36,7 @@ export class KaiwaProcessor {
 
   @Process(BullQueue.PROCESS_AUDIO)
   async processAudio(job: Job<KaiwaJobData>): Promise<KaiwaJobResult> {
-    const { conversationId, userId, audioBuffer, conversationHistory } = job.data
+    const { conversationId, userId: _userId, audioBuffer, conversationHistory } = job.data
     this.logger.log(
       `[KaiwaProcessor] Processing audio for conversation ${conversationId}`
     )

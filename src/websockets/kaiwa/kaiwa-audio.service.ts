@@ -279,7 +279,7 @@ export class KaiwaAudioService {
       const ffmpegCommand = `ffmpeg -i "${tempInputPath}" -ar 16000 -ac 1 -sample_fmt s16 -y "${tempOutputPath}"`
 
       this.logger.log(`[Kaiwa] [${requestId}] [AUDIO_CONVERT] Running ffmpeg command...`)
-      const { stdout, stderr } = await execAsync(ffmpegCommand, {
+      const { stdout: _stdout, stderr } = await execAsync(ffmpegCommand, {
         timeout: 30000, // 30 seconds timeout
         maxBuffer: 10 * 1024 * 1024 // 10MB buffer
       })

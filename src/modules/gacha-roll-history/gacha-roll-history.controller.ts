@@ -41,7 +41,7 @@ export class GachaRollHistoryController {
   @ResponseMessage(GachaRollHistoryMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetGachaRollHistoryParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.gachaRollHistoryService.findById(params.gachaRollHistoryId)
   }

@@ -1,4 +1,3 @@
-import { LessonMessage as M } from '@/i18n/message-keys'
 import { LanguagesService } from '@/modules/languages/languages.service'
 import { toPaginationMeta } from '@/shared/utils/pagination'
 import {
@@ -33,7 +32,7 @@ export class LessonService {
   ) {}
 
   // titleLang (?lang): the title in that language; without it, every translation
-  async getLessonList(params: GetLessonListQuery, lang: string = 'vi') {
+  async getLessonList(params: GetLessonListQuery, _lang: string = 'vi') {
     const { data, total } = await this.lessonRepo.findMany(params)
     const titleOf = await this.titlesOf(
       data.map((l) => l.titleKey),

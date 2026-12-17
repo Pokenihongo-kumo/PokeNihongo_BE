@@ -5,7 +5,7 @@ import {
   isNotFoundPrismaError,
   isUniqueConstraintPrismaError
 } from '@/shared/utils/prisma-errors'
-import { HttpStatus, Injectable } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { TypeEffectivenessAlreadyExistsException } from './dto/type-effectiveness.error'
 import {
   CreateTypeEffectivenessBody,

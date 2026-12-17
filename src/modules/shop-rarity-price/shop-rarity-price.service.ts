@@ -152,7 +152,7 @@ export class ShopRarityPriceService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existShopRarityPrice = await this.shopRarityPriceRepo.findById(id)
       if (!existShopRarityPrice) {

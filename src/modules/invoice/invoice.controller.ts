@@ -29,7 +29,7 @@ export class InvoiceController {
   @ResponseMessage(InvoiceMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetInvoiceParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.invoiceService.findById(params.invoiceId)
   }

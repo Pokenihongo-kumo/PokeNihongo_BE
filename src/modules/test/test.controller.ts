@@ -27,7 +27,6 @@ import {
   TestSetsRemovedResDTO,
   AutoAddFreeTestSetsResDTO
 } from './dto/test.zod-dto'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
 import {
   Body,
   Controller,

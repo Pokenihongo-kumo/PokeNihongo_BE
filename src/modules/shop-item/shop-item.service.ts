@@ -240,7 +240,7 @@ export class ShopItemService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existShopItem = await this.shopItemRepo.findById(id)
       if (!existShopItem) {
