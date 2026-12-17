@@ -1169,6 +1169,7 @@ export const enMessages = {
     TEST_NOT_FOUND: 'Test not found',
     NOT_OWNED: 'This test attempt is not yours',
     NOT_IN_PROGRESS: 'Only a test in progress can be abandoned',
+    ALREADY_SUBMITTED: 'Only a test in progress can be submitted',
     TEST_HAS_NO_TEST_SET: 'The test has no test set',
     NO_ANSWERS: 'This attempt has no answers',
     INVALID_DATA: 'Invalid test attempt data',

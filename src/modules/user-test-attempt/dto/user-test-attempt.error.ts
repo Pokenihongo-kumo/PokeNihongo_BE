@@ -2,7 +2,8 @@ import { UserTestAttemptMessage as M } from '@/i18n/message-keys'
 import {
   BadRequestException,
   ForbiddenException,
-  NotFoundException
+  NotFoundException,
+  ConflictException
 } from '@nestjs/common'
 
 // A new instance per throw; `message` is translated from errorKey by
@@ -48,6 +49,13 @@ export class TestAttemptNotInProgressException extends BadRequestException {
 }
 
 // The test has no questions (was a 500 from new Error)
+// Submitting an attempt that is no longer in progress (graded, abandoned)
+export class TestAttemptAlreadySubmittedException extends ConflictException {
+  constructor() {
+    super({ message: M.ALREADY_SUBMITTED, errorKey: M.ALREADY_SUBMITTED })
+  }
+}
+
 export class TestHasNoTestSetException extends BadRequestException {
   constructor() {
     super({ message: M.TEST_HAS_NO_TEST_SET, errorKey: M.TEST_HAS_NO_TEST_SET })

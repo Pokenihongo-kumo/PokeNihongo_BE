@@ -5,6 +5,11 @@ import {
   CreateUserTestAttemptBodyDTO,
   CreateUserTestAttemptParamsDTO,
   GetUserTestAttemptByIdParamsDTO,
+  PlacementResultResDTO,
+  TestCheckCompletionResDTO,
+  TestQuestionsResDTO,
+  TestReviewResDTO,
+  TestSubmitCompletionResDTO,
   GetUserTestAttemptListQueryDTO,
   UpdateUserTestAttemptBodyDTO,
   UserTestAttemptListResDTO,
@@ -92,6 +97,7 @@ export class UserTestAttemptController {
   }
 
   @Put(':id/submit-completion')
+  @ZodSerializerDto(TestSubmitCompletionResDTO)
   async submitCompletion(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,
@@ -109,6 +115,7 @@ export class UserTestAttemptController {
   }
 
   @Put(':id/placement-test/submit-completion')
+  @ZodSerializerDto(PlacementResultResDTO)
   @ResponseMessage(M.PLACEMENT_DONE)
   async submitPlacementTestCompletion(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
@@ -123,6 +130,7 @@ export class UserTestAttemptController {
   }
 
   @Get(':id/check-completion')
+  @ZodSerializerDto(TestCheckCompletionResDTO)
   async checkCompletion(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number
@@ -159,6 +167,7 @@ export class UserTestAttemptController {
   }
 
   @Get('/test/:id')
+  @ZodSerializerDto(TestQuestionsResDTO)
   @ResponseMessage(M.QUESTIONS_SUCCESS)
   async getTestAttemptByTestId(
     @Param() { id }: UserTestAttemptTestParamsDTO,
@@ -169,6 +178,7 @@ export class UserTestAttemptController {
   }
 
   @Get('/test/:id/review')
+  @ZodSerializerDto(TestReviewResDTO)
   async getTestAttemptReview(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,
@@ -185,8 +195,9 @@ export class UserTestAttemptController {
     }
   }
 
-  //KUMO new
+  // A lesson review draws its questions: the review follows the answer logs
   @Get('/lesson/test/:id/review')
+  @ZodSerializerDto(TestReviewResDTO)
   async getLessonTestAttemptReview(
     @Param() { id }: GetUserTestAttemptByIdParamsDTO,
     @ActiveUser('userId') userId: number,

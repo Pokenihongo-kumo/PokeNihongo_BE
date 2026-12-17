@@ -5,15 +5,26 @@ import { UserProgressService } from '@/modules/user-progress/user-progress.servi
 import { UserTestAnswerLogService } from '@/modules/user-test-answer-log/user-test-answer-log.service'
 import { Injectable, Logger } from '@nestjs/common'
 import { ProgressStatus, UserRewardSourceType } from '@prisma/client'
+import { RewardGrantResult } from '../reward/dto/reward.zod-dto'
 import { RewardService } from '../reward/reward.service'
 import {
   AttemptNotOwnedException,
   TestHasNoTestSetException,
+  TestAttemptAlreadySubmittedException,
   TestNotFoundException,
   UserTestAttemptNotFoundException
 } from './dto/user-test-attempt.error'
+import {
+  TestCheckCompletion,
+  TestSubmitCompletion
+} from './dto/user-test-attempt.zod-dto'
 import { REQUIRED_ANSWERS_FOR_LESSON_REVIEW } from './user-test-attempt.constants'
 import { UserTestAttemptRepo } from './user-test-attempt.repo'
+
+// A question of the test as the test set links list it
+type QuestionBankLink = NonNullable<
+  Awaited<ReturnType<TestSetQuestionBankService['findFullByTestSetId']>>[number]
+>
 
 export type TestCompletionOutcome =
   | 'not-enough-answers'
@@ -42,7 +53,13 @@ export class TestAttemptGradingService {
     private readonly lessonService: LessonService
   ) {}
 
-  async checkTestCompletion(userTestAttemptId: number, userId: number) {
+  async checkTestCompletion(
+    userTestAttemptId: number,
+    userId: number
+  ): Promise<{
+    outcome: 'not-enough-answers' | 'all-correct' | 'some-wrong'
+    data: TestCheckCompletion
+  }> {
     try {
       const attempt = await this.ownAttempt(userTestAttemptId, userId)
 
@@ -53,7 +70,7 @@ export class TestAttemptGradingService {
       }
 
       // Lấy testType từ testRes
-      const testType = (testRes as any).testType
+      const testType = testRes.testType
 
       // 3. Lấy tất cả TestSets của Test
       const test = await this.userTestAttemptRepository.findTestWithTestSetIds(
@@ -67,14 +84,14 @@ export class TestAttemptGradingService {
       const testSetIds = test.testTestSets.map((tts) => tts.testSet.id)
 
       // 4. Lấy tất cả QuestionBanks từ tất cả TestSets
-      const allQuestionBanks: any[] = []
+      const allQuestionBanks: QuestionBankLink[] = []
       for (const testSetId of testSetIds) {
         const questionsResult = await this.testSetQuestionBankService.findFullByTestSetId(
           testSetId,
           'vi'
         )
         if (questionsResult && Array.isArray(questionsResult)) {
-          allQuestionBanks.push(...questionsResult)
+          allQuestionBanks.push(...questionsResult.filter((q) => q !== null))
         }
       }
 
@@ -91,9 +108,7 @@ export class TestAttemptGradingService {
       )
 
       // 6. Kiểm tra xem đã trả lời đủ chưa
-      const answeredQuestionIds = new Set(
-        userAnswers.map((log) => (log as any).questionBankId)
-      )
+      const answeredQuestionIds = new Set(userAnswers.map((log) => log.questionBankId))
       const unansweredQuestions = allQuestionBanks.filter(
         (q) => !answeredQuestionIds.has(q.questionBankId)
       )
@@ -177,7 +192,7 @@ export class TestAttemptGradingService {
     userTestAttemptId: number,
     userId: number,
     timeSeconds?: number
-  ) {
+  ): Promise<{ outcome: TestCompletionOutcome; data: TestSubmitCompletion }> {
     try {
       this.logger.log(`Submitting completion for user test attempt: ${userTestAttemptId}`)
 
@@ -192,13 +207,18 @@ export class TestAttemptGradingService {
         throw new AttemptNotOwnedException()
       }
 
+      // A graded or abandoned attempt is not graded (nor paid) again
+      if (attempt.status !== 'IN_PROGRESS' && attempt.status !== 'NOT_STARTED') {
+        throw new TestAttemptAlreadySubmittedException()
+      }
+
       // 3. Lấy thông tin Test để biết testType
       const testRes = await this.testService.findOne(attempt.testId, 'vi')
       if (!testRes) {
         throw new TestNotFoundException()
       }
 
-      const testType = (testRes as any).testType
+      const testType = testRes.testType
 
       // 5. Lấy tất cả UserTestAnswerLog của attempt này
       const answerLogsResult =
@@ -212,7 +232,7 @@ export class TestAttemptGradingService {
 
         // Nếu không có câu trả lời nào mà vẫn nộp bài, coi như FAILED
         if (userAnswers.length === 0) {
-          const newStatus = 'FAILED'
+          const newStatus = 'FAILED' as const
           const outcome = 'no-answer' as const
 
           await this.userTestAttemptRepository.update(
@@ -250,7 +270,7 @@ export class TestAttemptGradingService {
         const allCorrect = userAnswers.every((log) => log.isCorrect)
 
         // Update status dựa trên kết quả: >= 80% là COMPLETED
-        let newStatus: string
+        let newStatus: 'COMPLETED' | 'FAILED'
         let outcome: TestCompletionOutcome
 
         if (score >= 80) {
@@ -274,7 +294,7 @@ export class TestAttemptGradingService {
           `Updated attempt ${userTestAttemptId} to ${newStatus} with score ${score}`
         )
 
-        let rewardResults: any = null
+        let rewardResults: RewardGrantResult | null = null
 
         // Cập nhật UserProgress dựa trên kết quả
         if (newStatus === 'COMPLETED') {
@@ -322,28 +342,26 @@ export class TestAttemptGradingService {
       const testSetIds = test.testTestSets.map((tts) => tts.testSet.id)
 
       // 4. Lấy tất cả QuestionBanks từ tất cả TestSets
-      const allQuestionBanks: any[] = []
+      const allQuestionBanks: QuestionBankLink[] = []
       for (const testSetId of testSetIds) {
         const questionsResult = await this.testSetQuestionBankService.findFullByTestSetId(
           testSetId,
           'vi'
         )
         if (questionsResult && Array.isArray(questionsResult)) {
-          allQuestionBanks.push(...questionsResult)
+          allQuestionBanks.push(...questionsResult.filter((q) => q !== null))
         }
       }
 
       // 6. Kiểm tra xem đã trả lời hết chưa
-      const answeredQuestionIds = new Set(
-        userAnswers.map((log) => (log as any).questionBankId)
-      )
+      const answeredQuestionIds = new Set(userAnswers.map((log) => log.questionBankId))
       const unansweredQuestions = allQuestionBanks.filter(
         (q) => !answeredQuestionIds.has(q.questionBankId)
       )
 
       // Nếu không có câu trả lời nào mà vẫn nộp bài, coi như FAILED
       if (userAnswers.length === 0) {
-        const newStatus = 'FAILED'
+        const newStatus = 'FAILED' as const
         const outcome = 'no-answer' as const
 
         await this.userTestAttemptRepository.update(
@@ -373,7 +391,7 @@ export class TestAttemptGradingService {
 
       // Nếu chưa trả lời hết, coi như FAILED
       if (unansweredQuestions.length > 0) {
-        const newStatus = 'FAILED'
+        const newStatus = 'FAILED' as const
         const outcome = 'incomplete' as const
 
         await this.userTestAttemptRepository.update(
@@ -411,7 +429,7 @@ export class TestAttemptGradingService {
       )
 
       // 9. Update status dựa trên kết quả
-      let newStatus: string
+      let newStatus: 'COMPLETED' | 'FAILED'
       let outcome: TestCompletionOutcome
 
       if (allCorrect) {
@@ -457,7 +475,7 @@ export class TestAttemptGradingService {
     testId: number,
     userId: number,
     lessonId?: number | null
-  ) {
+  ): Promise<RewardGrantResult | null> {
     try {
       // 1. Tìm lesson có testId = testId của attempt
       const lesson = await this.userTestAttemptRepository.findLessonRewardForTest(testId)

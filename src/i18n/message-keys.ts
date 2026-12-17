@@ -1174,6 +1174,7 @@ export const UserTestAttemptMessage = {
   TEST_NOT_FOUND: 'user_test_attempt.TEST_NOT_FOUND',
   NOT_OWNED: 'user_test_attempt.NOT_OWNED',
   NOT_IN_PROGRESS: 'user_test_attempt.NOT_IN_PROGRESS',
+  ALREADY_SUBMITTED: 'user_test_attempt.ALREADY_SUBMITTED',
   TEST_HAS_NO_TEST_SET: 'user_test_attempt.TEST_HAS_NO_TEST_SET',
   NO_ANSWERS: 'user_test_attempt.NO_ANSWERS',
   INVALID_DATA: 'user_test_attempt.INVALID_DATA',

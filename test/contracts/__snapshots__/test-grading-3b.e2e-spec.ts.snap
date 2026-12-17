@@ -1,0 +1,1131 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Test grading 3b contract (e2e) lesson review: too few answers, passed with rewards, again, failed 1`] = `
+{
+  "afterAgain": {
+    "exp": 20,
+    "lessonProgress": "COMPLETED",
+    "levelJLPT": null,
+    "rewardHistory": 2,
+    "wallets": [
+      {
+        "balance": 10,
+        "type": "POKE_COINS",
+      },
+    ],
+  },
+  "afterFail": {
+    "exp": 20,
+    "lessonProgress": "COMPLETED",
+    "levelJLPT": null,
+    "rewardHistory": 2,
+    "wallets": [
+      {
+        "balance": 10,
+        "type": "POKE_COINS",
+      },
+    ],
+  },
+  "afterPass": {
+    "exp": 20,
+    "lessonProgress": "COMPLETED",
+    "levelJLPT": null,
+    "rewardHistory": 2,
+    "wallets": [
+      {
+        "balance": 10,
+        "type": "POKE_COINS",
+      },
+    ],
+  },
+  "checkFew": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You have not answered enough questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "checkTen": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "You have completed the test but some answers are incorrect",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn đã hoàn thành bài test nhưng có một số câu trả lời sai",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "lessonReview": {
+    "en": {
+      "body": {
+        "data": {
+          "answeredCorrect": "number",
+          "answeredInCorrect": "number",
+          "description": "null",
+          "id": "number",
+          "name": "string",
+          "score": "number",
+          "status": "string",
+          "testSets": [
+            {
+              "id": "null",
+              "name": "string",
+              "testSetQuestionBanks": [
+                {
+                  "id": "null",
+                  "questionBank": {
+                    "answers": [
+                      {
+                        "answer": "string",
+                        "explantion": "string",
+                        "id": "number",
+                        "type": "string",
+                      },
+                    ],
+                    "id": "number",
+                    "isCorrect": "boolean",
+                    "question": "string",
+                  },
+                  "questionOrder": "number",
+                },
+              ],
+              "testType": "string",
+            },
+          ],
+          "testType": "string",
+          "time": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Test review retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "answeredCorrect": "number",
+          "answeredInCorrect": "number",
+          "description": "null",
+          "id": "number",
+          "name": "string",
+          "score": "number",
+          "status": "string",
+          "testSets": [
+            {
+              "id": "null",
+              "name": "string",
+              "testSetQuestionBanks": [
+                {
+                  "id": "null",
+                  "questionBank": {
+                    "answers": [
+                      {
+                        "answer": "string",
+                        "explantion": "string",
+                        "id": "number",
+                        "type": "string",
+                      },
+                    ],
+                    "id": "number",
+                    "isCorrect": "boolean",
+                    "question": "string",
+                  },
+                  "questionOrder": "number",
+                },
+              ],
+              "testType": "string",
+            },
+          ],
+          "testType": "string",
+          "time": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Lấy thông tin đáp án bài test thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "lessonReviewFailed": {
+    "en": {
+      "body": {
+        "data": {
+          "answeredCorrect": "number",
+          "answeredInCorrect": "number",
+          "description": "null",
+          "id": "number",
+          "name": "string",
+          "score": "number",
+          "status": "string",
+          "testSets": [
+            {
+              "id": "null",
+              "name": "string",
+              "testSetQuestionBanks": [
+                {
+                  "id": "null",
+                  "questionBank": {
+                    "answers": [
+                      {
+                        "answer": "string",
+                        "explantion": "string",
+                        "id": "number",
+                        "type": "string",
+                      },
+                    ],
+                    "id": "number",
+                    "isCorrect": "boolean",
+                    "question": "string",
+                  },
+                  "questionOrder": "number",
+                },
+              ],
+              "testType": "string",
+            },
+          ],
+          "testType": "string",
+          "time": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Test review retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "answeredCorrect": "number",
+          "answeredInCorrect": "number",
+          "description": "null",
+          "id": "number",
+          "name": "string",
+          "score": "number",
+          "status": "string",
+          "testSets": [
+            {
+              "id": "null",
+              "name": "string",
+              "testSetQuestionBanks": [
+                {
+                  "id": "null",
+                  "questionBank": {
+                    "answers": [
+                      {
+                        "answer": "string",
+                        "explantion": "string",
+                        "id": "number",
+                        "type": "string",
+                      },
+                    ],
+                    "id": "number",
+                    "isCorrect": "boolean",
+                    "question": "string",
+                  },
+                  "questionOrder": "number",
+                },
+              ],
+              "testType": "string",
+            },
+          ],
+          "testType": "string",
+          "time": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Lấy thông tin đáp án bài test thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "open": {
+    "body": {
+      "data": {
+        "answeredQuestions": "number",
+        "description": "null",
+        "id": "number",
+        "name": "string",
+        "testSets": [
+          {
+            "audioUrl": "null",
+            "content": "null",
+            "description": "null",
+            "id": "number",
+            "name": "string",
+            "testSetQuestionBanks": [
+              {
+                "id": "number",
+                "questionBank": {
+                  "answers": [
+                    {
+                      "answer": "string",
+                      "id": "number",
+                    },
+                  ],
+                  "audioUrl": "null",
+                  "id": "number",
+                  "pronunciation": "null",
+                  "question": "string",
+                  "questionType": "string",
+                },
+                "questionOrder": "number",
+              },
+            ],
+            "testType": "string",
+          },
+        ],
+        "testType": "string",
+        "time": "number",
+        "totalQuestions": "number",
+        "userTestAttemptId": "number",
+      },
+      "message": "Lấy thông tin bài test thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "reviewInProgress": {
+    "en": {
+      "body": {
+        "data": {
+          "status": "string",
+        },
+        "message": "Test not completed yet",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "status": "string",
+        },
+        "message": "Bài test chưa hoàn thành",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "submitFail": {
+    "body": {
+      "data": {
+        "allCorrect": "boolean",
+        "answeredQuestions": "number",
+        "isCompleted": "boolean",
+        "rewards": "null",
+        "score": "number",
+        "status": "string",
+        "totalQuestions": "number",
+        "unansweredQuestions": "number",
+      },
+      "message": "Bạn đã hoàn thành bài test nhưng chưa đạt yêu cầu (cần >= 80%)",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "submitPass": {
+    "body": {
+      "data": {
+        "allCorrect": "boolean",
+        "answeredQuestions": "number",
+        "isCompleted": "boolean",
+        "rewards": {
+          "levelRewards": [],
+          "levelsGained": "number",
+          "pokeCoins": {
+            "balance": "number",
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "id": "number",
+            "type": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+            "userId": "number",
+          },
+          "pokemons": [],
+          "sparkles": "null",
+        },
+        "score": "number",
+        "status": "string",
+        "totalQuestions": "number",
+        "unansweredQuestions": "number",
+      },
+      "message": "Chúc mừng! Bạn đã hoàn thành bài test",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "submitPassAgain": {
+    "en": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Only a test in progress can be submitted",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+    "vi": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Chỉ có thể nộp bài test đang làm",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+  },
+}
+`;
+
+exports[`Test grading 3b contract (e2e) placement: the evaluated level 1`] = `
+{
+  "after": {
+    "exp": 20,
+    "lessonProgress": "COMPLETED",
+    "levelJLPT": null,
+    "rewardHistory": 2,
+    "wallets": [
+      {
+        "balance": 10,
+        "type": "POKE_COINS",
+      },
+    ],
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Test attempt not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy lần thử bài test",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "otherUser": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "This test attempt is not yours",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn không có quyền truy cập lần thử bài test này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "submit": {
+    "en": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Only a test in progress can be submitted",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "levelId": "null",
+          "levelN": "number",
+          "percentage": "number",
+          "totalCorrect": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Đánh giá trình độ hoàn thành",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+}
+`;
+
+exports[`Test grading 3b contract (e2e) quiz: abandoned, and someone else attempt 1`] = `
+{
+  "abandon": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "id": "number",
+        "score": "number",
+        "status": "string",
+        "testId": "number",
+        "time": "number",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Đã đánh dấu bài test là bỏ dở",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "checkAbandoned": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You have not answered enough questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "otherUserCheck": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "This test attempt is not yours",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn không có quyền truy cập lần thử bài test này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "otherUserReview": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "This test attempt is not yours",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn không có quyền truy cập lần thử bài test này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "otherUserSubmit": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "This test attempt is not yours",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn không có quyền truy cập lần thử bài test này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "reviewAbandoned": {
+    "en": {
+      "body": {
+        "data": {
+          "status": "string",
+        },
+        "message": "Test not completed yet",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "status": "string",
+        },
+        "message": "Bài test chưa hoàn thành",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "submitAbandoned": {
+    "en": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Only a test in progress can be submitted",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+    "vi": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Chỉ có thể nộp bài test đang làm",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+  },
+}
+`;
+
+exports[`Test grading 3b contract (e2e) quiz: nothing answered, then not all answered 1`] = `
+{
+  "check": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You have not answered enough questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "checkPartial": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You have not answered enough questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "open": {
+    "body": {
+      "data": {
+        "answeredQuestions": "number",
+        "description": "null",
+        "id": "number",
+        "name": "string",
+        "testSets": [
+          {
+            "audioUrl": "null",
+            "content": "null",
+            "description": "null",
+            "id": "number",
+            "name": "string",
+            "testSetQuestionBanks": [
+              {
+                "id": "number",
+                "questionBank": {
+                  "answers": [
+                    {
+                      "answer": "string",
+                      "id": "number",
+                    },
+                  ],
+                  "audioUrl": "null",
+                  "id": "number",
+                  "pronunciation": "null",
+                  "question": "string",
+                  "questionType": "string",
+                },
+                "questionOrder": "number",
+              },
+            ],
+            "testType": "string",
+          },
+        ],
+        "testType": "string",
+        "time": "number",
+        "totalQuestions": "number",
+        "userTestAttemptId": "number",
+      },
+      "message": "Lấy thông tin bài test thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "reviewFailedNothing": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "You need to score at least 80% correct to view the answer review",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn cần đạt ít nhất 80% số câu trả lời đúng để xem đáp án",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "submitNothing": {
+    "body": {
+      "data": {
+        "allCorrect": "boolean",
+        "answeredQuestions": "number",
+        "isCompleted": "boolean",
+        "status": "string",
+        "totalQuestions": "number",
+        "unansweredQuestionIds": [
+          "number",
+        ],
+        "unansweredQuestions": "number",
+      },
+      "message": "Bạn đã nộp bài nhưng chưa trả lời câu hỏi nào",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "submitPartial": {
+    "en": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Only a test in progress can be submitted",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn đã nộp bài nhưng chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+}
+`;
+
+exports[`Test grading 3b contract (e2e) quiz: some wrong, all right, submitted again, review 1`] = `
+{
+  "balances": {
+    "exp": 0,
+    "lessonProgress": "IN_PROGRESS",
+    "levelJLPT": null,
+    "rewardHistory": 0,
+    "wallets": [],
+  },
+  "checkRight": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Congratulations! You have completed the test and answered all questions correctly",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Chúc mừng! Bạn đã hoàn thành bài test và trả lời đúng hết",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "checkWrong": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "You have completed the test but some answers are incorrect",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn đã hoàn thành bài test nhưng có một số câu trả lời sai",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "lessonReviewOfQuiz": {
+    "en": {
+      "body": {
+        "data": {
+          "answeredCorrect": "number",
+          "answeredInCorrect": "number",
+          "description": "null",
+          "id": "number",
+          "name": "string",
+          "score": "number",
+          "status": "string",
+          "testSets": [
+            {
+              "id": "null",
+              "name": "string",
+              "testSetQuestionBanks": [
+                {
+                  "id": "null",
+                  "questionBank": {
+                    "answers": [
+                      {
+                        "answer": "string",
+                        "explantion": "string",
+                        "id": "number",
+                        "type": "string",
+                      },
+                    ],
+                    "id": "number",
+                    "isCorrect": "boolean",
+                    "question": "string",
+                  },
+                  "questionOrder": "number",
+                },
+              ],
+              "testType": "string",
+            },
+          ],
+          "testType": "string",
+          "time": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Test review retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "answeredCorrect": "number",
+          "answeredInCorrect": "number",
+          "description": "null",
+          "id": "number",
+          "name": "string",
+          "score": "number",
+          "status": "string",
+          "testSets": [
+            {
+              "id": "null",
+              "name": "string",
+              "testSetQuestionBanks": [
+                {
+                  "id": "null",
+                  "questionBank": {
+                    "answers": [
+                      {
+                        "answer": "string",
+                        "explantion": "string",
+                        "id": "number",
+                        "type": "string",
+                      },
+                    ],
+                    "id": "number",
+                    "isCorrect": "boolean",
+                    "question": "string",
+                  },
+                  "questionOrder": "number",
+                },
+              ],
+              "testType": "string",
+            },
+          ],
+          "testType": "string",
+          "time": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Lấy thông tin đáp án bài test thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "reviewRight": {
+    "body": {
+      "data": {
+        "answeredCorrect": "number",
+        "answeredInCorrect": "number",
+        "description": "null",
+        "id": "number",
+        "name": "string",
+        "score": "number",
+        "status": "string",
+        "testSets": [
+          {
+            "audioUrl": "null",
+            "content": "null",
+            "description": "null",
+            "id": "number",
+            "name": "string",
+            "testSetQuestionBanks": [
+              {
+                "id": "number",
+                "questionBank": {
+                  "answers": [
+                    {
+                      "answer": "string",
+                      "explantion": "string",
+                      "id": "number",
+                      "type": "string",
+                    },
+                  ],
+                  "id": "number",
+                  "isCorrect": "boolean",
+                  "question": "string",
+                },
+                "questionOrder": "number",
+              },
+            ],
+            "testType": "string",
+          },
+        ],
+        "testType": "string",
+        "time": "number",
+        "totalQuestions": "number",
+      },
+      "message": "Lấy thông tin đáp án bài test thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "reviewWrong": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "You need to score at least 80% correct to view the answer review",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn cần đạt ít nhất 80% số câu trả lời đúng để xem đáp án",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "submitRight": {
+    "en": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Only a test in progress can be submitted",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "score": "number",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Chúc mừng! Bạn đã hoàn thành bài test và trả lời đúng hết",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "submitWrong": {
+    "body": {
+      "data": {
+        "allCorrect": "boolean",
+        "answeredQuestions": "number",
+        "isCompleted": "boolean",
+        "score": "number",
+        "status": "string",
+        "totalQuestions": "number",
+        "unansweredQuestions": "number",
+      },
+      "message": "Bạn đã hoàn thành bài test nhưng có một số câu trả lời sai",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
