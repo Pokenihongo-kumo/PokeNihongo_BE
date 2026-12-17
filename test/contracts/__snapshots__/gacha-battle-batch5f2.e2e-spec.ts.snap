@@ -1,0 +1,1142 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Gacha and battle batch 5f-2 contract (e2e) debuff-round: flow and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "id": "number",
+        "nameKey": "string",
+        "typeDebuff": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+        "valueDebuff": "number",
+      },
+      "message": "Tạo debuff vòng đấu thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa debuff vòng đấu thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "en": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "id": "number",
+          "nameKey": "string",
+          "nameTranslation": "string",
+          "nameTranslations": [
+            {
+              "key": "string",
+              "value": "string",
+            },
+          ],
+          "typeDebuff": "string",
+          "updatedAt": "string",
+          "updatedById": "null",
+          "valueDebuff": "number",
+        },
+        "message": "Debuff round retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "id": "number",
+          "nameKey": "string",
+          "nameTranslation": "string",
+          "nameTranslations": [
+            {
+              "key": "string",
+              "value": "string",
+            },
+          ],
+          "typeDebuff": "string",
+          "updatedAt": "string",
+          "updatedById": "null",
+          "valueDebuff": "number",
+        },
+        "message": "Lấy thông tin debuff vòng đấu thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'ADD_QUESTION' | 'DECREASE_POINT' | 'DISCOMFORT_VISION', received 'NOPE'",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'ADD_QUESTION' | 'DECREASE_POINT' | 'DISCOMFORT_VISION', received 'NOPE'",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid debuff round data",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu debuff vòng đấu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "en": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "id": "number",
+              "nameKey": "string",
+              "nameTranslation": "string",
+              "nameTranslations": [
+                {
+                  "key": "string",
+                  "value": "string",
+                },
+              ],
+              "typeDebuff": "string",
+              "updatedAt": "string",
+              "updatedById": "null",
+              "valueDebuff": "number",
+            },
+          ],
+        },
+        "message": "Debuff round list retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "id": "number",
+              "nameKey": "string",
+              "nameTranslation": "string",
+              "nameTranslations": [
+                {
+                  "key": "string",
+                  "value": "string",
+                },
+              ],
+              "typeDebuff": "string",
+              "updatedAt": "string",
+              "updatedById": "null",
+              "valueDebuff": "number",
+            },
+          ],
+        },
+        "message": "Lấy danh sách debuff vòng đấu thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "unknownLanguage": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Language does not exist to translate",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Ngôn ngữ không tồn tại để dịch",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "id": "number",
+        "nameKey": "string",
+        "typeDebuff": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+        "valueDebuff": "number",
+      },
+      "message": "Cập nhật debuff vòng đấu thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
+
+exports[`Gacha and battle batch 5f-2 contract (e2e) gacha-item-rate: flow and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "id": "number",
+        "rate": "number",
+        "starType": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo tỉ lệ vật phẩm gacha thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa tỉ lệ vật phẩm gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Gacha item rate not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy tỉ lệ vật phẩm gacha",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "id": "number",
+        "rate": "number",
+        "starType": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Lấy danh sách tỉ lệ vật phẩm gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "duplicate": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Gacha item rate already exists",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Tỉ lệ vật phẩm gacha đã tồn tại",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE', received 'SIX'",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE', received 'SIX'",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "createdAt": "string",
+            "createdById": "number",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "id": "number",
+            "rate": "number",
+            "starType": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+        ],
+      },
+      "message": "Lấy danh sách tỉ lệ vật phẩm gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Gacha item rate not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy tỉ lệ vật phẩm gacha",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "id": "number",
+        "rate": "number",
+        "starType": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+      },
+      "message": "Cập nhật tỉ lệ vật phẩm gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
+
+exports[`Gacha and battle batch 5f-2 contract (e2e) gacha-roll-history: flow and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "bannerId": "number",
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "number",
+        "pityId": "null",
+        "pityNow": "number",
+        "pityStatus": "string",
+        "pokemonId": "number",
+        "purchaseId": "number",
+        "rarity": "string",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Tạo lịch sử quay gacha thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa lịch sử quay gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Gacha roll history not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy lịch sử quay gacha",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "body": {
+      "data": {
+        "bannerId": "number",
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "number",
+        "pityId": "null",
+        "pityNow": "number",
+        "pityStatus": "string",
+        "pokemonId": "number",
+        "purchaseId": "number",
+        "rarity": "string",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Lấy danh sách lịch sử quay gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE', received 'SIX'",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'ONE' | 'TWO' | 'THREE' | 'FOUR' | 'FIVE', received 'SIX'",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "bannerId": "number",
+            "createdAt": "string",
+            "deletedAt": "null",
+            "id": "number",
+            "pityId": "null",
+            "pityNow": "number",
+            "pityStatus": "string",
+            "pokemonId": "number",
+            "purchaseId": "number",
+            "rarity": "string",
+            "updatedAt": "string",
+            "userId": "number",
+          },
+        ],
+      },
+      "message": "Lấy danh sách lịch sử quay gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "mine": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "bannerId": "number",
+            "createdAt": "string",
+            "deletedAt": "null",
+            "id": "number",
+            "pityId": "null",
+            "pityNow": "number",
+            "pityStatus": "string",
+            "pokemon": {
+              "id": "number",
+              "imageUrl": "null",
+              "nameJp": "string",
+              "nameTranslations": {
+                "en": "string",
+                "ja": "string",
+                "vi": "string",
+              },
+              "pokedex_number": "number",
+              "rarity": "string",
+            },
+            "pokemonId": "number",
+            "purchase": {
+              "id": "number",
+              "rollCount": "number",
+              "totalCost": "number",
+            },
+            "purchaseId": "number",
+            "rarity": "string",
+            "updatedAt": "string",
+            "userId": "number",
+          },
+        ],
+      },
+      "message": "Lấy danh sách lịch sử quay gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Gacha roll history not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy lịch sử quay gacha",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "unknownPokemon": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "bannerId": "number",
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "number",
+        "pityId": "null",
+        "pityNow": "number",
+        "pityStatus": "string",
+        "pokemonId": "number",
+        "purchaseId": "number",
+        "rarity": "string",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Cập nhật lịch sử quay gacha thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
+
+exports[`Gacha and battle batch 5f-2 contract (e2e) round-question-answerlog: list and errors (no match seeded) 1`] = `
+{
+  "createUnknownQuestion": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "deleteNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Round questions answer log not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy nhật ký câu trả lời câu hỏi vòng đấu",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid format",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Định dạng không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [],
+      },
+      "message": "Lấy danh sách nhật ký câu trả lời câu hỏi vòng đấu thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Round questions answer log not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy nhật ký câu trả lời câu hỏi vòng đấu",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "updateNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Round questions answer log not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy nhật ký câu trả lời câu hỏi vòng đấu",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+}
+`;
+
+exports[`Gacha and battle batch 5f-2 contract (e2e) user-gacha-pity: present, flow and errors 1`] = `
+{
+  "createWhilePending": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "User already has a pending gacha pity",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Người dùng đã có hệ thống gacha pity đang chờ xử lý",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa pity gacha của người dùng thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "User gacha pity not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy hệ thống gacha pity cho người dùng",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "number",
+        "pityCount": "number",
+        "status": "string",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Lấy danh sách hệ thống gacha pity cho người dùng thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid data provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "createdAt": "string",
+            "deletedAt": "null",
+            "id": "number",
+            "pityCount": "number",
+            "status": "string",
+            "updatedAt": "string",
+            "userId": "number",
+          },
+        ],
+      },
+      "message": "Lấy danh sách hệ thống gacha pity cho người dùng thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "User gacha pity not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy hệ thống gacha pity cho người dùng",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "present": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "number",
+        "pityCount": "number",
+        "status": "string",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Tạo hệ thống gacha pity cho người dùng thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "presentAgain": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "number",
+        "pityCount": "number",
+        "status": "string",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Lấy danh sách hệ thống gacha pity cho người dùng thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "update": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "deletedAt": "null",
+        "id": "number",
+        "pityCount": "number",
+        "status": "string",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Cập nhật hệ thống gacha pity cho người dùng thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
