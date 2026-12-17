@@ -4,10 +4,12 @@ import { UserService } from '@/modules/user/user.service'
 import { HttpException, Injectable, Logger } from '@nestjs/common'
 import {
   AttemptNotOwnedException,
+  TestAttemptAlreadySubmittedException,
   TestHasNoTestSetException,
   TestNotFoundException,
   UserTestAttemptNotFoundException
 } from './dto/user-test-attempt.error'
+import { PlacementResult } from './dto/user-test-attempt.zod-dto'
 import { UserTestAttemptRepo } from './user-test-attempt.repo'
 
 // Submitting the placement test: grading, the JLPT level it gives and the
@@ -27,7 +29,7 @@ export class PlacementEvaluationService {
     userTestAttemptId: number,
     userId: number,
     timeSeconds?: number
-  ) {
+  ): Promise<PlacementResult> {
     try {
       this.logger.log(
         `Submitting placement test completion for attempt: ${userTestAttemptId}`
@@ -42,6 +44,10 @@ export class PlacementEvaluationService {
       // 2. Kiểm tra xem attempt có thuộc về user này không
       if (attempt.userId !== userId) {
         throw new AttemptNotOwnedException()
+      }
+
+      if (attempt.status !== 'IN_PROGRESS' && attempt.status !== 'NOT_STARTED') {
+        throw new TestAttemptAlreadySubmittedException()
       }
 
       // 3. Lấy thông tin Test để lấy các TestSets
@@ -59,7 +65,7 @@ export class PlacementEvaluationService {
         throw new TestHasNoTestSetException()
       }
 
-      const testSetIds = testTestSets.map((tts: any) => tts.testSetId)
+      const testSetIds = testTestSets.map((tts) => tts.testSetId)
 
       // 5. Lấy tất cả Question từ các TestSets
       const allQuestions =
@@ -94,15 +100,15 @@ export class PlacementEvaluationService {
 
       // 7. Tạo map để lấy câu trả lời nhanh (chỉ từ 10 câu đầu)
       const answerMap = new Map<number, boolean>()
-      userAnswers.forEach((log: any) => {
+      userAnswers.forEach((log) => {
         answerMap.set(log.questionBankId, log.isCorrect)
       })
 
       // 8. Lọc filteredQuestions chỉ lấy những câu có trong 10 câu đã làm
       const answeredQuestionBankIds = new Set(
-        userAnswers.map((log: any) => log.questionBankId)
+        userAnswers.map((log) => log.questionBankId)
       )
-      const answeredQuestions = filteredQuestions.filter((tsqb: any) =>
+      const answeredQuestions = filteredQuestions.filter((tsqb) =>
         answeredQuestionBankIds.has(tsqb.questionBank.id)
       )
 
@@ -115,7 +121,7 @@ export class PlacementEvaluationService {
         5: { total: 0, correct: 0 }
       }
 
-      answeredQuestions.forEach((tsqb: any) => {
+      answeredQuestions.forEach((tsqb) => {
         const levelN = tsqb.questionBank.levelN || 5 // Mặc định N5 nếu không có levelN
         if (levelN >= 1 && levelN <= 5) {
           questionsByLevel[levelN].total++
@@ -244,7 +250,7 @@ export class PlacementEvaluationService {
       // 14. Tính tổng số câu đúng và tổng số câu hỏi (chỉ từ 10 câu đã làm)
       const totalQuestions = userAnswers.length // Số câu đã làm (tối đa 10)
       let totalCorrect = 0
-      userAnswers.forEach((log: any) => {
+      userAnswers.forEach((log) => {
         if (log.isCorrect) {
           totalCorrect++
         }

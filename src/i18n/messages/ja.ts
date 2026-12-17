@@ -1340,6 +1340,7 @@ export const jaMessages = {
     TEST_NOT_FOUND: 'テストが見つかりません',
     NOT_OWNED: 'このテストの挑戦はあなたのものではありません',
     NOT_IN_PROGRESS: '進行中のテストだけが中断できます',
+    ALREADY_SUBMITTED: '進行中のテストだけが提出できます',
     TEST_HAS_NO_TEST_SET: 'このテストにはテストセットがありません',
     NO_ANSWERS: 'この挑戦には解答がありません',
     INVALID_DATA: 'テストの挑戦のデータが無効です',

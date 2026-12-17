@@ -4,10 +4,10 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 
 ## 1. Tổng quan
 
-- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 632 file code (không tính spec), 95993 dòng.
+- **85 module** trong `src/modules` (81 module cũ + `gemini`, `mail`, `speech`, `upload` chuyển từ `3rdService` ở giai đoạn 4), **626 endpoint**, 633 file code (không tính spec), 95879 dòng.
 - Bucket ngoài modules: `app.module.ts`, `common`, `config`, `cronjobs`, `i18n`, `infrastructure`, `main.ts`, `shared`, `websockets`.
-- Trạng thái: inventoried 85/85 · contract-covered 84 (+1 module không có route) · standardized 54 (+21 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 71.
-- Tín hiệu toàn modules: `console.*` 0, `any` 1059, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
+- Trạng thái: inventoried 85/85 · contract-covered 84 (+1 module không có route) · standardized 54 (+22 ngoại lệ đã ghi) · extracted-if-needed: đã tách 9, không cần 73, còn mở 3 · verified 72.
+- Tín hiệu toàn modules: `console.*` 0, `any` 1000, `eslint-disable` 0, import `common/constants/message` 0, import `src/...` 0.
 
 ## 2. Quy tắc trạng thái
 
@@ -67,7 +67,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | achievement | 5 | 5 | 0 | 1 | achievement.service.ts (522) | 42 | ✓ | ✓ | không cần | ✓ |  |
 | ai-conversation-room | 6 | 6 | 0 | 1 | dto/ai-conversation-room.zod-dto.ts (122) | 0 | ✓ | ✓ | ✓ X7 (gateway) | ✓ |  |
 | attendance | 6 | 6 | 0 | 1 | attendance.service.ts (378) | 2 | ✓ | ✓ | không cần | ✓ |  |
-| auth | 17 | 14 +1 @Res | 2 | 10 | auth.service.ts (620) | 0 | ✓ | ✗ | không cần | ✗ | serializer thiếu 2 |
+| auth | 17 | 14 +1 @Res | 2 | 11 | auth.service.ts (620) | 0 | ✓ | ✗ | không cần | ✗ | serializer thiếu 2 |
 | daily-request | 7 | 7 | 0 | 1 | daily-request.service.ts (469) | 64 | ✓ | ✓ | không cần | ✓ |  |
 | dashboard | 20 | 20 | 0 | 2 | dashboard.repo.ts (1778) | 7 | ✓ | ✓ | cần xét (1778 dòng) | ✗ |  |
 | notification | 8 | 8 | 0 | 1 | notification.service.ts (198) | 3 | ✓ | ✓ | không cần | ✓ |  |
@@ -82,8 +82,8 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | user-progress | 10 | 10 | 0 | 2 | user-progress.service.ts (611) | 13 | ✓ | ✓ | không cần | ✓ |  |
 | user-srs-review | 5 | 5 | 1 | 2 | user-srs-review.service.ts (251) | 0 | ✓ | ✓ | không cần | ✓ |  |
 | user-test | 8 | 6 +2 msg/204 | 0 | 2 | user-test.service.ts (431) | 9 | ✓ | ngoại lệ | không cần | ✓ |  |
-| user-test-answer-log | 6 | 6 | 1 | 1 | user-test-answer-log.repo.ts (131) | 0 | ✓ | ✓ | không cần | ✓ |  |
-| user-test-attempt | 13 | 7 | 2 | 1 | test-attempt-grading.service.ts (690) | 63 | ✓ | ✗ | ✓ X3 | ✗ | serializer thiếu 6 |
+| user-test-answer-log | 6 | 6 | 1 | 2 | user-test-answer-log.repo.ts (131) | 0 | ✓ | ✓ | không cần | ✓ |  |
+| user-test-attempt | 13 | 13 | 2 | 2 | test-attempt-grading.service.ts (708) | 4 | ✓ | ngoại lệ | ✓ X3 | ✓ |  |
 
 ### economy (19)
 
@@ -142,7 +142,7 @@ File sinh tự động bằng `node scripts/inventory/module-status.mjs` (đọc
 | common | 47 | 1778 | src/common/constants/promt.constant.ts (229) | 0 | 14 | 0 | 0 |
 | config | 1 | 135 | src/config/env.config.ts (135) | 0 | 0 | 0 | 0 |
 | cronjobs | 3 | 1024 | src/cronjobs/handle-leaderboard-season.cronjob.ts (492) | 0 | 9 | 0 | 0 |
-| i18n | 9 | 6352 | src/i18n/message-keys.ts (1564) | 0 | 1 | 0 | 0 |
+| i18n | 9 | 6356 | src/i18n/message-keys.ts (1565) | 0 | 1 | 0 | 0 |
 | infrastructure | 29 | 1353 | src/infrastructure/integrations/storage/cloudinary-file-storage.adapter.ts (110) | 0 | 1 | 0 | 0 |
 | main.ts | 1 | 68 | src/main.ts (68) | 0 | 0 | 0 | 0 |
 | shared | 23 | 1245 | src/shared/services/firebase.service.ts (248) | 0 | 15 | 0 | 1 |

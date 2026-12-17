@@ -1182,6 +1182,7 @@ export const viMessages = {
     TEST_NOT_FOUND: 'Không tìm thấy bài test',
     NOT_OWNED: 'Bạn không có quyền truy cập lần thử bài test này',
     NOT_IN_PROGRESS: 'Chỉ có thể bỏ dở bài test đang trong trạng thái IN_PROGRESS',
+    ALREADY_SUBMITTED: 'Chỉ có thể nộp bài test đang làm',
     TEST_HAS_NO_TEST_SET: 'Bài test chưa có bộ đề',
     NO_ANSWERS: 'Không tìm thấy câu trả lời cho lần làm bài này',
     INVALID_DATA: 'Dữ liệu lần thử bài test không hợp lệ',
