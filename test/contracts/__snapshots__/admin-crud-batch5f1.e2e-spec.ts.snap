@@ -1,0 +1,1083 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Admin CRUD batch 5f-1 contract (e2e) achievement-group: flow and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "displayOrder": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "nameKey": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo nhóm thành tích thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa nhóm thành tích thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "en": {
+      "body": {
+        "data": {
+          "achievements": [],
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "displayOrder": "number",
+          "id": "number",
+          "isActive": "boolean",
+          "nameKey": "string",
+          "nameTranslation": "string",
+          "nameTranslations": [
+            {
+              "key": "string",
+              "value": "string",
+            },
+          ],
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Achievement group retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "achievements": [],
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "displayOrder": "number",
+          "id": "number",
+          "isActive": "boolean",
+          "nameKey": "string",
+          "nameTranslation": "string",
+          "nameTranslations": [
+            {
+              "key": "string",
+              "value": "string",
+            },
+          ],
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Lấy chi tiết nhóm thành tích thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid data provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "en": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "displayOrder": "number",
+              "id": "number",
+              "isActive": "boolean",
+              "nameKey": "string",
+              "nameTranslation": "string",
+              "nameTranslations": [
+                {
+                  "key": "string",
+                  "value": "string",
+                },
+              ],
+              "updatedAt": "string",
+              "updatedById": "null",
+            },
+          ],
+        },
+        "message": "Achievement group list retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "displayOrder": "number",
+              "id": "number",
+              "isActive": "boolean",
+              "nameKey": "string",
+              "nameTranslation": "string",
+              "nameTranslations": [
+                {
+                  "key": "string",
+                  "value": "string",
+                },
+              ],
+              "updatedAt": "string",
+              "updatedById": "null",
+            },
+          ],
+        },
+        "message": "Lấy danh sách nhóm thành tích thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "unknownLanguage": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Language does not exist to translate",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Ngôn ngữ không tồn tại để dịch",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "displayOrder": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "nameKey": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+      },
+      "message": "Cập nhật nhóm thành tích thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
+
+exports[`Admin CRUD batch 5f-1 contract (e2e) feature: flow and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "featureKey": "string",
+        "id": "number",
+        "nameKey": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo tính năng thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa tính năng thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "en": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "featureKey": "string",
+          "id": "number",
+          "nameKey": "string",
+          "nameTranslation": "string",
+          "nameTranslations": [
+            {
+              "key": "string",
+              "value": "string",
+            },
+          ],
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Feature retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "featureKey": "string",
+          "id": "number",
+          "nameKey": "string",
+          "nameTranslation": "string",
+          "nameTranslations": [
+            {
+              "key": "string",
+              "value": "string",
+            },
+          ],
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Lấy thông tin tính năng thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'COIN_MULTIPLIER' | 'UNLIMITED_TESTS' | 'UNLOCK_LISTENING' | 'UNLOCK_READING' | 'XP_MULTIPLIER' | 'AI_KAIWA' | 'PERSONALIZED_RECOMMENDATIONS', received 'NOPE'",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'COIN_MULTIPLIER' | 'UNLIMITED_TESTS' | 'UNLOCK_LISTENING' | 'UNLOCK_READING' | 'XP_MULTIPLIER' | 'AI_KAIWA' | 'PERSONALIZED_RECOMMENDATIONS', received 'NOPE'",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid feature data",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu tính năng không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "en": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "descriptionTranslations": [],
+              "featureKey": "string",
+              "id": "number",
+              "nameKey": "string",
+              "nameTranslation": "string",
+              "nameTranslations": [
+                {
+                  "key": "string",
+                  "value": "string",
+                },
+              ],
+              "updatedAt": "string",
+              "updatedById": "null",
+            },
+          ],
+        },
+        "message": "Feature list retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "descriptionTranslations": [],
+              "featureKey": "string",
+              "id": "number",
+              "nameKey": "string",
+              "nameTranslation": "string",
+              "nameTranslations": [
+                {
+                  "key": "string",
+                  "value": "string",
+                },
+              ],
+              "updatedAt": "string",
+              "updatedById": "null",
+            },
+          ],
+        },
+        "message": "Lấy danh sách tính năng thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "unknownLanguage": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Language does not exist to translate",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "message": "Ngôn ngữ không tồn tại để dịch",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "featureKey": "string",
+        "id": "number",
+        "nameKey": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+      },
+      "message": "Cập nhật tính năng thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
+
+exports[`Admin CRUD batch 5f-1 contract (e2e) permissions: flow and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "string",
+        "id": "number",
+        "method": "string",
+        "module": "string",
+        "name": "string",
+        "path": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo quyền thành công",
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa quyền thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "string",
+        "id": "number",
+        "method": "string",
+        "module": "string",
+        "name": "string",
+        "path": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Lấy chi tiết quyền thành công",
+    },
+    "httpStatus": 200,
+  },
+  "duplicate": {
+    "en": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "description": "string",
+          "id": "number",
+          "method": "string",
+          "module": "string",
+          "name": "string",
+          "path": "string",
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Permission created successfully",
+      },
+      "httpStatus": 201,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "description": "string",
+          "id": "number",
+          "method": "string",
+          "module": "string",
+          "name": "string",
+          "path": "string",
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Tạo quyền thành công",
+      },
+      "httpStatus": 201,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH' | 'OPTIONS' | 'HEAD', received 'NOPE'",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH' | 'OPTIONS' | 'HEAD', received 'NOPE'",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid format",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Định dạng không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "description": "string",
+            "id": "number",
+            "method": "string",
+            "module": "string",
+            "name": "string",
+            "path": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+        ],
+      },
+      "message": "Lấy danh sách quyền thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "string",
+        "id": "number",
+        "method": "string",
+        "module": "string",
+        "name": "string",
+        "path": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+      },
+      "message": "Cập nhật quyền thành công",
+    },
+    "httpStatus": 200,
+  },
+}
+`;
+
+exports[`Admin CRUD batch 5f-1 contract (e2e) roles: flow and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "string",
+        "id": "number",
+        "isActive": "boolean",
+        "name": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo vai trò thành công",
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa vai trò thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "An error occurred",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+    "vi": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "Đã xảy ra lỗi",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+  },
+  "detail": {
+    "body": {
+      "data": {
+        "permissions": [
+          {
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "description": "string",
+            "hasPermission": "boolean",
+            "id": "number",
+            "method": "string",
+            "module": "string",
+            "name": "string",
+            "path": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+        ],
+      },
+      "message": "Lấy chi tiết vai trò thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "duplicate": {
+    "en": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "description": "string",
+          "id": "number",
+          "isActive": "boolean",
+          "name": "string",
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Role created successfully",
+      },
+      "httpStatus": 201,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "description": "string",
+          "id": "number",
+          "isActive": "boolean",
+          "name": "string",
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Tạo vai trò thành công",
+      },
+      "httpStatus": 201,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid format",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Định dạng không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid format",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Định dạng không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "description": "string",
+            "id": "number",
+            "isActive": "boolean",
+            "name": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+        ],
+      },
+      "message": "Lấy danh sách vai trò thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "string",
+        "id": "number",
+        "isActive": "boolean",
+        "name": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+      },
+      "message": "Cập nhật vai trò thành công",
+    },
+    "httpStatus": 200,
+  },
+  "updateUnknownPermission": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+}
+`;
