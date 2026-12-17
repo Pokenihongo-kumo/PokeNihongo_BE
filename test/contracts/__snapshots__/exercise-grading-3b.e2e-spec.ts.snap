@@ -1,0 +1,759 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Exercise grading 3b contract (e2e) abandoned, and someone else attempt 1`] = `
+{
+  "abandon": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "exerciseId": "number",
+        "id": "number",
+        "status": "string",
+        "time": "number",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Đã đánh dấu bài tập là bỏ dở",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "abandonAgain": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Only an exercise in progress can be abandoned",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Chỉ có thể bỏ dở bài tập đang trong trạng thái IN_PROGRESS",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "balances": {
+    "exp": 24,
+    "rewardHistory": 6,
+    "wallets": [
+      {
+        "balance": 12,
+        "type": "POKE_COINS",
+      },
+    ],
+  },
+  "checkAbandoned": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You have not answered all the questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "otherUserCheck": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "This exercise attempt is not yours",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn không có quyền với lần thử bài tập này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "otherUserReview": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "This exercise attempt is not yours",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn không có quyền với lần thử bài tập này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "otherUserSubmit": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "This exercise attempt is not yours",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn không có quyền với lần thử bài tập này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "reviewAbandoned": {
+    "en": {
+      "body": {
+        "data": {
+          "answeredCorrect": "number",
+          "answeredInCorrect": "number",
+          "exerciseType": "string",
+          "id": "number",
+          "isBlocked": "boolean",
+          "score": "number",
+          "status": "string",
+          "testSet": {
+            "id": "number",
+            "testSetQuestionBanks": [
+              {
+                "id": "number",
+                "questionBank": {
+                  "answers": [
+                    {
+                      "answer": "string",
+                      "explantion": "string",
+                      "id": "number",
+                      "type": "string",
+                    },
+                  ],
+                  "id": "number",
+                  "isCorrect": "boolean",
+                  "question": "string",
+                },
+                "questionOrder": "number",
+              },
+            ],
+          },
+          "testSetId": "number",
+          "time": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Exercise review retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "answeredCorrect": "number",
+          "answeredInCorrect": "number",
+          "exerciseType": "string",
+          "id": "number",
+          "isBlocked": "boolean",
+          "score": "number",
+          "status": "string",
+          "testSet": {
+            "id": "number",
+            "testSetQuestionBanks": [
+              {
+                "id": "number",
+                "questionBank": {
+                  "answers": [
+                    {
+                      "answer": "string",
+                      "explantion": "string",
+                      "id": "number",
+                      "type": "string",
+                    },
+                  ],
+                  "id": "number",
+                  "isCorrect": "boolean",
+                  "question": "string",
+                },
+                "questionOrder": "number",
+              },
+            ],
+          },
+          "testSetId": "number",
+          "time": "number",
+          "totalQuestions": "number",
+        },
+        "message": "Lấy thông tin đáp án bài tập thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "submitAbandoned": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "rewards": "null",
+          "score": "number",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You submitted without answering all the questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "rewards": "null",
+          "score": "number",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn đã nộp bài nhưng chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+}
+`;
+
+exports[`Exercise grading 3b contract (e2e) all right: rewards the first time, reduced the next time 1`] = `
+{
+  "afterAgain": {
+    "exp": 24,
+    "rewardHistory": 6,
+    "wallets": [
+      {
+        "balance": 12,
+        "type": "POKE_COINS",
+      },
+    ],
+  },
+  "afterFirst": {
+    "exp": 20,
+    "rewardHistory": 2,
+    "wallets": [
+      {
+        "balance": 10,
+        "type": "POKE_COINS",
+      },
+    ],
+  },
+  "check": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Congratulations! You finished the exercise with every answer correct",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Chúc mừng! Bạn đã hoàn thành bài tập và trả lời đúng hết",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "latest": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "exerciseId": "number",
+        "id": "number",
+        "status": "string",
+        "time": "number",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Lấy trạng thái bài tập thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "review": {
+    "body": {
+      "data": {
+        "answeredCorrect": "number",
+        "answeredInCorrect": "number",
+        "exerciseType": "string",
+        "id": "number",
+        "isBlocked": "boolean",
+        "score": "number",
+        "status": "string",
+        "testSet": {
+          "id": "number",
+          "testSetQuestionBanks": [
+            {
+              "id": "number",
+              "questionBank": {
+                "answers": [
+                  {
+                    "answer": "string",
+                    "explantion": "string",
+                    "id": "number",
+                    "type": "string",
+                  },
+                ],
+                "id": "number",
+                "isCorrect": "boolean",
+                "question": "string",
+              },
+              "questionOrder": "number",
+            },
+          ],
+        },
+        "testSetId": "number",
+        "time": "number",
+        "totalQuestions": "number",
+      },
+      "message": "Lấy thông tin đáp án bài tập thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "submitAgain": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "rewards": {
+            "levelRewards": [],
+            "levelsGained": "number",
+            "pokeCoins": {
+              "balance": "number",
+              "createdAt": "string",
+              "createdById": "null",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "id": "number",
+              "type": "string",
+              "updatedAt": "string",
+              "updatedById": "null",
+              "userId": "number",
+            },
+            "pokemons": [],
+            "sparkles": "null",
+          },
+          "score": "number",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Congratulations! You finished the exercise with every answer correct",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "rewards": {
+            "levelRewards": [],
+            "levelsGained": "number",
+            "pokeCoins": {
+              "balance": "number",
+              "createdAt": "string",
+              "createdById": "null",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "id": "number",
+              "type": "string",
+              "updatedAt": "string",
+              "updatedById": "null",
+              "userId": "number",
+            },
+            "pokemons": [],
+            "sparkles": "null",
+          },
+          "score": "number",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Chúc mừng! Bạn đã hoàn thành bài tập và trả lời đúng hết",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "submitFirst": {
+    "body": {
+      "data": {
+        "allCorrect": "boolean",
+        "answeredQuestions": "number",
+        "isCompleted": "boolean",
+        "rewards": {
+          "levelRewards": [],
+          "levelsGained": "number",
+          "pokeCoins": {
+            "balance": "number",
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "id": "number",
+            "type": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+            "userId": "number",
+          },
+          "pokemons": [],
+          "sparkles": "null",
+        },
+        "score": "number",
+        "status": "string",
+        "totalQuestions": "number",
+        "unansweredQuestions": "number",
+      },
+      "message": "Chúc mừng! Bạn đã hoàn thành bài tập và trả lời đúng hết",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
+
+exports[`Exercise grading 3b contract (e2e) not all answered: check, submit 1`] = `
+{
+  "balances": {
+    "exp": 0,
+    "rewardHistory": 0,
+    "wallets": [],
+  },
+  "check": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You have not answered all the questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "submit": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "rewards": "null",
+          "score": "number",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You submitted without answering all the questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "rewards": "null",
+          "score": "number",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn đã nộp bài nhưng chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+}
+`;
+
+exports[`Exercise grading 3b contract (e2e) nothing answered: check, submit, review 1`] = `
+{
+  "balances": {
+    "exp": 0,
+    "rewardHistory": 0,
+    "wallets": [],
+  },
+  "check": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "You have not answered all the questions",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestionIds": [
+            "number",
+          ],
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn chưa trả lời đủ câu hỏi",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "reviewInProgress": {
+    "en": {
+      "body": {
+        "data": {
+          "status": "string",
+        },
+        "message": "Exercise not completed yet",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "status": "string",
+        },
+        "message": "Bài tập chưa hoàn thành",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "status": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "exerciseId": "number",
+        "id": "number",
+        "status": "string",
+        "time": "number",
+        "updatedAt": "string",
+        "userId": "number",
+      },
+      "message": "Lấy trạng thái bài tập thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "submit": {
+    "body": {
+      "data": {
+        "allCorrect": "boolean",
+        "answeredQuestions": "number",
+        "isCompleted": "boolean",
+        "rewards": "null",
+        "score": "number",
+        "status": "string",
+        "totalQuestions": "number",
+        "unansweredQuestionIds": [
+          "number",
+        ],
+        "unansweredQuestions": "number",
+      },
+      "message": "Bạn đã nộp bài nhưng chưa trả lời câu hỏi nào",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
+
+exports[`Exercise grading 3b contract (e2e) some wrong: check, submit, review 1`] = `
+{
+  "balances": {
+    "exp": 0,
+    "rewardHistory": 0,
+    "wallets": [],
+  },
+  "check": {
+    "en": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "You finished the exercise, but some answers are wrong",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "allCorrect": "boolean",
+          "answeredQuestions": "number",
+          "isCompleted": "boolean",
+          "status": "string",
+          "totalQuestions": "number",
+          "unansweredQuestions": "number",
+        },
+        "message": "Bạn đã hoàn thành bài tập nhưng có một số câu trả lời sai",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "review": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "You need to score at least 80% correct to view the answer review",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn cần đạt ít nhất 80% số câu trả lời đúng để xem đáp án",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+  "submit": {
+    "body": {
+      "data": {
+        "allCorrect": "boolean",
+        "answeredQuestions": "number",
+        "isCompleted": "boolean",
+        "rewards": "null",
+        "score": "number",
+        "status": "string",
+        "totalQuestions": "number",
+        "unansweredQuestions": "number",
+      },
+      "message": "Bạn đã hoàn thành bài tập nhưng có một số câu trả lời sai",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
