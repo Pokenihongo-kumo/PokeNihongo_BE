@@ -1,10 +1,5 @@
 import { RarityPokemon } from '@/common/constants/pokemon.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base ShopRarityPrice Schema
 export const ShopRarityPriceSchema = z.object({
@@ -24,8 +19,6 @@ export const ShopRarityPriceSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetShopRarityPriceDetailSchema = ShopRarityPriceSchema
 
 // Type exports
 export type ShopRarityPrice = z.infer<typeof ShopRarityPriceSchema>

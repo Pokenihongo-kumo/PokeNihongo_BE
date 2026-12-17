@@ -15,17 +15,6 @@ import {
   TestSetFullResDTO
 } from './dto/testset.zod-dto'
 import {
-  TestSetResponseSwaggerDTO,
-  TestSetListResponseSwaggerDTO,
-  TestSetWithQuestionsResponseSwaggerDTO,
-  TestSetWithQuestionsFullResponseSwaggerDTO,
-  GetTestSetListQuerySwaggerDTO,
-  UpdateTestSetSwaggerDTO,
-  CreateTestSetWithMeaningsSwaggerDTO,
-  UpdateTestSetWithMeaningsSwaggerDTO,
-  UpsertTestSetWithQuestionBanksSwaggerDTO
-} from './dto/testset.dto'
-import {
   Body,
   Controller,
   Delete,
@@ -37,31 +26,14 @@ import {
   Put,
   Query
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiParam,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { TestSetService } from './testset.service'
 
-@ApiTags('TestSet')
 @Controller('testset')
 export class TestSetController {
   constructor(private readonly testSetService: TestSetService) {}
 
   @Post('upsert-with-question-banks')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Upsert bộ đề với questionBank (Tạo mới hoặc Cập nhật)',
-    description:
-      'Nếu không có id trong body → tạo mới testset. Nếu có id → cập nhật testset. Có thể: tạo questionBank mới, update thông tin testset/questionBank, và update vị trí order (drag & drop) trong 1 API'
-  })
-  @ApiBody({ type: UpsertTestSetWithQuestionBanksSwaggerDTO })
   @ZodSerializerDto(TestSetUpsertResDTO)
   async upsertTestSetWithQuestionBanks(
     @Body() body: UpsertTestSetWithQuestionBanksBodyDTO,
@@ -76,18 +48,6 @@ export class TestSetController {
   }
 
   @Post('with-meanings')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Tạo bộ đề mới với meanings',
-    description:
-      'Tạo bộ đề với meanings cho name và description thay vì translations array'
-  })
-  @ApiBody({ type: CreateTestSetWithMeaningsSwaggerDTO })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo bộ đề với meanings thành công',
-    type: TestSetResponseSwaggerDTO
-  })
   @ResponseMessage(M.CREATE_SUCCESS)
   @ZodSerializerDto(TestSetRowResDTO)
   async createTestSetWithMeanings(
@@ -98,14 +58,6 @@ export class TestSetController {
   }
 
   @Get()
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy danh sách bộ đề với phân trang và tìm kiếm' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách bộ đề thành công',
-    type: TestSetListResponseSwaggerDTO
-  })
-  @ApiQuery({ type: GetTestSetListQuerySwaggerDTO })
   @ZodSerializerDto(TestSetListResDTO)
   @ResponseMessage(M.GET_LIST_SUCCESS)
   async findAll(@Query() query: GetTestSetListQueryDTO) {
@@ -113,14 +65,6 @@ export class TestSetController {
   }
 
   @Get('basic')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy danh sách bộ đề với phân trang và tìm kiếm' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách bộ đề thành công',
-    type: TestSetListResponseSwaggerDTO
-  })
-  @ApiQuery({ type: GetTestSetListQuerySwaggerDTO })
   @ZodSerializerDto(TestSetListResDTO)
   @ResponseMessage(M.GET_LIST_SUCCESS)
   async findAllBasic(@Query() query: GetTestSetListQueryDTO) {
@@ -128,13 +72,6 @@ export class TestSetController {
   }
 
   @Get(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy thông tin bộ đề theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thông tin bộ đề thành công',
-    type: TestSetWithQuestionsResponseSwaggerDTO
-  })
   @ResponseMessage(M.GET_SUCCESS)
   @ZodSerializerDto(TestSetRowResDTO)
   async findOne(@Param() params: GetTestSetByIdParamsDTO, @I18nLang() lang: string) {
@@ -142,22 +79,6 @@ export class TestSetController {
   }
 
   @Get(':id/with-question-banks-full')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy thông tin bộ đề với questionBanks và full translations',
-    description:
-      'Lấy testset với tất cả questionBanks kèm full translations (không filter theo ngôn ngữ)'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của TestSet',
-    example: 1
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thông tin bộ đề với questionBanks và full translations thành công',
-    type: TestSetWithQuestionsFullResponseSwaggerDTO
-  })
   @ResponseMessage(M.GET_SUCCESS)
   @ZodSerializerDto(TestSetFullResDTO)
   async findOneWithQuestionBanksFull(@Param() params: GetTestSetByIdParamsDTO) {
@@ -165,14 +86,6 @@ export class TestSetController {
   }
 
   @Put(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Cập nhật bộ đề theo ID' })
-  @ApiBody({ type: UpdateTestSetSwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật bộ đề thành công',
-    type: TestSetResponseSwaggerDTO
-  })
   @ResponseMessage(M.UPDATE_SUCCESS)
   @ZodSerializerDto(TestSetRowResDTO)
   async updateTestSet(
@@ -183,14 +96,6 @@ export class TestSetController {
   }
 
   @Put(':id/with-meanings')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Cập nhật bộ đề với meanings theo ID' })
-  @ApiBody({ type: UpdateTestSetWithMeaningsSwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật bộ đề với meanings thành công',
-    type: TestSetResponseSwaggerDTO
-  })
   @ResponseMessage(M.UPDATE_SUCCESS)
   @ZodSerializerDto(TestSetRowResDTO)
   async updateTestSetWithMeanings(
@@ -201,14 +106,7 @@ export class TestSetController {
   }
 
   @Delete(':id')
-  @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Xóa bộ đề theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa bộ đề thành công',
-    type: TestSetResponseSwaggerDTO
-  })
   @ResponseMessage(M.DELETE_SUCCESS)
   @ZodSerializerDto(TestSetRowResDTO)
   async deleteTestSet(@Param() params: GetTestSetByIdParamsDTO) {

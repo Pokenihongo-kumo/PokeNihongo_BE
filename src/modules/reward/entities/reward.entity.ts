@@ -1,10 +1,5 @@
 import { RewardTarget, RewardType } from '@/common/constants/reward.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 export const RewardSchema = z.object({
   id: z.number(),
   nameKey: z.string(),

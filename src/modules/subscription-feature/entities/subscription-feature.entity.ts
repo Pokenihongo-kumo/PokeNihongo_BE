@@ -1,9 +1,4 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base SubscriptionFeature Schema
 export const SubscriptionFeatureSchema = z.object({
@@ -20,8 +15,6 @@ export const SubscriptionFeatureSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetSubscriptionFeatureDetailSchema = SubscriptionFeatureSchema
 
 // Type exports
 export type SubscriptionFeature = z.infer<typeof SubscriptionFeatureSchema>

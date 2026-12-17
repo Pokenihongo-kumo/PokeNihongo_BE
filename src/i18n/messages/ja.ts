@@ -1145,6 +1145,7 @@ export const jaMessages = {
     LESSON_PREREQUISITE_NOT_MET:
       'レッスン{lessonId}の前にレッスン{previousLessonId}を始めてください。',
     NOT_IN_PROGRESS: '進行中の演習だけが中断できます',
+    ALREADY_SUBMITTED: '進行中の演習だけが提出できます',
     EXERCISE_HAS_NO_TEST_SET: 'この練習問題にはテストセットがありません',
     INVALID_DATA: '演習の挑戦のデータが無効です',
     INVALID_ID: '演習の挑戦IDが無効です',
@@ -1515,5 +1516,35 @@ export const jaMessages = {
     SAMPLE_TEXT_INVALID: 'サンプル文は1〜200文字で入力してください',
     NO_SPEECH_RESULTS: '音声から発話を認識できませんでした',
     PROVIDER_FAILED: '音声サービスでエラーが発生しました。もう一度お試しください'
+  },
+  upload: {
+    UPLOAD_SUCCESS: 'ファイルをアップロードしました',
+    FILES_UPLOAD_SUCCESS: 'ファイルをアップロードしました',
+    UPLOAD_URL_SUCCESS: 'アップロードURLを作成しました',
+    FILE_REQUIRED: 'アップロードするファイルを選択してください',
+    FILE_TYPE_INVALID: 'ファイル形式がサポートされていないか、選択した種類と一致しません',
+    FILE_TOO_LARGE: 'ファイルサイズが上限を超えています',
+    FOLDER_NAME_REQUIRED: 'フォルダ名を入力してください',
+    FOLDER_NAME_INVALID: 'フォルダ名は英数字、-、_ のみ、50文字以内で入力してください',
+    FILE_NAME_INVALID: 'ファイル名は1〜255文字で入力してください',
+    MIME_TYPE_INVALID: 'MIMEタイプが正しくありません',
+    FILE_SIZE_INVALID: 'ファイルサイズは1バイト〜100MBで指定してください',
+    TYPE_INVALID: 'type は image, audio, video, document のいずれかです',
+    STORAGE_FAILED: 'ファイルの保存に失敗しました。もう一度お試しください',
+    PRESIGN_UNAVAILABLE: 'このサーバーでは直接アップロードを利用できません'
+  },
+  gemini: {
+    RECOMMENDATIONS_SUCCESS: 'おすすめを取得しました',
+    PRONUNCIATION_SUCCESS: '発音を評価しました',
+    LIMIT_INVALID: 'limit は1〜50の整数で指定してください',
+    STATUS_INVALID: 'ステータスが正しくありません',
+    REFERENCE_TEXT_INVALID: '例文は1〜500文字で入力してください',
+    RECOMMENDATION_NOT_FOUND: 'おすすめが見つかりません',
+    RECOMMENDATIONS_NOT_CONFIGURED: 'おすすめ機能が設定されていません',
+    RECOMMENDATIONS_FAILED: 'おすすめを作成できませんでした。もう一度お試しください',
+    PREMIUM_REQUIRED: 'この機能を使うにはプランをアップグレードしてください',
+    AUDIO_REQUIRED: '音声ファイルを送信してください',
+    AUDIO_INVALID: '音声ファイルが正しくありません',
+    PRONUNCIATION_FAILED: '発音を評価できませんでした。もう一度お試しください'
   }
 }

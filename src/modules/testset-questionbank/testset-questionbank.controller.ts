@@ -18,16 +18,6 @@ import {
   TestSetQuestionBankDeletedResDTO
 } from './dto/testset-questionbank.zod-dto'
 import {
-  CreateTestSetQuestionBankSwaggerDTO,
-  UpdateTestSetQuestionBankSwaggerDTO,
-  UpdateQuestionOrderSwaggerDTO,
-  TestSetQuestionBankResponseSwaggerDTO,
-  TestSetQuestionBankListResponseSwaggerDTO,
-  CreateMultipleTestSetQuestionBankSwaggerDTO,
-  CreateMultipleTestSetQuestionBankResponseSwaggerDTO,
-  DeleteManyTestSetQuestionBankSwaggerDTO
-} from './dto/testset-questionbank.dto'
-import {
   Body,
   Controller,
   Delete,
@@ -39,18 +29,9 @@ import {
   Put,
   Res
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiParam,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { Response } from 'express'
 import { TestSetQuestionBankService } from './testset-questionbank.service'
 
-@ApiTags('TestSetQuestionBank')
 @Controller('testset-questionbank')
 export class TestSetQuestionBankController {
   constructor(
@@ -59,29 +40,6 @@ export class TestSetQuestionBankController {
   ) {}
 
   @Post()
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Tạo liên kết TestSet và QuestionBank',
-    description: 'Tạo liên kết giữa một TestSet và một QuestionBank"'
-  })
-  @ApiBody({
-    type: CreateTestSetQuestionBankSwaggerDTO,
-    description:
-      'Tạo liên kết giữa TestSet và QuestionBank. Hệ thống sẽ tự động kiểm tra tính tương thích giữa testsetType và questionType.' +
-      '\n\nQuy tắc tương thích:' +
-      '\n• Nếu testsetType = GENERAL → Cho phép mọi questionType' +
-      '\n• Nếu testsetType ≠ GENERAL → testsetType phải khớp với questionType' +
-      '\n\nQuy tắc Level:' +
-      '\n• Nếu TestSet không có levelN (null hoặc 0) → Cho phép mọi levelN' +
-      '\n• Nếu testsetType = GENERAL → QuestionBank levelN ≤ TestSet levelN' +
-      '\n• Nếu testsetType ≠ GENERAL → QuestionBank levelN = TestSet levelN' +
-      '\n\nCác loại có sẵn: VOCABULARY | GRAMMAR | KANJI | LISTENING | READING | SPEAKING | GENERAL'
-  })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo liên kết thành công',
-    type: TestSetQuestionBankResponseSwaggerDTO
-  })
   @ResponseMessage(M.CREATE_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankResDTO)
   async create(@Body() body: CreateTestSetQuestionBankBodyDTO) {
@@ -89,36 +47,6 @@ export class TestSetQuestionBankController {
   }
 
   @Post('multiple')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Tạo liên kết TestSet và nhiều QuestionBank',
-    description: 'Tạo liên kết giữa một TestSet và nhiều QuestionBank cùng lúc'
-  })
-  @ApiBody({
-    type: CreateMultipleTestSetQuestionBankSwaggerDTO,
-    description:
-      'Tạo liên kết giữa TestSet và nhiều QuestionBank cùng lúc. Hệ thống sẽ tự động kiểm tra tính tương thích giữa testsetType và questionType cho từng QuestionBank.' +
-      '\n\nQuy tắc tương thích:' +
-      '\n• Nếu testsetType = GENERAL → Cho phép mọi questionType' +
-      '\n• Nếu testsetType ≠ GENERAL → testsetType phải khớp với questionType' +
-      '\n\nQuy tắc Level:' +
-      '\n• Nếu TestSet có levelN = 0 → Cho phép mọi levelN' +
-      '\n• Nếu testsetType = GENERAL và levelN ≠ 0 → QuestionBank levelN ≤ TestSet levelN' +
-      '\n• Nếu testsetType ≠ GENERAL và levelN ≠ 0 → QuestionBank levelN = TestSet levelN' +
-      '\n\nAuto-calculation:' +
-      '\n• questionOrder sẽ tự động tăng lên dựa trên số câu hỏi hiện có trong TestSet' +
-      '\n• Các QuestionBank sẽ được thêm theo thứ tự trong mảng' +
-      '\n\nResponse sẽ bao gồm:' +
-      '\n• Danh sách các liên kết tạo thành công' +
-      '\n• Danh sách các QuestionBank không thể tạo (với lý do)' +
-      '\n• Thống kê tổng quan' +
-      '\n\nCác loại có sẵn: VOCABULARY | GRAMMAR | KANJI | LISTENING | READING | SPEAKING | GENERAL'
-  })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo liên kết thành công',
-    type: CreateMultipleTestSetQuestionBankResponseSwaggerDTO
-  })
   async createMultiple(
     @Body() body: CreateMultipleTestSetQuestionBankBodyDTO,
     @I18nLang() lang: string,
@@ -143,21 +71,6 @@ export class TestSetQuestionBankController {
   }
 
   @Get(':id')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy thông tin TestSetQuestionBank theo ID',
-    description: 'Lấy thông tin chi tiết của một liên kết TestSet và QuestionBank'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của TestSetQuestionBank',
-    example: 1
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy thông tin thành công',
-    type: TestSetQuestionBankResponseSwaggerDTO
-  })
   @ResponseMessage(M.GET_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankResDTO)
   async findById(@Param() params: GetTestSetQuestionBankByIdParamsDTO) {
@@ -165,16 +78,6 @@ export class TestSetQuestionBankController {
   }
 
   @Get('testset/:testSetId')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy danh sách TestSetQuestionBank theo TestSet ID',
-    description: 'Lấy tất cả liên kết TestSet và QuestionBank của một TestSet cụ thể'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách thành công',
-    type: TestSetQuestionBankListResponseSwaggerDTO
-  })
   @ResponseMessage(M.GET_LIST_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankArrayResDTO)
   async findByTestSetId(@Param() params: GetTestSetQuestionBankByTestSetIdParamsDTO) {
@@ -182,11 +85,6 @@ export class TestSetQuestionBankController {
   }
 
   @Get('testset/:testSetId/full')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy danh sách TestSetQuestionBank',
-    description: 'Trả về các liên kết cùng dữ liệu QuestionBank'
-  })
   @ResponseMessage(M.GET_LIST_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankFullResDTO)
   async findFullByTestSetId(
@@ -197,13 +95,6 @@ export class TestSetQuestionBankController {
   }
 
   @Get('testset/:testSetId/full-with-answer')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary:
-      'Lấy danh sách TestSetQuestionBank kèm QuestionBank và Answers với translations theo ngôn ngữ',
-    description:
-      'Trả về các liên kết cùng dữ liệu QuestionBank và Answers với translations theo ngôn ngữ'
-  })
   @ResponseMessage(M.GET_LIST_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankFullWithAnswerResDTO)
   async findFullWithAnswerByTestSetId(
@@ -217,20 +108,6 @@ export class TestSetQuestionBankController {
   }
 
   @Delete('delete-many')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Xóa nhiều TestSetQuestionBank theo mảng id' })
-  @ApiBody({ type: DeleteManyTestSetQuestionBankSwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa nhiều liên kết thành công',
-    schema: {
-      example: {
-        statusCode: 200,
-        data: { deletedCount: 3 },
-        message: 'Xóa TestSetQuestionBank thành công'
-      }
-    }
-  })
   @ResponseMessage(M.DELETE_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankDeletedResDTO)
   async deleteMany(@Body() body: DeleteManyTestSetQuestionBankBodyDTO) {
@@ -238,20 +115,6 @@ export class TestSetQuestionBankController {
   }
 
   @Put(':id')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Cập nhật TestSetQuestionBank',
-    description: 'Cập nhật thông tin liên kết giữa TestSet và QuestionBank'
-  })
-  @ApiBody({
-    type: UpdateTestSetQuestionBankSwaggerDTO,
-    description: 'Dữ liệu cập nhật TestSetQuestionBank'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật thành công',
-    type: TestSetQuestionBankResponseSwaggerDTO
-  })
   @ResponseMessage(M.UPDATE_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankResDTO)
   async update(
@@ -262,25 +125,6 @@ export class TestSetQuestionBankController {
   }
 
   @Put(':id/question-order')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Cập nhật thứ tự câu hỏi',
-    description: 'Cập nhật thứ tự hiển thị của câu hỏi trong TestSet'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của TestSetQuestionBank',
-    example: 1
-  })
-  @ApiBody({
-    type: UpdateQuestionOrderSwaggerDTO,
-    description: 'Thứ tự mới của câu hỏi'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật thứ tự thành công',
-    type: TestSetQuestionBankResponseSwaggerDTO
-  })
   @ResponseMessage(M.UPDATE_QUESTION_ORDER_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankResDTO)
   async updateQuestionOrder(
@@ -294,16 +138,6 @@ export class TestSetQuestionBankController {
   }
 
   @Delete(':id')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Xóa TestSetQuestionBank',
-    description: 'Xóa liên kết giữa TestSet và QuestionBank'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa thành công',
-    type: TestSetQuestionBankResponseSwaggerDTO
-  })
   @HttpCode(HttpStatus.OK)
   @ResponseMessage(M.DELETE_SUCCESS)
   async delete(@Param() params: GetTestSetQuestionBankByIdParamsDTO) {
@@ -311,16 +145,6 @@ export class TestSetQuestionBankController {
   }
 
   @Delete('testset/:testSetId')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Xóa tất cả TestSetQuestionBank theo TestSet ID',
-    description: 'Xóa tất cả liên kết TestSet và QuestionBank của một TestSet cụ thể'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa thành công',
-    type: TestSetQuestionBankResponseSwaggerDTO
-  })
   @HttpCode(HttpStatus.OK)
   @ResponseMessage(M.DELETE_BY_TESTSET_SUCCESS)
   @ZodSerializerDto(TestSetQuestionBankDeletedResDTO)

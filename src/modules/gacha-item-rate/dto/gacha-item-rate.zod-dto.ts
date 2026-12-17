@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GachaItemRateSchema,
-  GetGachaItemRateDetailSchema
-} from '../entities/gacha-item-rate.entity'
+import { GachaItemRateSchema } from '../entities/gacha-item-rate.entity'
 
 // Create Schema
 
@@ -62,7 +59,7 @@ export class GetGachaItemRateParamsDTO extends createZodDto(
   GetGachaItemRateParamsSchema
 ) {}
 
-export const GetGachaItemRateDetailResSchema = resSchema(GetGachaItemRateDetailSchema)
+export const GetGachaItemRateDetailResSchema = resSchema(GachaItemRateSchema)
 
 export type GetGachaItemRateDetailRes = z.infer<typeof GetGachaItemRateDetailResSchema>
 

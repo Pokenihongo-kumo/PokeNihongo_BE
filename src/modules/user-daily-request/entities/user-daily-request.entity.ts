@@ -1,12 +1,7 @@
 import { DailyRequestSchema } from '@/modules/daily-request/entities/daily-request.entity'
 import { RewardSchema } from '@/modules/reward/entities/reward.entity'
 import { UserSchema } from '@/shared/models/shared-user.model'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 export const UserDailyRequestSchema = z.object({
   id: z.number(),

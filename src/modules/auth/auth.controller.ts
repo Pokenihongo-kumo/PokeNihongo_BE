@@ -47,11 +47,9 @@ import {
   UseInterceptors
 } from '@nestjs/common'
 import { AnyFilesInterceptor } from '@nestjs/platform-express'
-import { ApiBearerAuth, ApiBody, ApiConsumes } from '@nestjs/swagger'
 import { Response } from 'express'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { AuthService } from './auth.service'
-import { LoginBodySwaggerDTO, RegisterMultipartSwaggerDTO } from './dto/auth.dto'
 import { GoogleService } from './google.service'
 
 @Controller('auth')
@@ -86,7 +84,6 @@ export class AuthController {
   }
 
   @Post('login')
-  @ApiBody({ type: LoginBodySwaggerDTO })
   @HttpCode(HttpStatus.OK)
   @IsPublic()
   @ZodSerializerDto(LoginResDTO)
@@ -107,8 +104,7 @@ export class AuthController {
   @IsPublic()
   @ZodSerializerDto(RegisterResDTO)
   @UseInterceptors(AnyFilesInterceptor())
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({ type: RegisterMultipartSwaggerDTO }) // dùng class để render form đẹp
+  // dùng class để render form đẹp
   @ResponseMessage(AuthMessage.REGISTER_SUCCESS)
   async register(
     @Body() body: RegisterBodyDTO,
@@ -119,7 +115,6 @@ export class AuthController {
   }
 
   @Post('refresh-token')
-  @ApiBearerAuth()
   @IsPublic()
   @ZodSerializerDto(RefreshTokenResDTO)
   @ResponseMessage(AuthMessage.REFRESH_TOKEN_SUCCESS)
@@ -138,7 +133,6 @@ export class AuthController {
   @Post('logout')
   @IsPublic()
   @HttpCode(HttpStatus.OK)
-  @ApiBearerAuth()
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(AuthMessage.LOGOUT_SUCCESS)
   async logout(@Body() body: LogoutBodyDTO) {
@@ -159,7 +153,6 @@ export class AuthController {
   }
 
   @Post('reset-password')
-  @ApiBearerAuth()
   @ZodSerializerDto(MessageResDTO)
   @ResponseMessage(AuthMessage.RESET_PASSWORD_SUCCESS)
   async resetPassword(
@@ -203,7 +196,6 @@ export class AuthController {
   }
 
   @Get('me')
-  @ApiBearerAuth()
   @ZodSerializerDto(GetAccountProfileResDTO)
   @ResponseMessage(AuthMessage.GET_PROFILE_SUCCESS)
   async me(@ActiveUser('userId') userId: number) {
@@ -212,8 +204,6 @@ export class AuthController {
 
   @Put('me')
   @ZodSerializerDto(AccountResDTO)
-  @ApiBearerAuth()
-  @ApiBody({ type: UpdateMeBodyDTO })
   @ResponseMessage(AuthMessage.UPDATE_PROFILE_SUCCESS)
   async updateMe(@Body() body: UpdateMeBodyDTO, @ActiveUser('userId') userId: number) {
     return this.authService.updateMe({
@@ -224,8 +214,6 @@ export class AuthController {
 
   @Put('fcm-token')
   @ZodSerializerDto(MessageResDTO)
-  @ApiBearerAuth()
-  @ApiBody({ type: UpdateFcmTokenDeviceBodyDTO })
   async updateFcmTokenDeviceWithDeviceId(
     @Body() body: UpdateFcmTokenDeviceBodyDTO,
     @ActiveUser('deviceId') deviceId: number

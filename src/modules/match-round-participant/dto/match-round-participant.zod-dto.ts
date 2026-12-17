@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GetMatchRoundParticipantDetailSchema,
-  MatchRoundParticipantSchema
-} from '../entities/match-round-participant.entity'
+import { MatchRoundParticipantSchema } from '../entities/match-round-participant.entity'
 
 // Create Schema
 
@@ -104,7 +101,7 @@ export class GetMatchRoundByRoundParamsDTO extends createZodDto(
 ) {}
 
 export const GetMatchRoundParticipantDetailResSchema = resSchema(
-  GetMatchRoundParticipantDetailSchema
+  MatchRoundParticipantSchema
 )
 
 export type GetMatchRoundParticipantDetailRes = z.infer<

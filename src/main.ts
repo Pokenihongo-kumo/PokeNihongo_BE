@@ -1,10 +1,8 @@
 import { RequestMethod, VersioningType, Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { NestExpressApplication } from '@nestjs/platform-express'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { AppModule } from './app.module'
 import envConfig from './config/env.config'
-import setupSwagger from './config/swagger.config'
 import {
   LOCAL_FILES_PREFIX,
   localStorageDir
@@ -33,8 +31,6 @@ async function bootstrap() {
   })
   logger.log('CORS Origin:', corsOrigin)
 
-  patchNestJsSwagger()
-
   // Use global prefix if you don't have subdomain
   if (envConfig.API_PREFIX) {
     app.setGlobalPrefix(envConfig.API_PREFIX, {
@@ -49,9 +45,6 @@ async function bootstrap() {
   app.enableVersioning({
     type: VersioningType.URI
   })
-
-  //swagger
-  setupSwagger(app)
 
   await app.listen(envConfig.APP_PORT, '0.0.0.0')
 

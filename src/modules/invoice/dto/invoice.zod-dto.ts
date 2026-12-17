@@ -3,7 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE, InvoiceMessage } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import { GetInvoiceDetailSchema, InvoiceSchema } from '../entities/invoice.entity'
+import { InvoiceSchema } from '../entities/invoice.entity'
 
 // Create Schema
 
@@ -54,7 +54,7 @@ export type GetInvoiceParams = z.infer<typeof GetInvoiceParamsSchema>
 
 export class GetInvoiceParamsDTO extends createZodDto(GetInvoiceParamsSchema) {}
 
-export const GetInvoiceDetailResSchema = resSchema(GetInvoiceDetailSchema)
+export const GetInvoiceDetailResSchema = resSchema(InvoiceSchema)
 
 export type GetInvoiceDetailRes = z.infer<typeof GetInvoiceDetailResSchema>
 

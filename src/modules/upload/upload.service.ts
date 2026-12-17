@@ -3,15 +3,67 @@ import {
   StoredFile,
   StoredResourceType
 } from '@/infrastructure/integrations/storage/file-storage.port'
-import { BadRequestException, Injectable, Logger } from '@nestjs/common'
+import {
+  HttpException,
+  Injectable,
+  Logger,
+  ServiceUnavailableException
+} from '@nestjs/common'
 import sharp from 'sharp'
-import { GenerateUploadUrlBody } from './dto/upload-presigned.dto'
+import {
+  UploadFileRequiredException,
+  UploadFileTooLargeException,
+  UploadFileTypeInvalidException,
+  UploadPresignUnavailableException,
+  UploadStorageException
+} from './dto/upload.error'
+import { GenerateUploadUrlBody, UploadFileType } from './dto/upload.zod-dto'
 
 export interface UploadResult {
-  message: string
   url: string
   publicId?: string
 }
+
+const DOCUMENT_TYPES = [
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'text/plain',
+  'text/csv'
+]
+
+// What a chosen upload type accepts, its size limit and its folder
+const UPLOAD_TYPES: Record<
+  UploadFileType,
+  { accepts: (mime: string) => boolean; maxBytes: number; folder: string }
+> = {
+  image: {
+    accepts: (m) => m.startsWith('image/'),
+    maxBytes: 5 * 1024 * 1024,
+    folder: 'images'
+  },
+  audio: {
+    accepts: (m) => m.startsWith('audio/'),
+    maxBytes: 10 * 1024 * 1024,
+    folder: 'audio'
+  },
+  video: {
+    accepts: (m) => m.startsWith('video/'),
+    maxBytes: 50 * 1024 * 1024,
+    folder: 'videos'
+  },
+  document: {
+    accepts: (m) => DOCUMENT_TYPES.includes(m),
+    maxBytes: 5 * 1024 * 1024,
+    folder: 'documents'
+  }
+}
+
+// A typed upload error goes out as it is; anything else from storage is a 502
+const storageError = (error: unknown) =>
+  error instanceof HttpException ? error : new UploadStorageException()
 
 // Upload rules (which files, which folder, resize, timeouts, messages); the
 // file itself goes to the FileStorage port (integration-ports plan I3)
@@ -33,19 +85,14 @@ export class UploadService {
     return mimetype.startsWith('video/')
   }
 
+  // the folder sorting also counts slides as documents (the typed upload does not)
   private isDocumentFile(mimetype: string): boolean {
-    const documentTypes = [
-      'application/pdf',
-      'application/msword',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'application/vnd.ms-excel',
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'application/vnd.ms-powerpoint',
-      'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-      'text/plain',
-      'text/csv'
-    ]
-    return documentTypes.includes(mimetype)
+    return (
+      DOCUMENT_TYPES.includes(mimetype) ||
+      mimetype === 'application/vnd.ms-powerpoint' ||
+      mimetype ===
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    )
   }
 
   private getFileTypeFromMimetype(mimetype: string): string {
@@ -136,18 +183,16 @@ export class UploadService {
     file: Express.Multer.File,
     folder: string = 'uploads'
   ): Promise<UploadResult> {
+    if (!file) throw new UploadFileRequiredException()
     const startTime = Date.now()
     this.logger.log(`Starting upload for file: ${file.originalname} to folder: ${folder}`)
-    let image: boolean
-    let resourceType: StoredResourceType
-    try {
-      image = this.isImageFile(file.mimetype)
-      // Cloudinary treats audio as video resource type
-      resourceType = image ? 'image' : this.isAudioFile(file.mimetype) ? 'video' : 'raw'
-    } catch (error) {
-      this.logger.error(`Error processing file ${file.originalname}: ${error.message}`)
-      throw new Error('File processing failed!')
-    }
+    const image = this.isImageFile(file.mimetype)
+    // Cloudinary treats audio as video resource type
+    const resourceType: StoredResourceType = image
+      ? 'image'
+      : this.isAudioFile(file.mimetype)
+        ? 'video'
+        : 'raw'
     try {
       const stored = await this.store(file, {
         folder,
@@ -158,10 +203,10 @@ export class UploadService {
       this.logger.log(
         `Upload completed for ${file.originalname} in ${Date.now() - startTime}ms`
       )
-      return { message: 'Upload thành công!', url: stored.url, publicId: stored.publicId }
+      return { url: stored.url, publicId: stored.publicId }
     } catch (error) {
       this.logger.error(`Upload failed for ${file.originalname}: ${error.message}`)
-      throw new Error('Upload failed!')
+      throw storageError(error)
     }
   }
 
@@ -177,6 +222,7 @@ export class UploadService {
     baseFolder: string = 'uploads',
     customFolder?: string
   ): Promise<UploadResult> {
+    if (!file) throw new UploadFileRequiredException()
     const startTime = Date.now()
     const fileType = customFolder || this.getFileTypeFromMimetype(file.mimetype)
     const folder = `${baseFolder}/${fileType}`
@@ -198,17 +244,27 @@ export class UploadService {
       this.logger.log(
         `Auto-categorized upload completed for ${file.originalname} (${fileType}) in ${Date.now() - startTime}ms`
       )
-      return {
-        message: `Upload ${fileType} file thành công!`,
-        url: stored.url,
-        publicId: stored.publicId
-      }
+      return { url: stored.url, publicId: stored.publicId }
     } catch (error) {
       this.logger.error(
         `Auto-categorized upload failed for ${file.originalname}: ${error.message}`
       )
-      throw new Error(`Upload failed for ${fileType} file!`)
+      throw storageError(error)
     }
+  }
+
+  // POST /upload/file: the file must match the chosen type and its size limit;
+  // it goes to <folderName>/<the type's folder>
+  async uploadOfType(
+    file: Express.Multer.File | undefined,
+    folderName: string,
+    type: UploadFileType
+  ): Promise<UploadResult> {
+    if (!file) throw new UploadFileRequiredException()
+    const rule = UPLOAD_TYPES[type]
+    if (!rule.accepts(file.mimetype)) throw new UploadFileTypeInvalidException()
+    if (file.size > rule.maxBytes) throw new UploadFileTooLargeException()
+    return this.uploadFileByType(file, folderName, rule.folder)
   }
 
   // The old file is deleted first; a failed delete does not stop the upload
@@ -223,23 +279,16 @@ export class UploadService {
   }
 
   async uploadVocabularyImage(
-    file: Express.Multer.File,
+    file: Express.Multer.File | undefined,
     oldImageUrl?: string
   ): Promise<string> {
+    if (!file?.buffer?.length) throw new UploadFileRequiredException()
     const startTime = Date.now()
     this.logger.log(`Starting vocabulary image upload for file: ${file.originalname}`)
 
-    if (!this.isImageFile(file.mimetype)) {
-      throw new Error('File must be an image')
-    }
-    // Check if original file buffer is valid first
-    if (!file.buffer || file.buffer.length === 0) {
-      throw new Error(`Original file buffer is empty for ${file.originalname}`)
-    }
+    if (!this.isImageFile(file.mimetype)) throw new UploadFileTypeInvalidException()
     const resizedBuffer = await this.resizeImage(file)
-    if (!resizedBuffer || resizedBuffer.length === 0) {
-      throw new Error('Empty file')
-    }
+    if (!resizedBuffer?.length) throw new UploadFileRequiredException()
 
     await this.replaceOld(oldImageUrl, 'vocabulary/images', 'image')
     try {
@@ -256,20 +305,19 @@ export class UploadService {
       return stored.url
     } catch (error) {
       this.logger.error(`Image upload failed for ${file.originalname}: ${error.message}`)
-      throw error
+      throw storageError(error)
     }
   }
 
   async uploadVocabularyAudio(
-    file: Express.Multer.File,
+    file: Express.Multer.File | undefined,
     oldAudioUrl?: string
   ): Promise<string> {
+    if (!file?.buffer?.length) throw new UploadFileRequiredException()
     const startTime = Date.now()
     this.logger.log(`Starting vocabulary audio upload for file: ${file.originalname}`)
 
-    if (!this.isAudioFile(file.mimetype)) {
-      throw new Error('File must be an audio file')
-    }
+    if (!this.isAudioFile(file.mimetype)) throw new UploadFileTypeInvalidException()
 
     await this.replaceOld(oldAudioUrl, 'vocabulary/audio', 'audio')
     try {
@@ -285,7 +333,7 @@ export class UploadService {
       return stored.url
     } catch (error) {
       this.logger.error(`Audio upload failed for ${file.originalname}: ${error.message}`)
-      throw error
+      throw storageError(error)
     }
   }
 
@@ -306,24 +354,15 @@ export class UploadService {
     oldImageUrl?: string,
     oldAudioUrl?: string
   ): Promise<{ imageUrl?: string; audioUrl?: string }> {
+    // none is fine here: vocabulary update calls this with or without files
     const results: { imageUrl?: string; audioUrl?: string } = {}
-
-    try {
-      // Upload image if provided
-      if (imageFile) {
-        results.imageUrl = await this.uploadVocabularyImage(imageFile, oldImageUrl)
-      }
-
-      // Upload audio if provided
-      if (audioFile) {
-        results.audioUrl = await this.uploadVocabularyAudio(audioFile, oldAudioUrl)
-      }
-
-      return results
-    } catch (error) {
-      this.logger.error('Error uploading vocabulary files:', error)
-      throw new Error('Upload files thất bại')
+    if (imageFile) {
+      results.imageUrl = await this.uploadVocabularyImage(imageFile, oldImageUrl)
     }
+    if (audioFile) {
+      results.audioUrl = await this.uploadVocabularyAudio(audioFile, oldAudioUrl)
+    }
+    return results
   }
 
   /**
@@ -332,50 +371,9 @@ export class UploadService {
   async generateUploadUrl(data: GenerateUploadUrlBody) {
     const { fileName, fileType, folderName, mimeType, fileSize } = data
 
-    // Validate file type matches MIME type
-    const typeValidation = {
-      image: (mime: string) => mime.startsWith('image/'),
-      audio: (mime: string) => mime.startsWith('audio/'),
-      video: (mime: string) => mime.startsWith('video/'),
-      document: (mime: string) => {
-        const documentTypes = [
-          'application/pdf',
-          'application/msword',
-          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-          'application/vnd.ms-excel',
-          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-          'text/plain',
-          'text/csv'
-        ]
-        return documentTypes.includes(mime)
-      }
-    }
-
-    if (!typeValidation[fileType]?.(mimeType)) {
-      const typeMessages = {
-        image: 'hình ảnh (JPEG, PNG, WEBP, GIF)',
-        audio: 'âm thanh (MP3, WAV, OGG)',
-        video: 'video (MP4, AVI, MOV)',
-        document: 'tài liệu (PDF, DOC, DOCX, XLS, XLSX, TXT, CSV)'
-      }
-      throw new BadRequestException(
-        `File type "${fileType}" không khớp với MIME type "${mimeType}". Chỉ chấp nhận ${typeMessages[fileType]}`
-      )
-    }
-
-    // Validate file size based on type
-    const fileSizeLimits = {
-      image: 5 * 1024 * 1024, // 5MB
-      audio: 10 * 1024 * 1024, // 10MB
-      video: 50 * 1024 * 1024, // 50MB
-      document: 5 * 1024 * 1024 // 5MB
-    }
-
-    const maxSize = fileSizeLimits[fileType]
-    if (fileSize > maxSize) {
-      const maxSizeMB = Math.round(maxSize / (1024 * 1024))
-      throw new BadRequestException(`File ${fileType} không được vượt quá ${maxSizeMB}MB`)
-    }
+    const rule = UPLOAD_TYPES[fileType]
+    if (!rule.accepts(mimeType)) throw new UploadFileTypeInvalidException()
+    if (fileSize > rule.maxBytes) throw new UploadFileTooLargeException()
 
     // Generate unique public ID
     const timestamp = Date.now()
@@ -390,13 +388,23 @@ export class UploadService {
 
     // The signature is computed but, as before, not returned (recorded in the
     // tracker: a direct upload cannot use this answer yet)
-    const { uploadUrl, fileUrl } = this.fileStorage.presign({
-      publicId,
-      folder: folderName,
-      resourceType,
-      image: fileType === 'image',
-      timestamp
-    })
+    let presigned: { uploadUrl: string; fileUrl: string }
+    try {
+      presigned = this.fileStorage.presign({
+        publicId,
+        folder: folderName,
+        resourceType,
+        image: fileType === 'image',
+        timestamp
+      })
+    } catch (error) {
+      // the local driver cannot presign
+      if (error instanceof ServiceUnavailableException)
+        throw new UploadPresignUnavailableException()
+      this.logger.error(`Presign failed: ${error.message}`)
+      throw new UploadStorageException()
+    }
+    const { uploadUrl, fileUrl } = presigned
 
     // Set expiration time (15 minutes from now)
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString()

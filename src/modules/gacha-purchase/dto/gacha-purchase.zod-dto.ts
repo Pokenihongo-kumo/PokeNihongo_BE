@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE, GachaPurchaseMessage } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GachaPurchaseSchema,
-  GetGachaPurchaseDetailSchema
-} from '../entities/gacha-purchase.entity'
+import { GachaPurchaseSchema } from '../entities/gacha-purchase.entity'
 
 // Create Schema
 // The app rolls 1 or 10 at a time; 1.5 or 1000000 used to be taken
@@ -50,9 +47,7 @@ export class GetGachaPurchaseParamsDTO extends createZodDto(
   GetGachaPurchaseParamsSchema
 ) {}
 
-export const GetGachaPurchaseListResSchema = resSchema(
-  z.array(GetGachaPurchaseDetailSchema)
-)
+export const GetGachaPurchaseListResSchema = resSchema(z.array(GachaPurchaseSchema))
 
 export type GetGachaPurchaseListRes = z.infer<typeof GetGachaPurchaseListResSchema>
 
@@ -60,7 +55,7 @@ export class GetGachaPurchaseListResDTO extends createZodDto(
   GetGachaPurchaseListResSchema
 ) {}
 
-export const GetGachaPurchaseDetailResSchema = resSchema(GetGachaPurchaseDetailSchema)
+export const GetGachaPurchaseDetailResSchema = resSchema(GachaPurchaseSchema)
 
 export type GetGachaPurchaseDetailRes = z.infer<typeof GetGachaPurchaseDetailResSchema>
 

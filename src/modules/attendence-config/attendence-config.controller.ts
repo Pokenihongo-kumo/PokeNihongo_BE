@@ -4,7 +4,6 @@ import { ActiveUser } from '@/common/decorators/active-user.decorator'
 import { PaginationQueryDTO } from '@/shared/dtos/request.dto'
 import { PaginationResponseSchema } from '@/shared/models/response.model'
 import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreateAttendanceConfigBodyDTO,
@@ -19,7 +18,6 @@ import { MessageResDTO } from '@/shared/dtos/response.dto'
 import { AttendenceConfigService } from './attendence-config.service'
 
 @Controller('attendence-config')
-@ApiBearerAuth()
 export class AttendenceConfigController {
   constructor(private readonly atttendenceConfigService: AttendenceConfigService) {}
 

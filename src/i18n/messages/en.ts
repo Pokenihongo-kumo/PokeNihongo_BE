@@ -1128,6 +1128,7 @@ export const enMessages = {
     LESSON_PREREQUISITE_NOT_MET:
       'Start lesson {previousLessonId} before lesson {lessonId}.',
     NOT_IN_PROGRESS: 'Only an exercise in progress can be abandoned',
+    ALREADY_SUBMITTED: 'Only an exercise in progress can be submitted',
     EXERCISE_HAS_NO_TEST_SET: 'The exercise has no test set',
     INVALID_DATA: 'Invalid exercise attempt data',
     INVALID_ID: 'Invalid exercise attempt ID',
@@ -1515,5 +1516,36 @@ export const enMessages = {
     SAMPLE_TEXT_INVALID: 'The sample text must be 1 to 200 characters',
     NO_SPEECH_RESULTS: 'No speech was recognized in the audio',
     PROVIDER_FAILED: 'The speech service failed, please try again'
+  },
+  upload: {
+    UPLOAD_SUCCESS: 'File uploaded',
+    FILES_UPLOAD_SUCCESS: 'Files uploaded',
+    UPLOAD_URL_SUCCESS: 'Upload URL created',
+    FILE_REQUIRED: 'Please choose a file to upload',
+    FILE_TYPE_INVALID: 'The file type is not supported or does not match the chosen type',
+    FILE_TOO_LARGE: 'The file is too large',
+    FOLDER_NAME_REQUIRED: 'A folder name is required',
+    FOLDER_NAME_INVALID:
+      'The folder name may only contain letters, digits, - and _, up to 50 characters',
+    FILE_NAME_INVALID: 'The file name must be 1 to 255 characters',
+    MIME_TYPE_INVALID: 'Invalid MIME type',
+    FILE_SIZE_INVALID: 'The file size must be between 1 byte and 100 MB',
+    TYPE_INVALID: 'type must be one of: image, audio, video, document',
+    STORAGE_FAILED: 'Storing the file failed, please try again',
+    PRESIGN_UNAVAILABLE: 'Direct upload is not available on this server'
+  },
+  gemini: {
+    RECOMMENDATIONS_SUCCESS: 'Personalized recommendations retrieved',
+    PRONUNCIATION_SUCCESS: 'Pronunciation assessed',
+    LIMIT_INVALID: 'limit must be a whole number from 1 to 50',
+    STATUS_INVALID: 'Invalid status',
+    REFERENCE_TEXT_INVALID: 'The reference text must be 1 to 500 characters',
+    RECOMMENDATION_NOT_FOUND: 'Recommendation not found',
+    RECOMMENDATIONS_NOT_CONFIGURED: 'Recommendations are not configured',
+    RECOMMENDATIONS_FAILED: 'Recommendations could not be created, please try again',
+    PREMIUM_REQUIRED: 'Upgrade your plan to use this feature',
+    AUDIO_REQUIRED: 'An audio file is required',
+    AUDIO_INVALID: 'Invalid audio file',
+    PRONUNCIATION_FAILED: 'Pronunciation could not be assessed, please try again'
   }
 }

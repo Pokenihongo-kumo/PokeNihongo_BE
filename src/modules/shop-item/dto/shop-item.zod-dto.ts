@@ -4,7 +4,7 @@ import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { PokemonSchema } from '@/modules/pokemon/entities/pokemon.entity'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import { GetShopItemDetailSchema, ShopItemSchema } from '../entities/shop-item.entity'
+import { ShopItemWithRelationsSchema, ShopItemSchema } from '../entities/shop-item.entity'
 
 // Create Schema
 
@@ -135,7 +135,7 @@ export type GetShopItemParams = z.infer<typeof GetShopItemParamsSchema>
 
 export class GetShopItemParamsDTO extends createZodDto(GetShopItemParamsSchema) {}
 
-export const GetShopItemDetailResSchema = resSchema(GetShopItemDetailSchema)
+export const GetShopItemDetailResSchema = resSchema(ShopItemWithRelationsSchema)
 
 export type GetShopItemDetailRes = z.infer<typeof GetShopItemDetailResSchema>
 

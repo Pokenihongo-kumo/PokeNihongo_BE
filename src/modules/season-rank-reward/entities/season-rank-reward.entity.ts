@@ -1,10 +1,5 @@
 import { rankName } from '@/common/constants/season-rank-constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base SeasonRankReward Schema
 export const SeasonRankRewardSchema = z.object({
@@ -21,8 +16,6 @@ export const SeasonRankRewardSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetSeasonRankRewardDetailSchema = SeasonRankRewardSchema
 
 // Type exports
 export type SeasonRankReward = z.infer<typeof SeasonRankRewardSchema>

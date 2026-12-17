@@ -1,9 +1,4 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 const MAX_TOKENS_JSON_MODE = 3072
 const MAX_TOKENS_DEFAULT = 2000
 const MIN_TOKENS = 1024

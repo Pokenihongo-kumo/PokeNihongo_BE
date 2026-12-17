@@ -10,41 +10,16 @@ import {
   UserRewardHistoryListResDTO,
   UserRewardHistoryResDTO
 } from '@/modules/user-reward-history/dto/user-reward-history.zod-dto'
-import {
-  CreateUserRewardHistorySwaggerDTO,
-  GetUserRewardHistoryListQuerySwaggerDTO,
-  GetMyRewardHistoryQuerySwaggerDTO,
-  UpdateUserRewardHistorySwaggerDTO,
-  UserRewardHistoryListResponseSwaggerDTO,
-  UserRewardHistoryResponseSwaggerDTO
-} from '@/modules/user-reward-history/dto/user-reward-history.dto'
 import { UserRewardHistoryService } from '@/modules/user-reward-history/user-reward-history.service'
 import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
 
-@ApiTags('User Reward History')
 @Controller('user-reward-history')
 export class UserRewardHistoryController {
   constructor(private readonly userRewardHistoryService: UserRewardHistoryService) {}
 
   @Post()
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Tạo lịch sử nhận thưởng' })
-  @ApiBody({ type: CreateUserRewardHistorySwaggerDTO })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo lịch sử nhận thưởng thành công',
-    type: UserRewardHistoryResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserRewardHistoryResDTO)
   @ResponseMessage(UserRewardHistoryMessage.CREATE_SUCCESS)
   async create(@Body() body: CreateUserRewardHistoryBodyDTO) {
@@ -52,14 +27,6 @@ export class UserRewardHistoryController {
   }
 
   @Get()
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy danh sách lịch sử nhận thưởng (Admin)' })
-  @ApiQuery({ type: GetUserRewardHistoryListQuerySwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách lịch sử nhận thưởng thành công',
-    type: UserRewardHistoryListResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserRewardHistoryListResDTO)
   @ResponseMessage(UserRewardHistoryMessage.GET_LIST_SUCCESS)
   async findAll(@Query() query: GetUserRewardHistoryListQueryDTO) {
@@ -67,14 +34,6 @@ export class UserRewardHistoryController {
   }
 
   @Get('my')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy lịch sử nhận thưởng của tôi' })
-  @ApiQuery({ type: GetMyRewardHistoryQuerySwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách lịch sử nhận thưởng thành công',
-    type: UserRewardHistoryListResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserRewardHistoryListResDTO)
   @ResponseMessage(UserRewardHistoryMessage.GET_LIST_SUCCESS)
   async getMy(
@@ -86,13 +45,6 @@ export class UserRewardHistoryController {
   }
 
   @Get(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Lấy thông tin lịch sử nhận thưởng theo ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy lịch sử nhận thưởng thành công',
-    type: UserRewardHistoryResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserRewardHistoryResDTO)
   @ResponseMessage(UserRewardHistoryMessage.GET_SUCCESS)
   async findOne(@Param() params: GetUserRewardHistoryByIdParamsDTO) {
@@ -100,14 +52,6 @@ export class UserRewardHistoryController {
   }
 
   @Put(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Cập nhật lịch sử nhận thưởng' })
-  @ApiBody({ type: UpdateUserRewardHistorySwaggerDTO })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật lịch sử nhận thưởng thành công',
-    type: UserRewardHistoryResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserRewardHistoryResDTO)
   @ResponseMessage(UserRewardHistoryMessage.UPDATE_SUCCESS)
   async update(
@@ -118,13 +62,6 @@ export class UserRewardHistoryController {
   }
 
   @Delete(':id')
-  @ApiBearerAuth()
-  @ApiOperation({ summary: 'Xóa lịch sử nhận thưởng' })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa lịch sử nhận thưởng thành công',
-    type: UserRewardHistoryResponseSwaggerDTO
-  })
   @ZodSerializerDto(UserRewardHistoryResDTO)
   @ResponseMessage(UserRewardHistoryMessage.DELETE_SUCCESS)
   async remove(@Param() params: GetUserRewardHistoryByIdParamsDTO) {

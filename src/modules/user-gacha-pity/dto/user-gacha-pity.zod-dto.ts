@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GetUserGachaPityDetailSchema,
-  UserGachaPitySchema
-} from '../entities/user-gacha-pity.entity'
+import { UserGachaPitySchema } from '../entities/user-gacha-pity.entity'
 
 // Create Schema
 
@@ -67,7 +64,7 @@ export class GetUserGachaPityParamsDTO extends createZodDto(
   GetUserGachaPityParamsSchema
 ) {}
 
-export const GetUserGachaPityDetailResSchema = resSchema(GetUserGachaPityDetailSchema)
+export const GetUserGachaPityDetailResSchema = resSchema(UserGachaPitySchema.nullable())
 
 export type GetUserGachaPityDetailRes = z.infer<typeof GetUserGachaPityDetailResSchema>
 

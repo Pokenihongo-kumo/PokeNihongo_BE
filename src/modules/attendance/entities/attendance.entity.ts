@@ -1,12 +1,7 @@
 import { AttendancesStatus } from '@/common/constants/attendance.constant'
 import { WeekDay } from '@/common/constants/attendence-config.constant'
 
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 export const AttendanceSchema = z.object({
   id: z.number(),
   date: z.date(),

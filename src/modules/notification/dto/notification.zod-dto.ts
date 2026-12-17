@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GetNotificationDetailSchema,
-  NotificationSchema
-} from '../entities/notification.entity'
+import { NotificationSchema } from '../entities/notification.entity'
 
 // Create Schema
 
@@ -91,7 +88,13 @@ export class UpdateNotificationReadListResDTO extends createZodDto(
   UpdateNotificationReadListResSchema
 ) {}
 
-export const GetNotificationDetailResSchema = resSchema(GetNotificationDetailSchema)
+// A notification with its title and body translated
+export const NotificationTranslatedSchema = NotificationSchema.extend({
+  title: z.string().nullable(),
+  body: z.string().nullable()
+})
+
+export const GetNotificationDetailResSchema = resSchema(NotificationTranslatedSchema)
 
 export type GetNotificationDetailRes = z.infer<typeof GetNotificationDetailResSchema>
 

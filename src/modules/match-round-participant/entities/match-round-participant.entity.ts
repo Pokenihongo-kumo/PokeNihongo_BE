@@ -1,10 +1,5 @@
 import { MatchRoundParticipantStatus } from '@/common/constants/match.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base MatchRoundParticipant Schema
 export const MatchRoundParticipantSchema = z.object({
@@ -29,8 +24,6 @@ export const MatchRoundParticipantSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetMatchRoundParticipantDetailSchema = MatchRoundParticipantSchema
 
 // Type exports
 export type MatchRoundParticipant = z.infer<typeof MatchRoundParticipantSchema>

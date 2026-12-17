@@ -1,11 +1,6 @@
 import { GachaPityType, GachaStarType } from '@/common/constants/gacha.constant'
 
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base GachaRollHistory Schema
 export const GachaRollHistorySchema = z.object({
@@ -32,8 +27,6 @@ export const GachaRollHistorySchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetGachaRollHistoryDetailSchema = GachaRollHistorySchema
 
 // Type exports
 export type GachaRollHistory = z.infer<typeof GachaRollHistorySchema>

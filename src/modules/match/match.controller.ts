@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreateMatchResDTO,
@@ -30,7 +29,6 @@ import { MatchService } from './match.service'
 const TIME_CHOOSE_POKEMON_MS = 5000
 @Controller('match')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class MatchController {
   constructor(private readonly matchService: MatchService) {}
 

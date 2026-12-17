@@ -1,10 +1,5 @@
 import { MatchStatus } from '@/common/constants/match.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 export const MatchSchema = z.object({
   id: z.number(),
   status: z

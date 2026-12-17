@@ -1,10 +1,5 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
 import { TestSetType as PrismaTestSetType, TestSetStatus } from '@prisma/client'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // TestSet Schema
 export const TestSetSchema = z.object({

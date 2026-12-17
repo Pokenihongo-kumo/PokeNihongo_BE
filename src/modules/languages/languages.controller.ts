@@ -8,11 +8,7 @@ import {
   GetLanguagesListQueryDTO,
   GetLanguagesByCodeParamsDTO,
   LanguagesResDTO,
-  LanguagesListResDTO,
-  CreateLanguagesSwaggerDTO,
-  UpdateLanguagesSwaggerDTO,
-  LanguagesSwaggerResponseDTO,
-  LanguagesListSwaggerResponseDTO
+  LanguagesListResDTO
 } from './dto/languages.dto'
 import {
   Body,
@@ -26,56 +22,14 @@ import {
   Put,
   Query
 } from '@nestjs/common'
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiOperation,
-  ApiParam,
-  ApiQuery,
-  ApiResponse,
-  ApiTags
-} from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { LanguagesService } from './languages.service'
 
-@ApiTags('Languages')
 @Controller('languages')
 export class LanguagesController {
   constructor(private readonly languagesService: LanguagesService) {}
 
   @Get()
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy danh sách ngôn ngữ',
-    description: 'Lấy danh sách các ngôn ngữ được hỗ trợ với phân trang và tìm kiếm'
-  })
-  @ApiQuery({
-    name: 'page',
-    required: false,
-    description: 'Trang hiện tại',
-    example: 1
-  })
-  @ApiQuery({
-    name: 'limit',
-    required: false,
-    description: 'Số lượng ngôn ngữ mỗi trang',
-    example: 10
-  })
-  @ApiQuery({
-    name: 'search',
-    required: false,
-    description: 'Tìm kiếm theo tên ngôn ngữ'
-  })
-  @ApiQuery({
-    name: 'code',
-    required: false,
-    description: 'Lọc theo mã ngôn ngữ'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy danh sách ngôn ngữ thành công',
-    type: LanguagesListSwaggerResponseDTO
-  })
   @ZodSerializerDto(LanguagesListResDTO)
   @ResponseMessage(LanguagesMessage.GET_LIST_SUCCESS)
   async findMany(@Query() query: GetLanguagesListQueryDTO) {
@@ -83,29 +37,6 @@ export class LanguagesController {
   }
 
   @Get('check/:code')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Kiểm tra ngôn ngữ có được hỗ trợ',
-    description: 'Kiểm tra xem một ngôn ngữ có được hỗ trợ trong hệ thống không'
-  })
-  @ApiParam({
-    name: 'code',
-    description: 'Mã ngôn ngữ cần kiểm tra',
-    example: 'vi'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Kiểm tra ngôn ngữ thành công',
-    schema: {
-      type: 'object',
-      properties: {
-        supported: {
-          type: 'boolean',
-          description: 'Ngôn ngữ có được hỗ trợ không'
-        }
-      }
-    }
-  })
   @ZodSerializerDto(LanguageSupportResDTO)
   async checkLanguageSupport(@Param() params: GetLanguagesByCodeParamsDTO) {
     const supported = await this.languagesService.isLanguageSupported(params.code)
@@ -113,25 +44,6 @@ export class LanguagesController {
   }
 
   @Get(':id')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy ngôn ngữ theo ID',
-    description: 'Lấy thông tin chi tiết của một ngôn ngữ'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của ngôn ngữ',
-    example: 1
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy ngôn ngữ thành công',
-    type: LanguagesSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Ngôn ngữ không tồn tại'
-  })
   @ZodSerializerDto(LanguagesResDTO)
   @ResponseMessage(LanguagesMessage.GET_SUCCESS)
   async findById(@Param() params: GetLanguagesByIdParamsDTO) {
@@ -139,25 +51,6 @@ export class LanguagesController {
   }
 
   @Get('by-code/:code')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Lấy ngôn ngữ theo mã',
-    description: 'Lấy thông tin chi tiết của một ngôn ngữ theo mã'
-  })
-  @ApiParam({
-    name: 'code',
-    description: 'Mã ngôn ngữ',
-    example: 'vi'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Lấy ngôn ngữ thành công',
-    type: LanguagesSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Ngôn ngữ không tồn tại'
-  })
   @ZodSerializerDto(LanguagesResDTO)
   @ResponseMessage(LanguagesMessage.GET_SUCCESS)
   async findByCode(@Param() params: GetLanguagesByCodeParamsDTO) {
@@ -165,28 +58,6 @@ export class LanguagesController {
   }
 
   @Post()
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Tạo ngôn ngữ mới',
-    description: 'Thêm một ngôn ngữ mới vào hệ thống'
-  })
-  @ApiBody({
-    type: CreateLanguagesSwaggerDTO,
-    description: 'Dữ liệu ngôn ngữ mới'
-  })
-  @ApiResponse({
-    status: 201,
-    description: 'Tạo ngôn ngữ thành công',
-    type: LanguagesSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Dữ liệu ngôn ngữ không hợp lệ'
-  })
-  @ApiResponse({
-    status: 409,
-    description: 'Ngôn ngữ với mã này đã tồn tại'
-  })
   @ZodSerializerDto(LanguagesResDTO)
   @ResponseMessage(LanguagesMessage.CREATE_SUCCESS)
   async create(@Body() body: CreateLanguagesBodyDTO) {
@@ -194,37 +65,6 @@ export class LanguagesController {
   }
 
   @Put(':id')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Cập nhật ngôn ngữ',
-    description: 'Cập nhật thông tin của một ngôn ngữ'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của ngôn ngữ',
-    example: 1
-  })
-  @ApiBody({
-    type: UpdateLanguagesSwaggerDTO,
-    description: 'Dữ liệu cập nhật ngôn ngữ'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật ngôn ngữ thành công',
-    type: LanguagesSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Dữ liệu ngôn ngữ không hợp lệ'
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Ngôn ngữ không tồn tại'
-  })
-  @ApiResponse({
-    status: 409,
-    description: 'Mã ngôn ngữ đã tồn tại'
-  })
   @ZodSerializerDto(LanguagesResDTO)
   @ResponseMessage(LanguagesMessage.UPDATE_SUCCESS)
   async update(
@@ -235,37 +75,6 @@ export class LanguagesController {
   }
 
   @Put('by-code/:code')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Cập nhật ngôn ngữ theo mã',
-    description: 'Cập nhật thông tin của một ngôn ngữ theo mã'
-  })
-  @ApiParam({
-    name: 'code',
-    description: 'Mã ngôn ngữ',
-    example: 'vi'
-  })
-  @ApiBody({
-    type: UpdateLanguagesSwaggerDTO,
-    description: 'Dữ liệu cập nhật ngôn ngữ'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Cập nhật ngôn ngữ thành công',
-    type: LanguagesSwaggerResponseDTO
-  })
-  @ApiResponse({
-    status: 400,
-    description: 'Dữ liệu ngôn ngữ không hợp lệ'
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Ngôn ngữ không tồn tại'
-  })
-  @ApiResponse({
-    status: 409,
-    description: 'Mã ngôn ngữ đã tồn tại'
-  })
   @ZodSerializerDto(LanguagesResDTO)
   @ResponseMessage(LanguagesMessage.UPDATE_SUCCESS)
   async updateByCode(
@@ -276,65 +85,20 @@ export class LanguagesController {
   }
 
   @Delete(':id')
-  @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({
-    summary: 'Xóa ngôn ngữ',
-    description: 'Xóa một ngôn ngữ khỏi hệ thống'
-  })
-  @ApiParam({
-    name: 'id',
-    description: 'ID của ngôn ngữ',
-    example: 1
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa ngôn ngữ thành công'
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Ngôn ngữ không tồn tại'
-  })
   @ResponseMessage(LanguagesMessage.DELETE_SUCCESS)
   async delete(@Param() params: GetLanguagesByIdParamsDTO) {
     await this.languagesService.delete(params.id)
   }
 
   @Delete('by-code/:code')
-  @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({
-    summary: 'Xóa ngôn ngữ theo mã',
-    description: 'Xóa một ngôn ngữ khỏi hệ thống theo mã'
-  })
-  @ApiParam({
-    name: 'code',
-    description: 'Mã ngôn ngữ',
-    example: 'vi'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Xóa ngôn ngữ thành công'
-  })
-  @ApiResponse({
-    status: 404,
-    description: 'Ngôn ngữ không tồn tại'
-  })
   @ResponseMessage(LanguagesMessage.DELETE_SUCCESS)
   async deleteByCode(@Param() params: GetLanguagesByCodeParamsDTO) {
     await this.languagesService.deleteByCode(params.code)
   }
 
   @Post('create-default')
-  @ApiBearerAuth()
-  @ApiOperation({
-    summary: 'Tạo các ngôn ngữ mặc định',
-    description: 'Tạo các ngôn ngữ cơ bản: Tiếng Việt, English, 日本語'
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Tạo ngôn ngữ mặc định thành công'
-  })
   async createDefaultLanguages() {
     // seeds the rows; nothing to return (data: null)
     await this.languagesService.createDefaultLanguages()

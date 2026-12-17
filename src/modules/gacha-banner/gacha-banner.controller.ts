@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreatedGachaBannerBodyInputDTO,
@@ -32,7 +31,6 @@ import { GachaBannerService } from './gacha-banner.service'
 
 @Controller('gacha-banner')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class GachaBannerController {
   constructor(private readonly gachaBannerService: GachaBannerService) {}
 

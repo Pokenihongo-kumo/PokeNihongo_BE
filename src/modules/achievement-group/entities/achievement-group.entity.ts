@@ -1,9 +1,4 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 export const AchievementGroupSchema = z.object({
   id: z.number(),
   nameKey: z.string().min(1),

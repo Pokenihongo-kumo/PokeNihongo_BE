@@ -1,10 +1,5 @@
 import { NotificationType } from '@/common/constants/notification.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base Notification Schema
 export const NotificationSchema = z.object({
@@ -31,11 +26,6 @@ export const NotificationSchema = z.object({
   deletedAt: z.date().nullable(),
   createdAt: z.date(),
   updatedAt: z.date()
-})
-
-export const GetNotificationDetailSchema = NotificationSchema.extend({
-  title: z.string().nullable(),
-  body: z.string().nullable()
 })
 
 // Type exports

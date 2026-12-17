@@ -8,12 +8,12 @@
     "sharedModuleBusinessProviders": 0,
     "prismaOutsideRepoFiles": 0,
     "httpSchemasInEntities": 0,
-    "handWrittenEnvelopes": 3,
-    "serviceEnvelopeFiles": 6,
+    "handWrittenEnvelopes": 2,
+    "serviceEnvelopeFiles": 4,
     "controllerTranslateFiles": 3,
     "prismaOutsideRepoCalls": 0,
-    "serviceStatusCodes": 11,
-    "serviceMessages": 19,
+    "serviceStatusCodes": 9,
+    "serviceMessages": 16,
     "controllerTranslateCalls": 3
   },
   "details": {
@@ -60,16 +60,13 @@
     "prismaOutsideRepoFiles": [],
     "httpSchemasInEntities": [],
     "handWrittenEnvelopes": [
-      "common/decorators/api-errors.decorator.ts",
       "modules/match-round/dto/match-round.zod-dto.ts",
       "shared/models/response.model.ts"
     ],
     "serviceEnvelopeFiles": [
-      "modules/gemini-config/gemini-config.service.ts",
       "modules/lesson-content/lesson-content.service.ts",
       "modules/payment/payment.service.ts",
       "modules/pokemon/pokemon.service.ts",
-      "modules/upload/upload.service.ts",
       "modules/vocabulary/vocabulary-import.service.ts"
     ],
     "controllerTranslateFiles": [

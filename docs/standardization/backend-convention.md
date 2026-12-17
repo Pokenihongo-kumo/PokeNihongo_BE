@@ -12,7 +12,6 @@ src/modules/<feature>/
   <feature>.repo.ts           # class <Feature>Repo: query Prisma, mapping persistence
   <feature>.service.spec.ts   # unit test logic riêng của feature
   dto/<feature>.zod-dto.ts    # hợp đồng HTTP: body/query/params/res schema + type + class XDTO
-  dto/<feature>.dto.ts        # Swagger DTO khi Zod không tự sinh đủ (multipart, ví dụ)
   dto/<feature>.error.ts      # exception class của feature
   entities/<feature>.entity.ts # hình dạng dữ liệu: XSchema, XWithRelationsSchema, type X, X_FIELDS
 ```
@@ -29,8 +28,7 @@ src/modules/<feature>/
   - Tên: `XSchema` (giá trị Zod), `X` (type suy ra, **không hậu tố** `Type`), `XDTO` (class). Ví dụ `CreateLevelBodySchema`, `CreateLevelBody`, `CreateLevelBodyDTO`. Trong repo cần cả type dòng Prisma cùng tên thì import Prisma với alias `PrismaX`.
   - Service/repo dùng type suy ra từ schema HTTP (`CreateLevelBody`), import từ `dto/`; không thêm lớp input riêng chỉ để map 1–1.
   - `arch:deps` chặn tái phát: `httpSchemasInEntities` = 0, `handWrittenEnvelopes` chỉ còn 2 ngoại lệ đã ghi trong baseline.
-- DTO là `createZodDto(schema)`. Swagger DTO riêng chỉ khi cần (multipart, envelope chưa có Zod) và phải khớp response thật — có test đọc OpenAPI sinh ra (`test/docs/wordtype-openapi.e2e-spec.ts`). Toàn bộ tài liệu OpenAPI bị chụp ở `test/docs/openapi-snapshot.e2e-spec.ts`; đổi API có chủ đích thì chạy với `UPDATE_OPENAPI=1` và nêu trong commit.
-- Swagger trên route (mẫu: wordtype): `@ApiOperation({ summary })` một câu; body tự sinh từ DTO Zod của `@Body()`; query/path dùng `@ApiQueryOf(XQueryDTO)` / `@ApiParamsOf(XParamsDTO)` (`common/decorators/api-zod-params.decorator`, vì nestjs-zod 4.3.1 không tự sinh); response thành công `@ApiOkResponse({ type: XResDTO })` (POST: `@ApiCreatedResponse`, chỉ message: `MessageResDTO`) bằng chính DTO Zod của serializer; lỗi `@ApiErrors(404, 409, 422)` (`common/decorators/api-errors.decorator`: schema lỗi chuẩn `statusCode/error/message`, 422 thêm `errors[]`, mô tả mặc định) và `@ApiErrors(401, 403)` một lần trên controller. Không viết class `*SwaggerDTO` trùng với schema Zod, không lặp `@ApiResponse` từng mã lỗi.
+- DTO là `createZodDto(schema)`. **Không dùng Swagger/OpenAPI** (gỡ 2026-12-09: không còn `@nestjs/swagger`, `@anatine/zod-openapi`, trang `/api-docs`, decorator `@Api…` hay class `*SwaggerDTO`). Hợp đồng HTTP chỉ nằm ở schema Zod trong `dto/`, được giữ bằng contract snapshot (`responseShape`) trong `test/contracts/`.
 - **Mọi route trả JSON có `@ZodSerializerDto` với schema của cả envelope**, không phải schema entity trần (lỗi cũ: `GET /wordtype/name-key/:nameKey` luôn 500).
   - Chi tiết/tạo/sửa: `resSchema(XSchema)` (`@/shared/utils/res-schema`), không viết tay `z.object({ statusCode, message, data })`.
   - List: `paginatedResSchema(ItemSchema)` (`@/shared/utils/pagination`).

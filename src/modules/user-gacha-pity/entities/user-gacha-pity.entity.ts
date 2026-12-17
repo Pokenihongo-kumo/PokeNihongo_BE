@@ -1,10 +1,5 @@
 import { GachaPityType } from '@/common/constants/gacha.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base UserGachaPity Schema
 export const UserGachaPitySchema = z.object({
@@ -22,8 +17,6 @@ export const UserGachaPitySchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetUserGachaPityDetailSchema = UserGachaPitySchema.nullable()
 
 // Type exports
 export type UserGachaPity = z.infer<typeof UserGachaPitySchema>

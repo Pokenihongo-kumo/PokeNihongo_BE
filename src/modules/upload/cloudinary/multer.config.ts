@@ -1,8 +1,10 @@
 import { memoryStorage } from 'multer'
+import { UploadFileTypeInvalidException } from '../dto/upload.error'
 // All configs keep the file in memory: UploadService stores it once, through
 // the FileStorage port. The two vocabulary configs used multer-storage-
 // cloudinary, which uploaded during parsing and left no buffer for the
 // service, so those routes always failed (and left an orphan file).
+// A rejected file is an HttpException, so Nest passes it through as a 422.
 
 // Multer config cho hình ảnh
 export const CloudinaryImageMulterConfig = {
@@ -11,7 +13,7 @@ export const CloudinaryImageMulterConfig = {
     if (file.mimetype.startsWith('image/')) {
       cb(null, true)
     } else {
-      cb(new Error('Chỉ chấp nhận file hình ảnh'), false)
+      cb(new UploadFileTypeInvalidException(), false)
     }
   },
   limits: {
@@ -26,7 +28,7 @@ export const CloudinaryAudioMulterConfig = {
     if (file.mimetype.startsWith('audio/')) {
       cb(null, true)
     } else {
-      cb(new Error('Chỉ chấp nhận file âm thanh'), false)
+      cb(new UploadFileTypeInvalidException(), false)
     }
   },
   limits: {
@@ -41,7 +43,7 @@ export const CloudinaryMultiMulterConfig = {
     if (file.mimetype.startsWith('image/') || file.mimetype.startsWith('audio/')) {
       cb(null, true)
     } else {
-      cb(new Error('Chỉ chấp nhận file hình ảnh hoặc âm thanh'), false)
+      cb(new UploadFileTypeInvalidException(), false)
     }
   },
   limits: {
@@ -58,7 +60,7 @@ export const CloudinaryImageUploadConfig = {
     if (file.mimetype.startsWith('image/')) {
       cb(null, true)
     } else {
-      cb(new Error('Chỉ chấp nhận file hình ảnh (JPEG, PNG, WEBP, GIF)'), false)
+      cb(new UploadFileTypeInvalidException(), false)
     }
   },
   limits: {
@@ -106,7 +108,7 @@ export const CloudinaryFlexibleUploadConfig = {
     if (allowedMimeTypes.includes(file.mimetype)) {
       cb(null, true)
     } else {
-      cb(new Error(`File type ${file.mimetype} không được hỗ trợ`), false)
+      cb(new UploadFileTypeInvalidException(), false)
     }
   },
   limits: {

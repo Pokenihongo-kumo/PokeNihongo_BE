@@ -1,9 +1,4 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base RoundQuestionsAnswerLog Schema
 export const RoundQuestionsAnswerLogSchema = z.object({
@@ -17,8 +12,6 @@ export const RoundQuestionsAnswerLogSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetRoundQuestionsAnswerLogDetailSchema = RoundQuestionsAnswerLogSchema
 
 // Type exports
 export type RoundQuestionsAnswerLog = z.infer<typeof RoundQuestionsAnswerLogSchema>

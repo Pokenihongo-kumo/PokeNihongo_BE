@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreatedSubscriptionBodyInputDTO,
@@ -33,7 +32,6 @@ import { SubscriptionService } from './subscription.service'
 
 @Controller('subscription')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class SubscriptionController {
   constructor(private readonly subscriptionService: SubscriptionService) {}
 

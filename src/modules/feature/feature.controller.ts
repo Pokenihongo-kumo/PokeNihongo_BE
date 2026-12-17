@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import {
   CreatedFeatureBodyInputDTO,
@@ -31,7 +30,6 @@ import { FeatureService } from './feature.service'
 
 @Controller('feature')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class FeatureController {
   constructor(private readonly FeatureService: FeatureService) {}
 

@@ -2,12 +2,7 @@ import {
   AchievementTierType,
   AchievementType
 } from '@/common/constants/achievement.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
-
 const conditionMetaSchema = z.union([z.object({ type: z.number().optional() }), z.null()])
 
 export const AchievementSchema = z.object({

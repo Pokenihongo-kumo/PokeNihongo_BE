@@ -1,14 +1,16 @@
 import { GEMINI_PRESETS, getPresetByKey } from '@/modules/gemini/config/gemini-presets'
-import { I18nService } from '@/i18n/i18n.service'
-import { LanguagesService } from '@/modules/languages/languages.service'
 import { PaginationQuery } from '@/shared/models/request.model'
-import { HttpStatus, Injectable } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { GeminiConfigType as PrismaGeminiConfigType } from '@prisma/client'
 import { NotFoundRecordException } from '@/shared/error'
 import { isNotFoundPrismaError, isUniqueConstraintPrismaError } from '@/shared/helpers'
-import { GeminiConfigAlreadyExistsException } from './dto/gemini-config.error'
+import {
+  GeminiConfigAlreadyExistsException,
+  GeminiServiceConfigAlreadyExistsException
+} from './dto/gemini-config.error'
 import {
   CreateGeminiConfigBody,
+  CreateServiceConfigBody,
   UpdateGeminiConfigBody
 } from './dto/gemini-config.zod-dto'
 import { GeminiConfigRepo, GeminiPresetRepo } from './gemini-config.repo'
@@ -17,19 +19,15 @@ import { GeminiConfigRepo, GeminiPresetRepo } from './gemini-config.repo'
 export class GeminiConfigService {
   constructor(
     private geminiConfigRepo: GeminiConfigRepo,
-    private readonly geminiPresetRepo: GeminiPresetRepo,
-    private readonly i18nService: I18nService,
-    private readonly languagesService: LanguagesService
+    private readonly geminiPresetRepo: GeminiPresetRepo
   ) {}
 
-  async list(pagination: PaginationQuery, lang: string = 'vi') {
-    await this.getLang(lang)
+  async list(pagination: PaginationQuery) {
     const data = await this.geminiConfigRepo.list(pagination)
     return data
   }
 
-  async findById(id: number, lang: string = 'vi') {
-    await this.getLang(lang)
+  async findById(id: number) {
     const geminiConfig = await this.geminiConfigRepo.findById(id)
     if (!geminiConfig) {
       throw new NotFoundRecordException()
@@ -39,18 +37,14 @@ export class GeminiConfigService {
 
   // removed legacy findByConfigType; use service-config mapping APIs instead
 
-  async create(
-    {
-      data,
-      createdById
-    }: {
-      data: CreateGeminiConfigBody
-      createdById: number
-    },
-    lang: string = 'vi'
-  ) {
+  async create({
+    data,
+    createdById
+  }: {
+    data: CreateGeminiConfigBody
+    createdById: number
+  }) {
     try {
-      await this.getLang(lang)
       if (
         data.geminiConfigModelId &&
         !(await this.geminiConfigRepo.existsConfigModel(data.geminiConfigModelId))
@@ -70,20 +64,16 @@ export class GeminiConfigService {
     }
   }
 
-  async update(
-    {
-      id,
-      data,
-      updatedById
-    }: {
-      id: number
-      data: UpdateGeminiConfigBody
-      updatedById: number
-    },
-    lang: string = 'vi'
-  ) {
+  async update({
+    id,
+    data,
+    updatedById
+  }: {
+    id: number
+    data: UpdateGeminiConfigBody
+    updatedById: number
+  }) {
     try {
-      await this.getLang(lang)
       if (
         data.geminiConfigModelId &&
         !(await this.geminiConfigRepo.existsConfigModel(data.geminiConfigModelId))
@@ -107,12 +97,8 @@ export class GeminiConfigService {
     }
   }
 
-  async delete(
-    { id, deletedById }: { id: number; deletedById: number },
-    lang: string = 'vi'
-  ) {
+  async delete({ id, deletedById }: { id: number; deletedById: number }) {
     try {
-      await this.getLang(lang)
       await this.geminiConfigRepo.delete({
         id,
         deletedById
@@ -126,73 +112,32 @@ export class GeminiConfigService {
     }
   }
 
-  async getLang(lang: string) {
-    const langId = await this.languagesService.getIdByCode(lang)
-    if (!langId) {
-      throw new NotFoundRecordException()
-    }
-    return langId
-  }
-
   // removed legacy seedDefaultConfigs; configs are created explicitly with geminiConfigModelId
 
-  async listModels(lang: string = 'vi') {
-    await this.getLang(lang)
+  async listModels() {
     const data = await this.geminiConfigRepo.listModels()
     return data
   }
 
-  async seedDefaultModels(lang: string = 'vi') {
-    await this.getLang(lang)
+  async seedDefaultModels() {
     const data = await this.geminiConfigRepo.seedDefaultModels()
     return data
   }
 
-  async listDistinctModelNames(fromActiveOnly: boolean = true, lang: string = 'vi') {
-    await this.getLang(lang)
-    const data =
-      await this.geminiConfigRepo.listDistinctModelNamesFromConfigs(fromActiveOnly)
-    return {
-      statusCode: HttpStatus.OK,
-      data,
-      message: this.i18nService.translate('GET_SUCCESS', lang)
-    }
-  }
-
-  async listAllModelNames(lang: string = 'vi') {
-    await this.getLang(lang)
-    const models = await this.geminiConfigRepo.listModels()
-    const names = (models || [])
-      .map((m: any) => m.key)
-      .filter(Boolean)
-      .sort((a: string, b: string) => a.localeCompare(b))
-    return {
-      statusCode: HttpStatus.OK,
-      data: names,
-      message: this.i18nService.translate('GET_SUCCESS', lang)
-    }
-  }
-
   // GeminiConfigModel CRUD
-  async listConfigModels(pagination: PaginationQuery, lang: string = 'vi') {
-    await this.getLang(lang)
+  async listConfigModels(pagination: PaginationQuery) {
     const data = await this.geminiConfigRepo.listConfigModels(pagination)
     return data
   }
 
-  async findConfigModelById(id: number, lang: string = 'vi') {
-    await this.getLang(lang)
+  async findConfigModelById(id: number) {
     const item = await this.geminiConfigRepo.findConfigModelById(id)
     if (!item) throw new NotFoundRecordException()
     return item
   }
 
-  async createConfigModel(
-    { data, createdById }: { data: any; createdById: number },
-    lang: string = 'vi'
-  ) {
+  async createConfigModel({ data, createdById }: { data: any; createdById: number }) {
     try {
-      await this.getLang(lang)
       const created = await this.geminiConfigRepo.createConfigModel({ data, createdById })
       return created
     } catch (error) {
@@ -203,12 +148,16 @@ export class GeminiConfigService {
     }
   }
 
-  async updateConfigModel(
-    { id, data, updatedById }: { id: number; data: any; updatedById: number },
-    lang: string = 'vi'
-  ) {
+  async updateConfigModel({
+    id,
+    data,
+    updatedById
+  }: {
+    id: number
+    data: any
+    updatedById: number
+  }) {
     try {
-      await this.getLang(lang)
       const updated = await this.geminiConfigRepo.updateConfigModel({
         id,
         data,
@@ -223,12 +172,16 @@ export class GeminiConfigService {
     }
   }
 
-  async updateConfigModelPolicy(
-    { id, policy, updatedById }: { id: number; policy: any; updatedById: number },
-    lang: string = 'vi'
-  ) {
+  async updateConfigModelPolicy({
+    id,
+    policy,
+    updatedById
+  }: {
+    id: number
+    policy: any
+    updatedById: number
+  }) {
     try {
-      await this.getLang(lang)
       // Fetch existing for merge
       const current = await this.geminiConfigRepo.findConfigModelById(id)
       if (!current) throw new NotFoundRecordException()
@@ -250,12 +203,8 @@ export class GeminiConfigService {
     }
   }
 
-  async deleteConfigModel(
-    { id, deletedById }: { id: number; deletedById: number },
-    lang: string = 'vi'
-  ) {
+  async deleteConfigModel({ id, deletedById }: { id: number; deletedById: number }) {
     try {
-      await this.getLang(lang)
       await this.geminiConfigRepo.deleteConfigModel({ id, deletedById })
       return null
     } catch (error) {
@@ -265,20 +214,12 @@ export class GeminiConfigService {
   }
 
   // GeminiServiceConfig mapping APIs
-  async createServiceConfig(data: {
-    serviceType: PrismaGeminiConfigType
-    geminiConfigId: number
-    isDefault?: boolean
-    isActive?: boolean
-  }) {
+  async createServiceConfig(data: CreateServiceConfigBody) {
     try {
       return await this.geminiConfigRepo.createServiceConfig(data)
     } catch (error) {
       if (isUniqueConstraintPrismaError(error)) {
-        // Friendly message when mapping already exists
-        throw new (require('@nestjs/common').BadRequestException)(
-          'Mapping serviceType + geminiConfigId đã tồn tại'
-        )
+        throw new GeminiServiceConfigAlreadyExistsException()
       }
       throw error
     }
@@ -288,33 +229,45 @@ export class GeminiConfigService {
     return this.geminiConfigRepo.listServiceConfigs(serviceType as any)
   }
 
+  // A missing mapping was a 200 with data null
   async setDefaultServiceConfig(id: number) {
-    return this.geminiConfigRepo.setDefaultServiceConfig(id)
+    const updated = await this.geminiConfigRepo.setDefaultServiceConfig(id)
+    if (!updated) throw new NotFoundRecordException()
+    return updated
   }
 
   async updateServiceConfig(id: number, geminiConfigId: number) {
     try {
-      const updated = await this.geminiConfigRepo.updateServiceConfig(id, geminiConfigId)
-      return updated
+      return await this.geminiConfigRepo.updateServiceConfig(id, geminiConfigId)
     } catch (error) {
       if (isNotFoundPrismaError(error)) {
         throw new NotFoundRecordException()
       }
       if (isUniqueConstraintPrismaError(error)) {
-        throw new (require('@nestjs/common').BadRequestException)(
-          'Mapping serviceType + geminiConfigId đã tồn tại'
-        )
+        throw new GeminiServiceConfigAlreadyExistsException()
       }
       throw error
     }
   }
 
+  // toggle/delete of a missing mapping were a 500
   async toggleServiceConfig(id: number, isActive: boolean) {
-    return this.geminiConfigRepo.toggleServiceConfig(id, isActive)
+    try {
+      return await this.geminiConfigRepo.toggleServiceConfig(id, isActive)
+    } catch (error) {
+      if (isNotFoundPrismaError(error)) throw new NotFoundRecordException()
+      throw error
+    }
   }
 
   async deleteServiceConfig(id: number) {
-    return this.geminiConfigRepo.deleteServiceConfig(id)
+    try {
+      await this.geminiConfigRepo.deleteServiceConfig(id)
+      return null
+    } catch (error) {
+      if (isNotFoundPrismaError(error)) throw new NotFoundRecordException()
+      throw error
+    }
   }
 
   async getDefaultConfigForService(serviceType: PrismaGeminiConfigType) {
@@ -322,15 +275,15 @@ export class GeminiConfigService {
   }
 
   // Apply a preset to a GeminiConfigModel (by id)
-  async applyPresetToConfigModel(
-    {
-      id,
-      presetKey,
-      updatedById
-    }: { id: number; presetKey: string; updatedById: number },
-    lang: string = 'vi'
-  ) {
-    await this.getLang(lang)
+  async applyPresetToConfigModel({
+    id,
+    presetKey,
+    updatedById
+  }: {
+    id: number
+    presetKey: string
+    updatedById: number
+  }) {
     const preset = getPresetByKey(presetKey)
     if (!preset) {
       throw new NotFoundRecordException()
@@ -353,14 +306,12 @@ export class GeminiConfigService {
     return { updated, preset: upserted }
   }
 
-  async listPresets(lang: string = 'vi') {
-    await this.getLang(lang)
+  async listPresets() {
     const data = await this.geminiPresetRepo.listPresets()
     return data
   }
 
-  async seedDefaultPresets(lang: string = 'vi') {
-    await this.getLang(lang)
+  async seedDefaultPresets() {
     for (const p of GEMINI_PRESETS) {
       await this.geminiPresetRepo.upsertByKey({
         key: p.key,

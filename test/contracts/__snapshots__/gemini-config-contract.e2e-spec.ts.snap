@@ -1,0 +1,1140 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Gemini config contract (e2e) errors 1`] = `
+{
+  "configModelBadBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid data provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "configModelBadId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "configModelDuplicate": {
+    "en": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "extraParams": "null",
+          "geminiModelId": "number",
+          "id": "number",
+          "isEnabled": "boolean",
+          "jsonMode": "boolean",
+          "maxTokens": "null",
+          "name": "string",
+          "presetId": "null",
+          "safetySettings": "null",
+          "systemInstruction": "null",
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Record created successfully",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "extraParams": "null",
+          "geminiModelId": "number",
+          "id": "number",
+          "isEnabled": "boolean",
+          "jsonMode": "boolean",
+          "maxTokens": "null",
+          "name": "string",
+          "presetId": "null",
+          "safetySettings": "null",
+          "systemInstruction": "null",
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Tạo bản ghi thành công",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+  },
+  "configModelNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "deleteConfigModelNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "deletePromptNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "deleteServiceConfigNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "policyNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "presetModelNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "presetUnknown": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "promptBadBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "This field is required",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Trường này là bắt buộc",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "promptBadId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "promptNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "promptUnknownModel": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "serviceConfigBadBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid data provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "serviceConfigDuplicate": {
+    "en": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Record already exists",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+    "vi": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Bản ghi đã tồn tại",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+  },
+  "setDefaultNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "toggleNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "updateConfigModelNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "updatePromptNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "updateServiceConfigNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+}
+`;
+
+exports[`Gemini config contract (e2e) one flow over every route 1`] = `
+{
+  "adminSchema": {
+    "body": {
+      "data": [
+        "string",
+      ],
+      "message": "Lấy danh sách bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "adminSchemaFields": {
+    "body": {
+      "data": {
+        "Vocabulary": [
+          "string",
+        ],
+      },
+      "message": "Lấy chi tiết bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "createConfigModel": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "extraParams": {
+          "responseMimeType": "string",
+        },
+        "geminiModelId": "number",
+        "id": "number",
+        "isEnabled": "boolean",
+        "jsonMode": "boolean",
+        "maxTokens": "number",
+        "name": "string",
+        "presetId": "null",
+        "safetySettings": {
+          "HARASSMENT": "string",
+        },
+        "systemInstruction": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo bản ghi thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "createPrompt": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "geminiConfigModelId": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "prompt": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo bản ghi thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "createServiceConfig": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "geminiConfigId": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "isDefault": "boolean",
+        "serviceType": "string",
+        "updatedAt": "string",
+      },
+      "message": "Tạo bản ghi thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "deleteConfigModel": {
+    "body": {
+      "data": "null",
+      "message": "Xóa bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deletePrompt": {
+    "body": {
+      "data": "null",
+      "message": "Xóa bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteServiceConfig": {
+    "body": {
+      "data": "null",
+      "message": "Xóa bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "getConfigModel": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "extraParams": {
+          "responseMimeType": "string",
+        },
+        "geminiModel": {
+          "createdAt": "string",
+          "description": "null",
+          "displayName": "string",
+          "id": "number",
+          "isEnabled": "boolean",
+          "key": "string",
+          "provider": "string",
+          "updatedAt": "string",
+        },
+        "geminiModelId": "number",
+        "id": "number",
+        "isEnabled": "boolean",
+        "jsonMode": "boolean",
+        "maxTokens": "number",
+        "name": "string",
+        "preset": "null",
+        "presetId": "null",
+        "safetySettings": {
+          "HARASSMENT": "string",
+        },
+        "systemInstruction": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Record retrieved successfully",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "getPrompt": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "geminiConfigModelId": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "prompt": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Record retrieved successfully",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "listConfigModels": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "createdAt": "string",
+            "createdById": "number",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "extraParams": {
+              "responseMimeType": "string",
+            },
+            "geminiModel": {
+              "createdAt": "string",
+              "description": "null",
+              "displayName": "string",
+              "id": "number",
+              "isEnabled": "boolean",
+              "key": "string",
+              "provider": "string",
+              "updatedAt": "string",
+            },
+            "geminiModelId": "number",
+            "id": "number",
+            "isEnabled": "boolean",
+            "jsonMode": "boolean",
+            "maxTokens": "number",
+            "name": "string",
+            "preset": "null",
+            "presetId": "null",
+            "safetySettings": {
+              "HARASSMENT": "string",
+            },
+            "systemInstruction": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+        ],
+      },
+      "message": "Lấy danh sách bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "listModels": {
+    "body": {
+      "data": [
+        {
+          "createdAt": "string",
+          "description": "null",
+          "displayName": "string",
+          "id": "number",
+          "isEnabled": "boolean",
+          "key": "string",
+          "provider": "string",
+          "updatedAt": "string",
+        },
+      ],
+      "message": "Record list retrieved successfully",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "listPresets": {
+    "body": {
+      "data": [
+        {
+          "createdAt": "string",
+          "description": "string",
+          "id": "number",
+          "isEnabled": "boolean",
+          "key": "string",
+          "name": "string",
+          "temperature": "number",
+          "topK": "null",
+          "topP": "number",
+          "updatedAt": "string",
+        },
+      ],
+      "message": "Lấy danh sách bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "listPrompts": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "createdAt": "string",
+            "createdById": "number",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "geminiConfigModelId": "number",
+            "id": "number",
+            "isActive": "boolean",
+            "prompt": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+        ],
+      },
+      "message": "Lấy danh sách bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "listServiceConfigs": {
+    "body": {
+      "data": [
+        {
+          "createdAt": "string",
+          "geminiConfig": {
+            "createdAt": "string",
+            "createdById": "number",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "geminiConfigModel": {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "extraParams": {
+                "policy": {
+                  "entities": [
+                    {
+                      "entity": "string",
+                      "fields": [
+                        "string",
+                      ],
+                      "scope": "string",
+                    },
+                  ],
+                  "maskingRules": {},
+                  "purpose": "string",
+                },
+                "responseMimeType": "string",
+              },
+              "geminiModel": {
+                "createdAt": "string",
+                "description": "null",
+                "displayName": "string",
+                "id": "number",
+                "isEnabled": "boolean",
+                "key": "string",
+                "provider": "string",
+                "updatedAt": "string",
+              },
+              "geminiModelId": "number",
+              "id": "number",
+              "isEnabled": "boolean",
+              "jsonMode": "boolean",
+              "maxTokens": "number",
+              "name": "string",
+              "presetId": "number",
+              "safetySettings": {
+                "HARASSMENT": "string",
+              },
+              "systemInstruction": "string",
+              "updatedAt": "string",
+              "updatedById": "number",
+            },
+            "geminiConfigModelId": "number",
+            "id": "number",
+            "isActive": "boolean",
+            "prompt": "string",
+            "updatedAt": "string",
+            "updatedById": "number",
+          },
+          "geminiConfigId": "number",
+          "id": "number",
+          "isActive": "boolean",
+          "isDefault": "boolean",
+          "serviceType": "string",
+          "updatedAt": "string",
+        },
+      ],
+      "message": "Lấy danh sách bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "policy": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "extraParams": {
+          "policy": {
+            "entities": [
+              {
+                "entity": "string",
+                "fields": [
+                  "string",
+                ],
+                "scope": "string",
+              },
+            ],
+            "maskingRules": {},
+            "purpose": "string",
+          },
+          "responseMimeType": "string",
+        },
+        "geminiModelId": "number",
+        "id": "number",
+        "isEnabled": "boolean",
+        "jsonMode": "boolean",
+        "maxTokens": "number",
+        "name": "string",
+        "presetId": "null",
+        "safetySettings": {
+          "HARASSMENT": "string",
+        },
+        "systemInstruction": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+      },
+      "message": "Cập nhật bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "preset": {
+    "body": {
+      "data": {
+        "preset": {
+          "createdAt": "string",
+          "description": "string",
+          "id": "number",
+          "isEnabled": "boolean",
+          "key": "string",
+          "name": "string",
+          "temperature": "number",
+          "topK": "null",
+          "topP": "number",
+          "updatedAt": "string",
+        },
+        "updated": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "extraParams": {
+            "policy": {
+              "entities": [
+                {
+                  "entity": "string",
+                  "fields": [
+                    "string",
+                  ],
+                  "scope": "string",
+                },
+              ],
+              "maskingRules": {},
+              "purpose": "string",
+            },
+            "responseMimeType": "string",
+          },
+          "geminiModelId": "number",
+          "id": "number",
+          "isEnabled": "boolean",
+          "jsonMode": "boolean",
+          "maxTokens": "number",
+          "name": "string",
+          "presetId": "number",
+          "safetySettings": {
+            "HARASSMENT": "string",
+          },
+          "systemInstruction": "string",
+          "updatedAt": "string",
+          "updatedById": "number",
+        },
+      },
+      "message": "Cập nhật bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "seedModels": {
+    "body": {
+      "data": {
+        "models": [
+          {
+            "createdAt": "string",
+            "description": "null",
+            "displayName": "string",
+            "id": "number",
+            "isEnabled": "boolean",
+            "key": "string",
+            "provider": "string",
+            "updatedAt": "string",
+          },
+        ],
+        "total": "number",
+      },
+      "message": "Cập nhật bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "seedPresets": {
+    "body": {
+      "data": [
+        {
+          "createdAt": "string",
+          "description": "string",
+          "id": "number",
+          "isEnabled": "boolean",
+          "key": "string",
+          "name": "string",
+          "temperature": "number",
+          "topK": "null",
+          "topP": "number",
+          "updatedAt": "string",
+        },
+      ],
+      "message": "Cập nhật bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "setDefault": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "geminiConfigId": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "isDefault": "boolean",
+        "serviceType": "string",
+        "updatedAt": "string",
+      },
+      "message": "Record updated successfully",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "toggle": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "geminiConfigId": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "isDefault": "boolean",
+        "serviceType": "string",
+        "updatedAt": "string",
+      },
+      "message": "Cập nhật bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "updateConfigModel": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "extraParams": {
+          "responseMimeType": "string",
+        },
+        "geminiModelId": "number",
+        "id": "number",
+        "isEnabled": "boolean",
+        "jsonMode": "boolean",
+        "maxTokens": "number",
+        "name": "string",
+        "presetId": "null",
+        "safetySettings": {
+          "HARASSMENT": "string",
+        },
+        "systemInstruction": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+      },
+      "message": "Cập nhật bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "updatePrompt": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "geminiConfigModelId": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "prompt": "string",
+        "updatedAt": "string",
+        "updatedById": "number",
+      },
+      "message": "Cập nhật bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "updateServiceConfig": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "geminiConfig": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "geminiConfigModel": {
+            "createdAt": "string",
+            "createdById": "number",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "extraParams": {
+              "policy": {
+                "entities": [
+                  {
+                    "entity": "string",
+                    "fields": [
+                      "string",
+                    ],
+                    "scope": "string",
+                  },
+                ],
+                "maskingRules": {},
+                "purpose": "string",
+              },
+              "responseMimeType": "string",
+            },
+            "geminiModel": {
+              "createdAt": "string",
+              "description": "null",
+              "displayName": "string",
+              "id": "number",
+              "isEnabled": "boolean",
+              "key": "string",
+              "provider": "string",
+              "updatedAt": "string",
+            },
+            "geminiModelId": "number",
+            "id": "number",
+            "isEnabled": "boolean",
+            "jsonMode": "boolean",
+            "maxTokens": "number",
+            "name": "string",
+            "presetId": "number",
+            "safetySettings": {
+              "HARASSMENT": "string",
+            },
+            "systemInstruction": "string",
+            "updatedAt": "string",
+            "updatedById": "number",
+          },
+          "geminiConfigModelId": "number",
+          "id": "number",
+          "isActive": "boolean",
+          "prompt": "string",
+          "updatedAt": "string",
+          "updatedById": "number",
+        },
+        "geminiConfigId": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "isDefault": "boolean",
+        "serviceType": "string",
+        "updatedAt": "string",
+      },
+      "message": "Cập nhật bản ghi thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;

@@ -1,10 +1,5 @@
 import { PokemonSchema } from '@/modules/pokemon/entities/pokemon.entity'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base ShopItem Schema
 export const ShopItemSchema = z.object({
@@ -24,7 +19,7 @@ export const ShopItemSchema = z.object({
   updatedAt: z.date()
 })
 
-export const GetShopItemDetailSchema = ShopItemSchema.extend({
+export const ShopItemWithRelationsSchema = ShopItemSchema.extend({
   // Use lazy to break circular dependency with ShopBannerSchema
   shopBanner: z
     .lazy(() => require('../../shop-banner/entities/shop-banner.entity').ShopBannerSchema)

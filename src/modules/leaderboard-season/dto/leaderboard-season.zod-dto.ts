@@ -6,10 +6,7 @@ import { TranslationInputSchema } from '@/shared/models/translation-input.model'
 import { resSchema } from '@/shared/utils/res-schema'
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
-import {
-  GetLeaderboardWithRewardSeasonDetailSchema,
-  LeaderboardSeasonSchema
-} from '../entities/leaderboard-season.entity'
+import { LeaderboardSeasonSchema } from '../entities/leaderboard-season.entity'
 
 export const CreateLeaderboardSeasonBodyInputSchema = LeaderboardSeasonSchema.pick({
   startDate: true,
@@ -94,8 +91,38 @@ export class GetLeaderboardSeasonParamsDTO extends createZodDto(
   GetLeaderboardSeasonParamsSchema
 ) {}
 
+// A season with its translated name and its rank rewards
+export const LeaderboardSeasonWithRewardsSchema = LeaderboardSeasonSchema.pick({
+  id: true,
+  startDate: true,
+  endDate: true,
+  status: true
+}).extend({
+  nameTranslation: z.string().nullable().optional(),
+  nameTranslations: TranslationInputSchema.nullable().optional(),
+  seasonRankRewards: z.array(
+    SeasonRankRewardSchema.pick({ id: true, rankName: true, order: true })
+      .extend({
+        rewards: z.array(
+          RewardSchema.pick({
+            id: true,
+            rewardType: true,
+            rewardItem: true,
+            rewardTarget: true
+          })
+            .extend({
+              nameTranslation: z.string().nullable().optional(),
+              nameTranslations: TranslationInputSchema.optional().nullable()
+            })
+            .nullable()
+        )
+      })
+      .nullable()
+  )
+})
+
 export const GetLeaderboardWithRewardSeasonDetailResSchema = resSchema(
-  GetLeaderboardWithRewardSeasonDetailSchema
+  LeaderboardSeasonWithRewardsSchema
 )
 
 export type GetLeaderboardWithRewardSeasonDetailRes = z.infer<

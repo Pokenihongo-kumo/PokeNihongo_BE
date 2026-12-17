@@ -1,10 +1,5 @@
 import { GachaStarType } from '@/common/constants/gacha.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base GachaItemRate Schema
 export const GachaItemRateSchema = z.object({
@@ -24,8 +19,6 @@ export const GachaItemRateSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetGachaItemRateDetailSchema = GachaItemRateSchema
 
 // Type exports
 export type GachaItemRate = z.infer<typeof GachaItemRateSchema>

@@ -4,7 +4,7 @@ import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
 import {
-  GetSubscriptionPlanDetailSchema,
+  SubscriptionPlanWithRelationsSchema,
   SubscriptionPlanSchema
 } from '../entities/subscription-plan.entity'
 
@@ -80,7 +80,7 @@ export class GetDiscountBySubPlanResDTO extends createZodDto(
 ) {}
 
 export const GetSubscriptionPlanDetailResSchema = resSchema(
-  GetSubscriptionPlanDetailSchema
+  SubscriptionPlanWithRelationsSchema
 )
 
 export type GetSubscriptionPlanDetailRes = z.infer<

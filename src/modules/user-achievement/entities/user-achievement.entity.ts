@@ -1,10 +1,5 @@
 import { UserAchievementStatus } from '@/common/constants/achievement.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base UserAchievement Schema
 export const UserAchievementSchema = z.object({
@@ -23,8 +18,6 @@ export const UserAchievementSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetUserAchievementDetailSchema = UserAchievementSchema
 
 // Type exports
 export type UserAchievement = z.infer<typeof UserAchievementSchema>

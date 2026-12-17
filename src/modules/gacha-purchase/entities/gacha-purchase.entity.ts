@@ -1,9 +1,4 @@
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base GachaPurchase Schema
 export const GachaPurchaseSchema = z.object({
@@ -20,8 +15,6 @@ export const GachaPurchaseSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetGachaPurchaseDetailSchema = GachaPurchaseSchema.extend({})
 
 // Type exports
 export type GachaPurchase = z.infer<typeof GachaPurchaseSchema>

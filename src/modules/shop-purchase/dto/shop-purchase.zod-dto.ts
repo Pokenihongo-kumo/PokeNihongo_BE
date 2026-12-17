@@ -4,7 +4,7 @@ import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
 import {
-  GetShopPurchaseDetailSchema,
+  ShopPurchaseWithRelationsSchema,
   ShopPurchaseSchema
 } from '../entities/shop-purchase.entity'
 
@@ -58,7 +58,7 @@ export type GetShopPurchaseParams = z.infer<typeof GetShopPurchaseParamsSchema>
 export class GetShopPurchaseParamsDTO extends createZodDto(GetShopPurchaseParamsSchema) {}
 
 export const GetShopPurchaseListResSchema = resSchema(
-  z.array(GetShopPurchaseDetailSchema)
+  z.array(ShopPurchaseWithRelationsSchema)
 )
 
 export type GetShopPurchaseListRes = z.infer<typeof GetShopPurchaseListResSchema>
@@ -67,7 +67,7 @@ export class GetShopPurchaseListResDTO extends createZodDto(
   GetShopPurchaseListResSchema
 ) {}
 
-export const GetShopPurchaseDetailResSchema = resSchema(GetShopPurchaseDetailSchema)
+export const GetShopPurchaseDetailResSchema = resSchema(ShopPurchaseWithRelationsSchema)
 
 export type GetShopPurchaseDetailRes = z.infer<typeof GetShopPurchaseDetailResSchema>
 

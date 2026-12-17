@@ -1,10 +1,5 @@
 import { InvoiceStatus } from '@/common/constants/invoice.constant'
-import { extendZodWithOpenApi } from '@anatine/zod-openapi'
-import { patchNestJsSwagger } from 'nestjs-zod'
 import { z } from 'zod'
-
-extendZodWithOpenApi(z)
-patchNestJsSwagger()
 
 // Base Invoice Schema
 export const InvoiceSchema = z.object({
@@ -22,8 +17,6 @@ export const InvoiceSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date()
 })
-
-export const GetInvoiceDetailSchema = InvoiceSchema
 
 // Type exports
 export type Invoice = z.infer<typeof InvoiceSchema>

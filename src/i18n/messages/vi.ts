@@ -1140,6 +1140,7 @@ export const viMessages = {
     LESSON_PREREQUISITE_NOT_MET:
       'Bạn cần bắt đầu bài {previousLessonId} trước khi vào bài {lessonId}.',
     NOT_IN_PROGRESS: 'Chỉ có thể bỏ dở bài tập đang trong trạng thái IN_PROGRESS',
+    ALREADY_SUBMITTED: 'Chỉ có thể nộp bài tập đang làm',
     EXERCISE_HAS_NO_TEST_SET: 'Bài tập chưa có bộ đề',
     INVALID_DATA: 'Dữ liệu lần thử bài tập không hợp lệ',
     INVALID_ID: 'ID lần thử bài tập không hợp lệ',
@@ -1520,5 +1521,35 @@ export const viMessages = {
     SAMPLE_TEXT_INVALID: 'Câu mẫu phải có từ 1 đến 200 ký tự',
     NO_SPEECH_RESULTS: 'Không nhận dạng được giọng nói trong file âm thanh',
     PROVIDER_FAILED: 'Dịch vụ giọng nói đang gặp lỗi, vui lòng thử lại'
+  },
+  upload: {
+    UPLOAD_SUCCESS: 'Upload file thành công',
+    FILES_UPLOAD_SUCCESS: 'Upload các file thành công',
+    UPLOAD_URL_SUCCESS: 'Tạo upload URL thành công',
+    FILE_REQUIRED: 'Vui lòng chọn file để upload',
+    FILE_TYPE_INVALID: 'Loại file không được hỗ trợ hoặc không khớp với loại đã chọn',
+    FILE_TOO_LARGE: 'File vượt quá dung lượng cho phép',
+    FOLDER_NAME_REQUIRED: 'Vui lòng cung cấp tên folder',
+    FOLDER_NAME_INVALID: 'Tên folder chỉ gồm chữ, số, dấu - và _, tối đa 50 ký tự',
+    FILE_NAME_INVALID: 'Tên file phải có từ 1 đến 255 ký tự',
+    MIME_TYPE_INVALID: 'MIME type không hợp lệ',
+    FILE_SIZE_INVALID: 'Kích thước file phải từ 1 byte đến 100MB',
+    TYPE_INVALID: 'Type phải là một trong: image, audio, video, document',
+    STORAGE_FAILED: 'Lưu file thất bại, vui lòng thử lại',
+    PRESIGN_UNAVAILABLE: 'Máy chủ này chưa hỗ trợ upload trực tiếp'
+  },
+  gemini: {
+    RECOMMENDATIONS_SUCCESS: 'Lấy gợi ý cá nhân hóa thành công',
+    PRONUNCIATION_SUCCESS: 'Đánh giá phát âm thành công',
+    LIMIT_INVALID: 'Limit phải là số nguyên từ 1 đến 50',
+    STATUS_INVALID: 'Trạng thái không hợp lệ',
+    REFERENCE_TEXT_INVALID: 'Câu mẫu phải có từ 1 đến 500 ký tự',
+    RECOMMENDATION_NOT_FOUND: 'Không tìm thấy gợi ý',
+    RECOMMENDATIONS_NOT_CONFIGURED: 'Tính năng gợi ý chưa được cấu hình',
+    RECOMMENDATIONS_FAILED: 'Không thể tạo gợi ý lúc này, vui lòng thử lại',
+    PREMIUM_REQUIRED: 'Bạn cần nâng cấp gói để sử dụng tính năng này',
+    AUDIO_REQUIRED: 'Vui lòng gửi file audio',
+    AUDIO_INVALID: 'File audio không hợp lệ',
+    PRONUNCIATION_FAILED: 'Không thể đánh giá phát âm lúc này, vui lòng thử lại'
   }
 }

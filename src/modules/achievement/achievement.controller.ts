@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { AchievementService } from './achievement.service'
 import {
@@ -31,7 +30,6 @@ import {
 
 @Controller('achievement')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class AchievementController {
   constructor(private readonly achievementService: AchievementService) {}
 

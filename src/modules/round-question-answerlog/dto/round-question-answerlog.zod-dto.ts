@@ -3,10 +3,7 @@ import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import {
-  GetRoundQuestionsAnswerLogDetailSchema,
-  RoundQuestionsAnswerLogSchema
-} from '../entities/round-question-answerlog.entity'
+import { RoundQuestionsAnswerLogSchema } from '../entities/round-question-answerlog.entity'
 
 // Create Schema
 
@@ -82,7 +79,7 @@ export class GetRoundQuestionsAnswerLogParamsDTO extends createZodDto(
 ) {}
 
 export const GetRoundQuestionsAnswerLogDetailResSchema = resSchema(
-  GetRoundQuestionsAnswerLogDetailSchema
+  RoundQuestionsAnswerLogSchema
 )
 
 export type GetRoundQuestionsAnswerLogDetailRes = z.infer<

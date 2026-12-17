@@ -18,7 +18,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { DailyRequestService } from './daily-request.service'
 import {
@@ -33,7 +32,6 @@ import {
 
 @Controller('daily-request')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class DailyRequestController {
   constructor(private readonly dailyRequestService: DailyRequestService) {}
 

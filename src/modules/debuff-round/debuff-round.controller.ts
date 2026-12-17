@@ -17,7 +17,6 @@ import {
   Query,
   UseGuards
 } from '@nestjs/common'
-import { ApiBearerAuth } from '@nestjs/swagger'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { DebuffRoundService } from './debuff-round.service'
 import {
@@ -31,7 +30,6 @@ import {
 
 @Controller('debuff-round')
 @UseGuards(AuthenticationGuard)
-@ApiBearerAuth()
 export class DebuffRoundController {
   constructor(private readonly debuffRoundService: DebuffRoundService) {}
 
