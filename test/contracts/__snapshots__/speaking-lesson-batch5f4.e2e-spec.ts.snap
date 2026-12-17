@@ -1,0 +1,591 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Speaking and lesson content batch 5f-4 contract (e2e) lesson-contents: add, list, full lesson, order, delete, errors 1`] = `
+{
+  "add": {
+    "body": {
+      "data": [
+        {
+          "contentId": "number",
+          "contentOrder": "number",
+          "contentType": "string",
+          "createdAt": "string",
+          "id": "number",
+          "lesson": {
+            "id": "number",
+            "slug": "string",
+            "titleKey": "string",
+          },
+          "lessonId": "number",
+          "updatedAt": "string",
+        },
+      ],
+      "message": "Tạo nội dung bài học thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "addAgain": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "VOCABULARY đã tồn tại trong lesson # là [#, #]",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "VOCABULARY đã tồn tại trong lesson # là [#, #]",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "addInvalid": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi tạo nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi tạo nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "deleteBulk": {
+    "body": {
+      "data": {
+        "deletedCount": "number",
+        "deletedIds": [
+          "number",
+        ],
+      },
+      "message": "Xóa nhiều nội dung bài học thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteBulkInvalid": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi xóa nhiều nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi xóa nhiều nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "deleteOne": {
+    "body": {
+      "data": "string",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteOneAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Nội dung bài học không tồn tại",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Nội dung bài học không tồn tại",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "full": {
+    "en": {
+      "body": {
+        "data": {
+          "checkLastTest": "boolean",
+          "testId": "null",
+          "voca": [
+            {
+              "audioUrl": "null",
+              "contentOrder": "number",
+              "id": "number",
+              "imageUrl": "null",
+              "lessonContentId": "number",
+              "meanings": [],
+              "reading": "string",
+              "wordJp": "string",
+            },
+          ],
+        },
+        "message": "Lấy toàn bộ nội dung bài học thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "checkLastTest": "boolean",
+          "testId": "null",
+          "voca": [
+            {
+              "audioUrl": "null",
+              "contentOrder": "number",
+              "id": "number",
+              "imageUrl": "null",
+              "lessonContentId": "number",
+              "meanings": [],
+              "reading": "string",
+              "wordJp": "string",
+            },
+          ],
+        },
+        "message": "Lấy toàn bộ nội dung bài học thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "fullInvalidId": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi lấy nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi lấy nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "fullNotFound": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi lấy nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi lấy nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "list": {
+    "body": {
+      "data": [
+        {
+          "contentId": "number",
+          "contentOrder": "number",
+          "contentType": "string",
+          "createdAt": "string",
+          "id": "number",
+          "lesson": {
+            "id": "number",
+            "slug": "string",
+            "titleKey": "string",
+          },
+          "lessonId": "number",
+          "updatedAt": "string",
+        },
+      ],
+      "limit": "number",
+      "message": "Lấy danh sách nội dung bài học thành công",
+      "page": "number",
+      "total": "number",
+      "totalPages": "number",
+    },
+    "httpStatus": 200,
+  },
+  "listBadQuery": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'VOCABULARY' | 'GRAMMAR' | 'KANJI', received 'NOPE'",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid enum value. Expected 'VOCABULARY' | 'GRAMMAR' | 'KANJI', received 'NOPE'",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "order": {
+    "body": {
+      "data": [
+        {
+          "contentId": "number",
+          "contentOrder": "number",
+          "contentType": "string",
+          "createdAt": "string",
+          "id": "number",
+          "lesson": {
+            "id": "number",
+            "slug": "string",
+            "titleKey": "string",
+          },
+          "lessonId": "number",
+          "updatedAt": "string",
+        },
+      ],
+      "message": "Cập nhật thứ tự nội dung bài học thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "orderInvalid": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi cập nhật thứ tự nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu nội dung bài học không hợp lệ: Lỗi khi cập nhật thứ tự nội dung bài học",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+}
+`;
+
+exports[`Speaking and lesson content batch 5f-4 contract (e2e) speaking/evaluate (local storage, fake speech) 1`] = `
+{
+  "badAudioType": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Chỉ chấp nhận file audio (mp3, wav, m4a, ogg, aac, flac, webm)",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Chỉ chấp nhận file audio (mp3, wav, m4a, ogg, aac, flac, webm)",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "badQuestionId": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "questionBankId không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "questionBankId không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "noAudioNoUrl": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "URL âm thanh không được để trống",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "URL âm thanh không được để trống",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "unknownQuestion": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy câu hỏi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy câu hỏi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "withAudio": {
+    "en": {
+      "body": {
+        "error": "SERVICE_UNAVAILABLE",
+        "message": "Lỗi khi gọi Google Speech API",
+        "statusCode": 503,
+      },
+      "httpStatus": 503,
+    },
+    "vi": {
+      "body": {
+        "error": "SERVICE_UNAVAILABLE",
+        "message": "Lỗi khi gọi Google Speech API",
+        "statusCode": 503,
+      },
+      "httpStatus": 503,
+    },
+  },
+}
+`;
+
+exports[`Speaking and lesson content batch 5f-4 contract (e2e) speaking: attempts flow, statistics and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "error": "BAD_REQUEST",
+      "message": "Dữ liệu lần thử phát âm không hợp lệ",
+      "statusCode": 400,
+    },
+    "httpStatus": 400,
+  },
+  "delete": {
+    "body": {
+      "error": "BAD_REQUEST",
+      "message": "Dữ liệu lần thử phát âm không hợp lệ",
+      "statusCode": 400,
+    },
+    "httpStatus": 400,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu lần thử phát âm không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu lần thử phát âm không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "detail": {
+    "body": {
+      "error": "NOT_FOUND",
+      "message": "Không tìm thấy lần thử phát âm",
+      "statusCode": 404,
+    },
+    "httpStatus": 404,
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid data provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy lần thử phát âm",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy lần thử phát âm",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "list": {
+    "body": {
+      "error": "UNPROCESSABLE_ENTITY",
+      "errors": [
+        {
+          "field": "string",
+          "message": "Dữ liệu không hợp lệ",
+        },
+      ],
+      "message": "Dữ liệu không hợp lệ",
+      "statusCode": 422,
+    },
+    "httpStatus": 422,
+  },
+  "mine": {
+    "body": {
+      "error": "INTERNAL_SERVER_ERROR",
+      "message": "Internal Server Error",
+      "statusCode": 500,
+    },
+    "httpStatus": 500,
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy lần thử phát âm",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy lần thử phát âm",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "statistics": {
+    "body": {
+      "data": {
+        "attemptsByLevel": {},
+        "attemptsByType": {},
+        "averageScore": "number",
+        "bestScore": "number",
+        "recentAttempts": [],
+        "totalAttempts": "number",
+      },
+      "message": "Lấy thống kê phát âm thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "unknownQuestion": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu lần thử phát âm không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu lần thử phát âm không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "update": {
+    "body": {
+      "error": "BAD_REQUEST",
+      "message": "Dữ liệu lần thử phát âm không hợp lệ",
+      "statusCode": 400,
+    },
+    "httpStatus": 400,
+  },
+  "updateNotFound": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu lần thử phát âm không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Dữ liệu lần thử phát âm không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+}
+`;
