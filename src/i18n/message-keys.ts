@@ -1135,6 +1135,7 @@ export const UserExerciseAttemptMessage = {
   LESSON_BLOCKED: 'user_exercise_attempt.LESSON_BLOCKED',
   LESSON_PREREQUISITE_NOT_MET: 'user_exercise_attempt.LESSON_PREREQUISITE_NOT_MET',
   NOT_IN_PROGRESS: 'user_exercise_attempt.NOT_IN_PROGRESS',
+  ALREADY_SUBMITTED: 'user_exercise_attempt.ALREADY_SUBMITTED',
   EXERCISE_HAS_NO_TEST_SET: 'user_exercise_attempt.EXERCISE_HAS_NO_TEST_SET',
   INVALID_DATA: 'user_exercise_attempt.INVALID_DATA',
   INVALID_ID: 'user_exercise_attempt.INVALID_ID',

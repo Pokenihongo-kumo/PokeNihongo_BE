@@ -1145,6 +1145,7 @@ export const jaMessages = {
     LESSON_PREREQUISITE_NOT_MET:
       'レッスン{lessonId}の前にレッスン{previousLessonId}を始めてください。',
     NOT_IN_PROGRESS: '進行中の演習だけが中断できます',
+    ALREADY_SUBMITTED: '進行中の演習だけが提出できます',
     EXERCISE_HAS_NO_TEST_SET: 'この練習問題にはテストセットがありません',
     INVALID_DATA: '演習の挑戦のデータが無効です',
     INVALID_ID: '演習の挑戦IDが無効です',

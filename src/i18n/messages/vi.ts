@@ -1140,6 +1140,7 @@ export const viMessages = {
     LESSON_PREREQUISITE_NOT_MET:
       'Bạn cần bắt đầu bài {previousLessonId} trước khi vào bài {lessonId}.',
     NOT_IN_PROGRESS: 'Chỉ có thể bỏ dở bài tập đang trong trạng thái IN_PROGRESS',
+    ALREADY_SUBMITTED: 'Chỉ có thể nộp bài tập đang làm',
     EXERCISE_HAS_NO_TEST_SET: 'Bài tập chưa có bộ đề',
     INVALID_DATA: 'Dữ liệu lần thử bài tập không hợp lệ',
     INVALID_ID: 'ID lần thử bài tập không hợp lệ',
