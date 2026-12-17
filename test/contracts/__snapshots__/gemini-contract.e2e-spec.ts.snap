@@ -1,0 +1,479 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Gemini contract (e2e) pronunciation assessment 1`] = `
+{
+  "badAudioType": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "File audio không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "File audio không hợp lệ",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "noAudio": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Thiếu file audio",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Thiếu file audio",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "noReferenceText": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "This field is required",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Trường này là bắt buộc",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "ok": {
+    "en": {
+      "body": {
+        "data": {},
+        "message": "Đánh giá phát âm thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {},
+        "message": "Đánh giá phát âm thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+}
+`;
+
+exports[`Gemini contract (e2e) recommendations with the prompt (fake model) 1`] = `
+{
+  "limitNotANumber": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Limit phải là số từ 1 đến 50",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Limit phải là số từ 1 đến 50",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "limitTooHigh": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Limit phải là số từ 1 đến 50",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Limit phải là số từ 1 đến 50",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "noToken": {
+    "en": {
+      "body": {
+        "error": "UNAUTHORIZED",
+        "message": "Please log in to continue",
+        "statusCode": 401,
+      },
+      "httpStatus": 401,
+    },
+    "vi": {
+      "body": {
+        "error": "UNAUTHORIZED",
+        "message": "Vui lòng đăng nhập để tiếp tục",
+        "statusCode": 401,
+      },
+      "httpStatus": 401,
+    },
+  },
+  "recommendations": {
+    "en": {
+      "body": {
+        "data": {
+          "items": [],
+          "title": "string",
+        },
+        "message": "Lấy gợi ý cá nhân hóa thành công",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "items": [],
+          "title": "string",
+        },
+        "message": "Lấy gợi ý cá nhân hóa thành công",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+  },
+  "skills": {
+    "en": {
+      "body": {
+        "data": {
+          "items": [],
+          "title": "string",
+        },
+        "message": "GET_SUCCESS",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "items": [],
+          "title": "string",
+        },
+        "message": "GET_SUCCESS",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+  },
+  "srs": {
+    "en": {
+      "body": {
+        "data": {
+          "items": [],
+          "title": "string",
+        },
+        "message": "GET_SUCCESS",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "items": [],
+          "title": "string",
+        },
+        "message": "GET_SUCCESS",
+        "statusCode": 201,
+      },
+      "httpStatus": 201,
+    },
+  },
+}
+`;
+
+exports[`Gemini contract (e2e) recommendations without a configured prompt, and the srs subscription check 1`] = `
+{
+  "noPrompt": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Không thể lấy gợi ý cá nhân hóa: PERSONALIZED_RECOMMENDATIONS policy is required but not configured",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Không thể lấy gợi ý cá nhân hóa: PERSONALIZED_RECOMMENDATIONS policy is required but not configured",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "noPromptSkills": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Không thể lấy gợi ý cá nhân hóa: PERSONALIZED_RECOMMENDATIONS policy is required but not configured",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Không thể lấy gợi ý cá nhân hóa: PERSONALIZED_RECOMMENDATIONS policy is required but not configured",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+  "srsWithoutFeature": {
+    "en": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn cần nâng cấp gói để sử dụng tính năng này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+    "vi": {
+      "body": {
+        "error": "FORBIDDEN",
+        "message": "Bạn cần nâng cấp gói để sử dụng tính năng này",
+        "statusCode": 403,
+      },
+      "httpStatus": 403,
+    },
+  },
+}
+`;
+
+exports[`Gemini contract (e2e) saved recommendations and their status 1`] = `
+{
+  "my": {
+    "en": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "An error occurred",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+    "vi": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "Đã xảy ra lỗi",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+  },
+  "saved": {
+    "en": {
+      "body": {
+        "data": {
+          "items": [
+            {
+              "createdAt": "string",
+              "id": "number",
+              "reason": "string",
+              "status": "string",
+              "type": "string",
+            },
+          ],
+          "title": "string",
+        },
+        "message": "GET_SUCCESS",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "items": [
+            {
+              "createdAt": "string",
+              "id": "number",
+              "reason": "string",
+              "status": "string",
+              "type": "string",
+            },
+          ],
+          "title": "string",
+        },
+        "message": "GET_SUCCESS",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "savedBadStatus": {
+    "en": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "An error occurred",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+    "vi": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "Đã xảy ra lỗi",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+  },
+  "savedPending": {
+    "en": {
+      "body": {
+        "data": {
+          "items": [
+            {
+              "createdAt": "string",
+              "id": "number",
+              "reason": "string",
+              "status": "string",
+              "type": "string",
+            },
+          ],
+          "title": "string",
+        },
+        "message": "GET_SUCCESS",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "items": [
+            {
+              "createdAt": "string",
+              "id": "number",
+              "reason": "string",
+              "status": "string",
+              "type": "string",
+            },
+          ],
+          "title": "string",
+        },
+        "message": "GET_SUCCESS",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "setBadId": {
+    "en": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "An error occurred",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+    "vi": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "Đã xảy ra lỗi",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+  },
+  "setBadStatus": {
+    "en": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "An error occurred",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+    "vi": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "Đã xảy ra lỗi",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+  },
+  "setDone": {
+    "en": {
+      "body": {
+        "data": {
+          "id": "number",
+          "status": "string",
+        },
+        "message": "UPDATE_SUCCESS",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "id": "number",
+          "status": "string",
+        },
+        "message": "UPDATE_SUCCESS",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "setNotFound": {
+    "en": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Recommendation không tồn tại",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+    "vi": {
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "Recommendation không tồn tại",
+        "statusCode": 400,
+      },
+      "httpStatus": 400,
+    },
+  },
+}
+`;
