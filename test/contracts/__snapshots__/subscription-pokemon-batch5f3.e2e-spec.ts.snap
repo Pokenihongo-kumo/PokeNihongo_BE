@@ -1,0 +1,1301 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Subscription and pokemon batch 5f-3 contract (e2e) pokemon: flow, public writes and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "conditionLevel": "null",
+        "createdAt": "string",
+        "createdById": "null",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "null",
+        "id": "number",
+        "imageUrl": "null",
+        "isStarted": "boolean",
+        "nameJp": "string",
+        "nameTranslations": {
+          "en": "string",
+          "ja": "string",
+          "vi": "string",
+        },
+        "pokedex_number": "number",
+        "rarity": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo Pokemon thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "createWithoutToken": {
+    "body": {
+      "data": {
+        "conditionLevel": "null",
+        "createdAt": "string",
+        "createdById": "null",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "null",
+        "id": "number",
+        "imageUrl": "null",
+        "isStarted": "boolean",
+        "nameJp": "string",
+        "nameTranslations": {
+          "en": "string",
+          "ja": "string",
+          "vi": "string",
+        },
+        "pokedex_number": "number",
+        "rarity": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo Pokemon thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa Pokemon thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Pokemon not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy Pokemon",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "deleteWithoutToken": {
+    "en": {
+      "body": {
+        "error": "UNAUTHORIZED",
+        "message": "Please log in to continue",
+        "statusCode": 401,
+      },
+      "httpStatus": 401,
+    },
+    "vi": {
+      "body": {
+        "error": "UNAUTHORIZED",
+        "message": "Vui lòng đăng nhập để tiếp tục",
+        "statusCode": 401,
+      },
+      "httpStatus": 401,
+    },
+  },
+  "detail": {
+    "en": {
+      "body": {
+        "data": {
+          "conditionLevel": "null",
+          "createdAt": "string",
+          "createdById": "null",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "description": "string",
+          "id": "number",
+          "imageUrl": "null",
+          "isStarted": "boolean",
+          "nameJp": "string",
+          "nameTranslations": {
+            "en": "string",
+            "ja": "string",
+            "vi": "string",
+          },
+          "nextPokemons": [],
+          "pokedex_number": "number",
+          "previousPokemons": [],
+          "rarity": "string",
+          "types": [
+            {
+              "color_hex": "string",
+              "display_name": {
+                "en": "string",
+                "ja": "string",
+                "vi": "string",
+              },
+              "id": "number",
+              "type_name": "string",
+            },
+          ],
+          "updatedAt": "string",
+          "updatedById": "null",
+          "weaknesses": [],
+        },
+        "message": "Pokemon details retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "conditionLevel": "null",
+          "createdAt": "string",
+          "createdById": "null",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "description": "string",
+          "id": "number",
+          "imageUrl": "null",
+          "isStarted": "boolean",
+          "nameJp": "string",
+          "nameTranslations": {
+            "en": "string",
+            "ja": "string",
+            "vi": "string",
+          },
+          "nextPokemons": [],
+          "pokedex_number": "number",
+          "previousPokemons": [],
+          "rarity": "string",
+          "types": [
+            {
+              "color_hex": "string",
+              "display_name": {
+                "en": "string",
+                "ja": "string",
+                "vi": "string",
+              },
+              "id": "number",
+              "type_name": "string",
+            },
+          ],
+          "updatedAt": "string",
+          "updatedById": "null",
+          "weaknesses": [],
+        },
+        "message": "Lấy thông tin Pokemon thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "duplicate": {
+    "en": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Pokemon already exists",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+    "vi": {
+      "body": {
+        "error": "CONFLICT",
+        "message": "Pokemon đã tồn tại",
+        "statusCode": 409,
+      },
+      "httpStatus": 409,
+    },
+  },
+  "evolutionOptions": {
+    "en": {
+      "body": {
+        "data": [],
+        "message": "Evolution options retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": [],
+        "message": "Lấy danh sách tiến hóa thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "evolutionWithoutLevel": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "If there is an evolution, condition level must be provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Nếu có evolution thì phải có condition level",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid Pokedex number",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Pokedex number không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid Pokemon ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID Pokemon không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "en": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "conditionLevel": "null",
+              "createdAt": "string",
+              "createdById": "null",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "description": "string",
+              "id": "number",
+              "imageUrl": "null",
+              "isStarted": "boolean",
+              "nameJp": "string",
+              "nameTranslations": {
+                "en": "string",
+                "ja": "string",
+                "vi": "string",
+              },
+              "nextPokemons": [],
+              "pokedex_number": "number",
+              "previousPokemons": [],
+              "rarity": "string",
+              "types": [
+                {
+                  "color_hex": "string",
+                  "display_name": {
+                    "en": "string",
+                    "ja": "string",
+                    "vi": "string",
+                  },
+                  "id": "number",
+                  "type_name": "string",
+                },
+              ],
+              "updatedAt": "string",
+              "updatedById": "null",
+              "weaknesses": [],
+            },
+          ],
+        },
+        "message": "Pokemon list retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "conditionLevel": "null",
+              "createdAt": "string",
+              "createdById": "null",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "description": "string",
+              "id": "number",
+              "imageUrl": "null",
+              "isStarted": "boolean",
+              "nameJp": "string",
+              "nameTranslations": {
+                "en": "string",
+                "ja": "string",
+                "vi": "string",
+              },
+              "nextPokemons": [],
+              "pokedex_number": "number",
+              "previousPokemons": [],
+              "rarity": "string",
+              "types": [
+                {
+                  "color_hex": "string",
+                  "display_name": {
+                    "en": "string",
+                    "ja": "string",
+                    "vi": "string",
+                  },
+                  "id": "number",
+                  "type_name": "string",
+                },
+              ],
+              "updatedAt": "string",
+              "updatedById": "null",
+              "weaknesses": [],
+            },
+          ],
+        },
+        "message": "Lấy danh sách Pokemon thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Pokemon not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy Pokemon",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "startEvolution": {
+    "en": {
+      "body": {
+        "data": [
+          {
+            "conditionLevel": "null",
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "description": "string",
+            "id": "number",
+            "imageUrl": "null",
+            "isStarted": "boolean",
+            "nameJp": "string",
+            "nameTranslations": {
+              "en": "string",
+              "ja": "string",
+              "vi": "string",
+            },
+            "pokedex_number": "number",
+            "rarity": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+        ],
+        "message": "Pokemon list retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": [
+          {
+            "conditionLevel": "null",
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "description": "string",
+            "id": "number",
+            "imageUrl": "null",
+            "isStarted": "boolean",
+            "nameJp": "string",
+            "nameTranslations": {
+              "en": "string",
+              "ja": "string",
+              "vi": "string",
+            },
+            "pokedex_number": "number",
+            "rarity": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+        ],
+        "message": "Lấy danh sách Pokemon thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "unknownType": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "conditionLevel": "null",
+        "createdAt": "string",
+        "createdById": "null",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "string",
+        "id": "number",
+        "imageUrl": "null",
+        "isStarted": "boolean",
+        "nameJp": "string",
+        "nameTranslations": {
+          "en": "string",
+          "ja": "string",
+          "vi": "string",
+        },
+        "pokedex_number": "number",
+        "rarity": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Cập nhật Pokemon thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "updateWithoutToken": {
+    "body": {
+      "data": {
+        "conditionLevel": "null",
+        "createdAt": "string",
+        "createdById": "null",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "description": "string",
+        "id": "number",
+        "imageUrl": "null",
+        "isStarted": "boolean",
+        "nameJp": "string",
+        "nameTranslations": {
+          "en": "string",
+          "ja": "string",
+          "vi": "string",
+        },
+        "pokedex_number": "number",
+        "rarity": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Cập nhật Pokemon thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "weaknesses": {
+    "en": {
+      "body": {
+        "data": {
+          "pokemon": {
+            "id": "number",
+            "nameJp": "string",
+            "nameTranslations": {
+              "en": "string",
+              "ja": "string",
+              "vi": "string",
+            },
+            "types": [
+              {
+                "color_hex": "string",
+                "display_name": {
+                  "en": "string",
+                  "ja": "string",
+                  "vi": "string",
+                },
+                "id": "number",
+                "type_name": "string",
+              },
+            ],
+          },
+          "weaknesses": [],
+        },
+        "message": "Pokemon weakness calculated successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "pokemon": {
+            "id": "number",
+            "nameJp": "string",
+            "nameTranslations": {
+              "en": "string",
+              "ja": "string",
+              "vi": "string",
+            },
+            "types": [
+              {
+                "color_hex": "string",
+                "display_name": {
+                  "en": "string",
+                  "ja": "string",
+                  "vi": "string",
+                },
+                "id": "number",
+                "type_name": "string",
+              },
+            ],
+          },
+          "weaknesses": [],
+        },
+        "message": "Tính điểm yếu Pokemon thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "weaknessesNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Pokemon not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy Pokemon",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+}
+`;
+
+exports[`Subscription and pokemon batch 5f-3 contract (e2e) subscription-feature: set the list, list, detail, delete, errors 1`] = `
+{
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa tính năng gói đăng ký thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Subscription feature not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy tính năng gói đăng ký",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "featureId": "number",
+        "id": "number",
+        "subscriptionId": "number",
+        "updatedAt": "string",
+        "updatedById": "number",
+        "value": "string",
+      },
+      "message": "Lấy danh sách tính năng gói đăng ký thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "body": {
+      "data": {
+        "pagination": {
+          "current": "number",
+          "pageSize": "number",
+          "totalItem": "number",
+          "totalPage": "number",
+        },
+        "results": [
+          {
+            "createdAt": "string",
+            "createdById": "number",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "featureId": "number",
+            "id": "number",
+            "subscriptionId": "number",
+            "updatedAt": "string",
+            "updatedById": "number",
+            "value": "string",
+          },
+        ],
+      },
+      "message": "Lấy danh sách tính năng gói đăng ký thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Subscription feature not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy tính năng gói đăng ký",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "set": {
+    "body": {
+      "data": [
+        {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "featureId": "number",
+          "id": "number",
+          "subscriptionId": "number",
+          "updatedAt": "string",
+          "updatedById": "number",
+          "value": "string",
+        },
+      ],
+      "message": "Cập nhật tính năng gói đăng ký thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "setEmpty": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid data provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "setUnknownFeature": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "setUnknownSubscription": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+}
+`;
+
+exports[`Subscription and pokemon batch 5f-3 contract (e2e) subscription-plan: flow and errors 1`] = `
+{
+  "create": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "durationInDays": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "price": "number",
+        "subscriptionId": "number",
+        "type": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Tạo gói đăng ký thành công",
+      "statusCode": 201,
+    },
+    "httpStatus": 201,
+  },
+  "delete": {
+    "body": {
+      "data": "null",
+      "message": "Xóa gói đăng ký thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+  "deleteAgain": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Subscription plan not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy gói đăng ký",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "detail": {
+    "en": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "durationInDays": "number",
+          "id": "number",
+          "isActive": "boolean",
+          "price": "number",
+          "subscription": {
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "descriptionKey": "string",
+            "descriptionTranslation": "string",
+            "descriptionTranslations": [],
+            "features": [
+              {
+                "feature": {
+                  "featureKey": "string",
+                  "id": "number",
+                  "nameKey": "string",
+                  "nameTranslation": "string",
+                  "nameTranslations": [],
+                },
+                "featureId": "number",
+                "id": "number",
+                "value": "string",
+              },
+            ],
+            "id": "number",
+            "nameKey": "string",
+            "nameTranslation": "string",
+            "nameTranslations": [],
+            "tagName": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+          "subscriptionId": "number",
+          "type": "string",
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Subscription plan list retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "createdAt": "string",
+          "createdById": "number",
+          "deletedAt": "null",
+          "deletedById": "null",
+          "durationInDays": "number",
+          "id": "number",
+          "isActive": "boolean",
+          "price": "number",
+          "subscription": {
+            "createdAt": "string",
+            "createdById": "null",
+            "deletedAt": "null",
+            "deletedById": "null",
+            "descriptionKey": "string",
+            "descriptionTranslation": "string",
+            "descriptionTranslations": [],
+            "features": [
+              {
+                "feature": {
+                  "featureKey": "string",
+                  "id": "number",
+                  "nameKey": "string",
+                  "nameTranslation": "string",
+                  "nameTranslations": [],
+                },
+                "featureId": "number",
+                "id": "number",
+                "value": "string",
+              },
+            ],
+            "id": "number",
+            "nameKey": "string",
+            "nameTranslation": "string",
+            "nameTranslations": [],
+            "tagName": "string",
+            "updatedAt": "string",
+            "updatedById": "null",
+          },
+          "subscriptionId": "number",
+          "type": "string",
+          "updatedAt": "string",
+          "updatedById": "null",
+        },
+        "message": "Lấy danh sách gói đăng ký thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "discount": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "discountNotFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "forUser": {
+    "en": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "Internal Server Error",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+    "vi": {
+      "body": {
+        "error": "INTERNAL_SERVER_ERROR",
+        "message": "Internal Server Error",
+        "statusCode": 500,
+      },
+      "httpStatus": 500,
+    },
+  },
+  "invalidBody": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid data provided",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Dữ liệu không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "invalidId": {
+    "en": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "Invalid ID",
+          },
+        ],
+        "message": "Invalid data provided",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+    "vi": {
+      "body": {
+        "error": "UNPROCESSABLE_ENTITY",
+        "errors": [
+          {
+            "field": "string",
+            "message": "ID không hợp lệ",
+          },
+        ],
+        "message": "Dữ liệu không hợp lệ",
+        "statusCode": 422,
+      },
+      "httpStatus": 422,
+    },
+  },
+  "list": {
+    "en": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "durationInDays": "number",
+              "id": "number",
+              "isActive": "boolean",
+              "price": "number",
+              "subscription": {
+                "createdAt": "string",
+                "createdById": "null",
+                "deletedAt": "null",
+                "deletedById": "null",
+                "descriptionKey": "string",
+                "descriptionTranslation": "string",
+                "descriptionTranslations": [],
+                "id": "number",
+                "nameKey": "string",
+                "nameTranslation": "string",
+                "nameTranslations": [],
+                "tagName": "string",
+                "updatedAt": "string",
+                "updatedById": "null",
+              },
+              "subscriptionId": "number",
+              "type": "string",
+              "updatedAt": "string",
+              "updatedById": "null",
+            },
+          ],
+        },
+        "message": "Subscription plan list retrieved successfully",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+    "vi": {
+      "body": {
+        "data": {
+          "pagination": {
+            "current": "number",
+            "pageSize": "number",
+            "totalItem": "number",
+            "totalPage": "number",
+          },
+          "results": [
+            {
+              "createdAt": "string",
+              "createdById": "number",
+              "deletedAt": "null",
+              "deletedById": "null",
+              "durationInDays": "number",
+              "id": "number",
+              "isActive": "boolean",
+              "price": "number",
+              "subscription": {
+                "createdAt": "string",
+                "createdById": "null",
+                "deletedAt": "null",
+                "deletedById": "null",
+                "descriptionKey": "string",
+                "descriptionTranslation": "string",
+                "descriptionTranslations": [],
+                "id": "number",
+                "nameKey": "string",
+                "nameTranslation": "string",
+                "nameTranslations": [],
+                "tagName": "string",
+                "updatedAt": "string",
+                "updatedById": "null",
+              },
+              "subscriptionId": "number",
+              "type": "string",
+              "updatedAt": "string",
+              "updatedById": "null",
+            },
+          ],
+        },
+        "message": "Lấy danh sách gói đăng ký thành công",
+        "statusCode": 200,
+      },
+      "httpStatus": 200,
+    },
+  },
+  "notFound": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Subscription plan not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy gói đăng ký",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "unknownSubscription": {
+    "en": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Record not found",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+    "vi": {
+      "body": {
+        "error": "NOT_FOUND",
+        "message": "Không tìm thấy bản ghi",
+        "statusCode": 404,
+      },
+      "httpStatus": 404,
+    },
+  },
+  "update": {
+    "body": {
+      "data": {
+        "createdAt": "string",
+        "createdById": "number",
+        "deletedAt": "null",
+        "deletedById": "null",
+        "durationInDays": "number",
+        "id": "number",
+        "isActive": "boolean",
+        "price": "number",
+        "subscriptionId": "number",
+        "type": "string",
+        "updatedAt": "string",
+        "updatedById": "null",
+      },
+      "message": "Cập nhật gói đăng ký thành công",
+      "statusCode": 200,
+    },
+    "httpStatus": 200,
+  },
+}
+`;
