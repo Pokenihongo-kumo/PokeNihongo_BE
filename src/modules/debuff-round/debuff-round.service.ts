@@ -106,8 +106,6 @@ export class DebuffRoundService {
 
     // Remove raw nameTranslations from shopBanner
     const { nameTranslations: _, ...leaderboardWithoutTranslations } = debuffRound as any
-
-    const data = {}
     const result = {
       ...leaderboardWithoutTranslations,
       nameTranslation: currentTranslation?.value ?? null,
@@ -211,7 +209,7 @@ export class DebuffRoundService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -240,7 +238,7 @@ export class DebuffRoundService {
 
     try {
       return await this.debuffRoundRepo.withTransaction(async (prismaTx) => {
-        let translationRecords: CreateTranslationBody[] = []
+        const translationRecords: CreateTranslationBody[] = []
         // Get current record
         existingDebuffRound = await this.debuffRoundRepo.findById(id)
         if (!existingDebuffRound) throw new NotFoundRecordException()

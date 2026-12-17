@@ -79,7 +79,7 @@ export class UserSeasonHistoryService {
         throw new UserNotFoundException()
       }
       // create current season history entry
-      const result = await this.userSeasonHistoryRepo.create({
+      await this.userSeasonHistoryRepo.create({
         createdById: userId,
         data: {
           userId,
@@ -176,7 +176,7 @@ export class UserSeasonHistoryService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existUserSeasonHistory = await this.userSeasonHistoryRepo.findById(id)
       if (!existUserSeasonHistory) {

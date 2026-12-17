@@ -2,7 +2,6 @@ import { MessageKey, ResponseMessage, msg } from '@/i18n/response-message'
 import { UserTestAttemptMessage as M } from '@/i18n/message-keys'
 import { ActiveUser } from '@/common/decorators/active-user.decorator'
 import {
-  CreateUserTestAttemptBodyDTO,
   CreateUserTestAttemptParamsDTO,
   GetUserTestAttemptByIdParamsDTO,
   PlacementResultResDTO,
@@ -17,7 +16,6 @@ import {
   CheckTestCompletionBodyDTO,
   UserTestAttemptTestParamsDTO
 } from '@/modules/user-test-attempt/dto/user-test-attempt.zod-dto'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
 import {
   Body,
   Controller,

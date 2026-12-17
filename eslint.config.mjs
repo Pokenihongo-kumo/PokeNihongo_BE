@@ -1,4 +1,4 @@
-// eslint.config.js
+// eslint.config.mjs (ES module: no reparse warning without "type": "module")
 import prettier from 'eslint-plugin-prettier'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
@@ -9,7 +9,6 @@ export default [
 
   {
     files: ['**/*.ts', '**/*.tsx'],
-    ignores: ['eslint.config.js'], // tương đương ignorePatterns
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {
@@ -30,15 +29,18 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
+      // Errors since Z3-1 brought both to zero. A rest sibling picked out only
+      // to leave it out of the rest ({ password, ...user }) counts as used
       '@typescript-eslint/no-unused-vars': [
-        'warn',
+        'error',
         {
           argsIgnorePattern: '^_',
           varsIgnorePattern: '^_',
-          caughtErrorsIgnorePattern: '^_'
+          caughtErrorsIgnorePattern: '^_',
+          ignoreRestSiblings: true
         }
       ],
-      'prettier/prettier': 'warn'
+      'prettier/prettier': 'error'
     }
   }
 ]

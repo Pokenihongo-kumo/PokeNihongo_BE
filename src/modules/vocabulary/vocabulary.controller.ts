@@ -5,13 +5,10 @@ import {
 import { VocabularyMessage as M } from '@/i18n/message-keys'
 import { msg, ResponseMessage } from '@/i18n/response-message'
 import { ActiveUser } from '@/common/decorators/active-user.decorator'
-import { IsPublic } from '@/common/decorators/auth.decorator'
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
 import {
-  CreateVocabularyBodyDTO,
   GetVocabularyByIdParamsDTO,
   GetVocabularyListQueryDTO,
-  UpdateVocabularyBodyDTO,
   VocabularyListResDTO,
   VocabularyResDTO,
   VocabularyStatisticsResDTO,
@@ -21,11 +18,9 @@ import {
   VocabularySearchHistoryQueryDTO,
   VocabularySearchHistoryResDTO,
   AddMeaningToVocabularyDTO,
-  CreateVocabularyFullMultipartDTO,
-  CreateVocabularyFullResponseDTO
+  CreateVocabularyFullMultipartDTO
 } from '@/modules/vocabulary/dto/vocabulary.zod-dto'
 import { VocabularyNotFoundException } from '@/modules/vocabulary/dto/vocabulary.error'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
 import {
   Body,
   Controller,
@@ -81,7 +76,7 @@ export class VocabularyController {
     // update without an audio file regenerated the audio with TTS
     @Query('regenerateAudio', new ParseBoolPipe({ optional: true }))
     regenerateAudio?: boolean,
-    @ActiveUser('userId') userId?: number
+    @ActiveUser('userId') _userId?: number
   ) {
     const imageFile = files?.imageUrl?.[0]
     const audioFile = files?.audioUrl?.[0]

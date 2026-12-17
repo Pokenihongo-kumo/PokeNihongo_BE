@@ -22,7 +22,6 @@ export class AuthRepo {
   async createUser(
     user: Pick<User, 'email' | 'name' | 'password' | 'phoneNumber' | 'roleId' | 'avatar'>
   ): Promise<Omit<User, 'password'>> {
-    const { password, ...userData } = user
     const createdUser = await this.prismaService.user.create({
       data: user
     })
@@ -54,7 +53,6 @@ export class AuthRepo {
       name: string
     }
   ): Promise<Omit<User, 'password'>> {
-    const { password, ...userData } = user
     const createdUser = await this.prismaService.user.create({
       data: {
         ...user,

@@ -13,7 +13,6 @@ import {
   TestPermissionDeniedException,
   TestRuleViolationException
 } from './dto/test.error'
-import { Test } from './entities/test.entity'
 import { TestRepo } from './test.repo'
 
 // A test of one of these types only takes test sets of the matching type
@@ -742,79 +741,6 @@ export class TestQuestionPicker {
       // Tạo testSets với details (giống findFullById)
       const testSetsWithDetails = await Promise.all(
         targetTypes.map(async (type) => {
-          const testTestSet = testSetsByType[type]
-          const testSet = testTestSet.testSet
-
-          // Lấy translations cho TestSet (giống findFullById)
-          const testSetNameKey = `testset.${testSet.id}.name`
-          const testSetDescriptionKey = `testset.${testSet.id}.description`
-          const testSetContentKey = `testset.${testSet.id}.content`
-
-          const testSetTranslationWhere: any = {
-            OR: [
-              { key: testSetNameKey },
-              { key: testSetDescriptionKey },
-              { key: testSetContentKey },
-              { key: { startsWith: testSetNameKey + '.meaning.' } },
-              { key: { startsWith: testSetDescriptionKey + '.meaning.' } },
-              { key: { startsWith: testSetContentKey + '.meaning.' } }
-            ]
-          }
-
-          if (language) {
-            const languageRecord = await this.testRepo.findLanguageByCode(language)
-            if (languageRecord) {
-              testSetTranslationWhere.languageId = languageRecord.id
-            }
-          }
-
-          const testSetTranslations = await this.testRepo.findTranslations(
-            testSetTranslationWhere
-          )
-
-          let testSetName: any = testSet.name
-          let testSetDescription: any = testSet.description
-          let testSetContent: any = testSet.content
-
-          if (language) {
-            const nameTranslation = testSetTranslations.find((t) =>
-              t.key.startsWith(testSetNameKey + '.meaning.')
-            )
-            const descriptionTranslation = testSetTranslations.find((t) =>
-              t.key.startsWith(testSetDescriptionKey + '.meaning.')
-            )
-            const contentTranslation = testSetTranslations.find((t) =>
-              t.key.startsWith(testSetContentKey + '.meaning.')
-            )
-
-            testSetName = nameTranslation?.value || testSet.name
-            testSetDescription = descriptionTranslation?.value || testSet.description
-            testSetContent = contentTranslation?.value || testSet.content
-          } else {
-            const nameTranslations = testSetTranslations.filter((t) =>
-              t.key.startsWith(testSetNameKey + '.meaning.')
-            )
-            const descriptionTranslations = testSetTranslations.filter((t) =>
-              t.key.startsWith(testSetDescriptionKey + '.meaning.')
-            )
-            const contentTranslations = testSetTranslations.filter((t) =>
-              t.key.startsWith(testSetContentKey + '.meaning.')
-            )
-
-            testSetName = nameTranslations.map((t) => ({
-              language: t.language.code,
-              value: t.value
-            }))
-            testSetDescription = descriptionTranslations.map((t) => ({
-              language: t.language.code,
-              value: t.value
-            }))
-            testSetContent = contentTranslations.map((t) => ({
-              language: t.language.code,
-              value: t.value
-            }))
-          }
-
           // Chỉ lấy questions đã được chọn từ testSet này
           const selectedQuestions = finalQuestionsByTestSet[type] || []
 

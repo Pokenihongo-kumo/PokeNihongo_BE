@@ -255,7 +255,7 @@ export class DailyRequestService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       // if (isUniqueConstraintPrismaError(error)) {

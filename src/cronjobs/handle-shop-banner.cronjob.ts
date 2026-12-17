@@ -109,7 +109,6 @@ export class HandleShopBannerCronjob {
           const newStartDate = banner.endDate
           const newEndDate = addDaysUTC0000(banner.endDate, 7)
           const timestamp = Date.now()
-          const finalNameKey = `shopBanner.name.${timestamp}`
 
           // Tạo banner mới
           const newBanner = await this.shopBannerService.createSuccessor({

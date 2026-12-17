@@ -3,7 +3,7 @@ import {
   AchievementType
 } from '@/common/constants/achievement.constant'
 import { z } from 'zod'
-const conditionMetaSchema = z.union([z.object({ type: z.number().optional() }), z.null()])
+z.union([z.object({ type: z.number().optional() }), z.null()])
 
 export const AchievementSchema = z.object({
   id: z.number(),

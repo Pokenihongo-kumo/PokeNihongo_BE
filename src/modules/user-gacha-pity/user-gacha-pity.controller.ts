@@ -45,7 +45,7 @@ export class UserGachaPityController {
   @ResponseMessage(UserGachaPityMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetUserGachaPityParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.userGachaPityService.findById(params.userGachaPityId)
   }

@@ -89,7 +89,7 @@ export class WebsocketAdapter extends IoAdapter {
           }
 
           next()
-        } catch (err) {
+        } catch {
           next(new UnauthorizedException())
         }
       })()

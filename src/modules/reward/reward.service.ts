@@ -204,8 +204,6 @@ export class RewardService {
     if (!reward) {
       throw new NotFoundRecordException()
     }
-
-    const data = {}
     const result = {
       ...reward,
       nameTranslation: (reward as any).nameTranslations?.[0]?.value ?? null,
@@ -215,20 +213,13 @@ export class RewardService {
     return result
   }
 
-  async findByIdWithAllLang(id: number, lang: string = 'vi') {
-    const langId = await this.languagesService.getIdByCode(lang)
-
+  async findByIdWithAllLang(id: number, _lang: string = 'vi') {
     const reward: any = await this.rewardRepo.findByIdWithAllLang(id)
     if (!reward) {
       throw new NotFoundRecordException()
     }
 
     // derive single-language name for current lang if available
-    const nameTranslation = langId
-      ? (reward.nameTranslations?.find((t: any) => t.languageId === langId)?.value ??
-        null)
-      : null
-
     // map array to { key: code, value }
     const languages = await this.languagesService.getWithListId(
       Array.from(new Set((reward.nameTranslations ?? []).map((t: any) => t.languageId)))

@@ -1,6 +1,5 @@
 import { z } from 'zod'
 const MAX_TOKENS_JSON_MODE = 3072
-const MAX_TOKENS_DEFAULT = 2000
 const MIN_TOKENS = 1024
 
 export const GeminiConfigModelBase = z.object({

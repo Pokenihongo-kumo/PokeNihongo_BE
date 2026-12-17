@@ -88,7 +88,7 @@ export class UserPokemonController {
   @ResponseMessage(UserPokemonMessage.GET_DETAIL_SUCCESS)
   async findById(
     @Param() params: GetUserPokemonParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.userPokemonService.findById(params.userPokemonId)
   }

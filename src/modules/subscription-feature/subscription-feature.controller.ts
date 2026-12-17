@@ -30,7 +30,7 @@ export class SubscriptionFeatureController {
   @ResponseMessage(SubscriptionFeatureMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetSubscriptionFeatureParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.subscriptionFeatureService.findById(params.subscriptionFeatureId)
   }

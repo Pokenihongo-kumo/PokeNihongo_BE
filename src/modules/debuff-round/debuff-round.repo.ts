@@ -119,7 +119,7 @@ export class DebuffRoundRepo {
     return result
   }
 
-  async list(pagination: PaginationQuery, langId?: number, isAdmin: boolean = false) {
+  async list(pagination: PaginationQuery, langId?: number, _isAdmin: boolean = false) {
     const { where: rawWhere = {}, orderBy } = parseQs(pagination.qs, DEBUFF_FIELDS)
 
     const skip = (pagination.currentPage - 1) * pagination.pageSize
@@ -131,7 +131,6 @@ export class DebuffRoundRepo {
     // Support filtering by nameTranslation/nameTranslations via relational filter
     const nameFilterRaw =
       (rawWhere as any).nameTranslation ?? (rawWhere as any).nameTranslations
-    let childNameIncludeWhere: any = {}
     if (nameFilterRaw && langId) {
       const toContainsFilter = (raw: any) => {
         if (typeof raw === 'object' && raw !== null) {
@@ -150,9 +149,6 @@ export class DebuffRoundRepo {
           value: searchFilter
         }
       }
-      childNameIncludeWhere = { languageId: langId, value: searchFilter }
-    } else if (langId) {
-      childNameIncludeWhere = { languageId: langId }
     }
 
     const [totalItems, data] = await Promise.all([

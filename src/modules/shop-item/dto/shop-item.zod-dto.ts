@@ -2,9 +2,10 @@ import { createZodDto } from 'nestjs-zod'
 import { checkIdSchema } from '@/common/utils/id.validation'
 import { ENTITY_MESSAGE } from '@/i18n/message-keys'
 import { PokemonSchema } from '@/modules/pokemon/entities/pokemon.entity'
+import { ShopBannerSchema } from '@/modules/shop-banner/entities/shop-banner.entity'
 import { resSchema } from '@/shared/utils/res-schema'
 import { z } from 'zod'
-import { ShopItemWithRelationsSchema, ShopItemSchema } from '../entities/shop-item.entity'
+import { ShopItemSchema } from '../entities/shop-item.entity'
 
 // Create Schema
 
@@ -134,6 +135,15 @@ export const GetShopItemParamsSchema = z.object({
 export type GetShopItemParams = z.infer<typeof GetShopItemParamsSchema>
 
 export class GetShopItemParamsDTO extends createZodDto(GetShopItemParamsSchema) {}
+
+// An item with its banner and pokemon. It lives here and not in the entity:
+// the banner entity builds on ShopItemSchema, so the entity cannot import it
+export const ShopItemWithRelationsSchema = ShopItemSchema.extend({
+  shopBanner: ShopBannerSchema.optional(),
+  pokemon: PokemonSchema.optional()
+})
+
+export type ShopItemWithRelations = z.infer<typeof ShopItemWithRelationsSchema>
 
 export const GetShopItemDetailResSchema = resSchema(ShopItemWithRelationsSchema)
 

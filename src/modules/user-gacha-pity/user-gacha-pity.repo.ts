@@ -39,7 +39,7 @@ export class UserGachaPityRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateUserGachaPityBody

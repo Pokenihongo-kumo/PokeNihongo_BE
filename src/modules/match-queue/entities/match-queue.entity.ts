@@ -11,4 +11,3 @@ export const MatchQueueSchema = z.object({
 })
 
 export type MatchQueue = z.infer<typeof MatchQueueSchema>
-type MatchQueueFieldType = keyof z.infer<typeof MatchQueueSchema>

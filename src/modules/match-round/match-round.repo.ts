@@ -20,7 +20,7 @@ export class MatchRoundRepo {
 
   create(
     {
-      createdById,
+      createdById: _createdById,
       data
     }: {
       createdById: number | null
@@ -39,7 +39,7 @@ export class MatchRoundRepo {
   async update(
     {
       id,
-      updatedById,
+      updatedById: _updatedById,
       data
     }: {
       id: number
@@ -63,7 +63,7 @@ export class MatchRoundRepo {
   async delete(
     {
       id,
-      deletedById
+      deletedById: _deletedById
     }: {
       id: number
       deletedById: number
@@ -90,7 +90,7 @@ export class MatchRoundRepo {
     return result
   }
 
-  async list(pagination: PaginationQuery, langId?: number) {
+  async list(pagination: PaginationQuery, _langId?: number) {
     const { where: rawWhere = {}, orderBy } = parseQs(pagination.qs, MATCH_FIELDS)
 
     const skip = (pagination.currentPage - 1) * pagination.pageSize
@@ -123,7 +123,7 @@ export class MatchRoundRepo {
     }
   }
 
-  async listByUser(pagination: PaginationQuery, userId: number) {
+  async listByUser(pagination: PaginationQuery, _userId: number) {
     const { where: rawWhere = {}, orderBy } = parseQs(pagination.qs, MATCH_FIELDS)
 
     const skip = (pagination.currentPage - 1) * pagination.pageSize

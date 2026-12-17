@@ -142,9 +142,7 @@ export class LeaderboardSeasonService {
     }
   }
 
-  async findByIdWithAllLang(id: number, lang: string = 'vi') {
-    const langId = await this.languagesService.getIdByCode(lang)
-
+  async findByIdWithAllLang(id: number, _lang: string = 'vi') {
     const leaderboardSeason: any =
       await this.leaderboardSeasonRepo.findByIdWithAllLang(id)
     if (!leaderboardSeason) {
@@ -152,11 +150,6 @@ export class LeaderboardSeasonService {
     }
 
     // derive single-language name for current lang if available
-    const nameTranslation = langId
-      ? (leaderboardSeason.nameTranslations?.find((t: any) => t.languageId === langId)
-          ?.value ?? null)
-      : null
-
     // map array to { key: code, value }
     const languages = await this.languagesService.getWithListId(
       Array.from(
@@ -205,7 +198,7 @@ export class LeaderboardSeasonService {
           ? addDaysUTC0000(data.endDate, 0)
           : addDaysUTC0000(startDateUtc, 30)
         // Convert data for create
-        const now = todayUTCWith0000()
+        todayUTCWith0000()
         const dataCreate: CreateLeaderboardSeasonBody = {
           nameKey,
           startDate: startDateUtc,
@@ -295,7 +288,7 @@ export class LeaderboardSeasonService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -325,7 +318,7 @@ export class LeaderboardSeasonService {
     try {
       return await this.leaderboardSeasonRepo.withTransaction(async (prismaTx) => {
         let hasOpen = false
-        let translationRecords: CreateTranslationBody[] = []
+        const translationRecords: CreateTranslationBody[] = []
         // Get current record
         existingLeaderboardSeason = await this.leaderboardSeasonRepo.findById(id)
         if (!existingLeaderboardSeason) throw new NotFoundRecordException()
@@ -464,7 +457,7 @@ export class LeaderboardSeasonService {
 
   async getListRankByLeaderboard({
     id,
-    lang = 'vi',
+    lang: _lang = 'vi',
     userId,
     rankName,
     pagination

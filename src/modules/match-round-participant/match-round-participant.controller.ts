@@ -35,7 +35,7 @@ export class MatchRoundParticipantController {
   @ResponseMessage(MatchRoundParticipantMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetMatchRoundParticipantParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.matchRoundParticipantService.findById(params.matchRoundParticipantId)
   }

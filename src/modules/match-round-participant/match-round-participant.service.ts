@@ -422,7 +422,7 @@ export class MatchRoundParticipantService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existMatchRoundParticipant = await this.matchRoundParticipantRepo.findById(id)
       if (!existMatchRoundParticipant) {
@@ -483,8 +483,6 @@ export class MatchRoundParticipantService {
           const roundOneParticipants =
             await this.matchRoundParticipantRepo.findInRoundWithUsers(roundOne.id)
           if (roundOneParticipants.length === 2) {
-            const userId1 = roundOneParticipants[0].matchParticipant.userId
-            const userId2 = roundOneParticipants[1].matchParticipant.userId
             // Countdown socket
             // this.matchingGateway.notifyRoundStarting(
             //   matchId,

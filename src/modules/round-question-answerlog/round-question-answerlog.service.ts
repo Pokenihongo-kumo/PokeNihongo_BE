@@ -85,7 +85,7 @@ export class RoundQuestionsAnswerLogService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existRoundQuestionsAnswerLog =
         await this.roundQuestionsAnswerLogRepo.findById(id)

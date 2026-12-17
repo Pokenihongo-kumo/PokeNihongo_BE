@@ -134,7 +134,7 @@ export class RoundQuestionTimeoutProcessor implements OnModuleInit {
               }
             }
           }
-        } catch (err) {
+        } catch {
           // Silent fail
         }
       }, 10000)
@@ -168,12 +168,12 @@ export class RoundQuestionTimeoutProcessor implements OnModuleInit {
           try {
             await waitingJob.promote()
             this.logger.warn(`[RoundQuestion Timeout] ✅ Promoted job ${waitingJob.id}`)
-          } catch (e) {
+          } catch {
             // Ignore promotion errors
           }
         }
       }
-    } catch (e) {
+    } catch {
       // Silent fail
     }
   }
@@ -290,7 +290,6 @@ export class RoundQuestionTimeoutProcessor implements OnModuleInit {
 
           // Small offset + priority for concurrent processing
           const delayOffset = (matchRoundParticipantId % 2) * 250
-          const priority = matchRoundParticipantId % 2 === 0 ? 1 : 2
 
           // DEBUG: Log current queue state BEFORE adding new job
           const queueCountsBefore = await this.roundQuestionTimeoutQueue.getJobCounts()

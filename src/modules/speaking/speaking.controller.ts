@@ -3,7 +3,6 @@ import { ActiveUser } from '@/common/decorators/active-user.decorator'
 import { I18nLang } from '@/i18n/decorators/i18n-lang.decorator'
 import {
   CreateUserSpeakingAttemptDTO,
-  GetUserSpeakingAttemptByIdParamsDTO,
   GetUserSpeakingAttemptListQueryDTO,
   UpdateUserSpeakingAttemptDTO,
   UserSpeakingAttemptResDTO,
@@ -12,7 +11,6 @@ import {
   EvaluateSpeakingResponseDTO,
   SpeakingStatisticsResDTO
 } from './dto/speaking.zod-dto'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
 import {
   Body,
   Controller,
@@ -91,7 +89,7 @@ export class SpeakingController {
   @ZodSerializerDto(UserSpeakingAttemptListResDTO)
   async getUserSpeakingAttempts(
     @Query() query: GetUserSpeakingAttemptListQueryDTO,
-    @I18nLang() lang: string
+    @I18nLang() _lang: string
   ) {
     return {
       message: SPEAKING_MESSAGE.GET_LIST_SUCCESS,
@@ -119,7 +117,7 @@ export class SpeakingController {
 
   @Get(':id')
   @ZodSerializerDto(UserSpeakingAttemptResDTO)
-  async getUserSpeakingAttemptById(@Param('id') id: string, @I18nLang() lang: string) {
+  async getUserSpeakingAttemptById(@Param('id') id: string, @I18nLang() _lang: string) {
     return {
       message: SPEAKING_MESSAGE.GET_SUCCESS,
       data: await this.speakingService.getUserSpeakingAttemptById(Number(id))

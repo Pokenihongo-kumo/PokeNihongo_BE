@@ -49,11 +49,7 @@ export class RoleService {
       hasPermission: rolePermissionIds.has(perm.id ?? perm.name)
     }))
 
-    // 4) Remove permissions from role object
-    const { permissions: _, ...roleWithoutPermissions } = role as any
-
     return {
-      // role: roleWithoutPermissions,
       permissions: permissionsWithFlag
     }
   }

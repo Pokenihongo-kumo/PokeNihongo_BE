@@ -31,7 +31,7 @@ export class GachaItemRateController {
   @ResponseMessage(GachaItemRateMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetGachaItemRateParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.gachaItemRateService.findById(params.gachaItemRateId)
   }

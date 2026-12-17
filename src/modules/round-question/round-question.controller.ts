@@ -34,7 +34,7 @@ export class RoundQuestionController {
   @ResponseMessage(RoundQuestionMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetRoundQuestionParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.roundQuestionService.findById(params.roundQuestionId)
   }

@@ -14,7 +14,7 @@ export class HandleMatchmakingCronjob {
     try {
       // this.logger.debug('[Matchmaking Cronjob] Running matchmaking process...')
       await this.matchQueueService.handleMatchmakingRun()
-    } catch (error) {
+    } catch {
       // this.logger.error('[Matchmaking Cronjob] Error during matchmaking:', error)
     }
   }

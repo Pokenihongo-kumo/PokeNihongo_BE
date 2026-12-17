@@ -99,7 +99,7 @@ export class GachaRollHistoryService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existGachaRollHistory = await this.gachaRollHistoryRepo.findById(id)
       if (!existGachaRollHistory) {

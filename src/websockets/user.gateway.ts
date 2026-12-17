@@ -11,21 +11,6 @@ import { Server, Socket } from 'socket.io'
 import { MATCHING_EVENTS, SOCKET_ROOM } from '../common/constants/socket.constant'
 import { SocketServerService } from './socket-server.service'
 
-interface MatchData {
-  id: number
-  status: string
-  createdAt: Date
-  endTime: Date
-  timeLimitMs?: number
-}
-
-interface ParticipantData {
-  id: number
-  hasAccepted: boolean
-  userId: number
-  matchId: number
-}
-
 @WebSocketGateway({
   namespace: '/user'
 })
@@ -147,7 +132,7 @@ export class UserGateway {
    * Gửi notification cho 1 user cụ thể
    */
   notifyUser(userId: number, payload: any): void {
-    const lang = this.socketServerService.getLangByUserId(userId)
+    this.socketServerService.getLangByUserId(userId)
     const roomName = SOCKET_ROOM.getUserRoom(userId)
 
     this.server.to(roomName).emit('notification', payload)

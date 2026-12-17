@@ -1,10 +1,8 @@
 import { UploadService } from '@/modules/upload/upload.service'
 import { isKanjiCharacter } from '@/common/utils/japanese-text'
-import { KanjiMessage as M } from '@/i18n/message-keys'
 import { KanjiReadingService } from '@/modules/kanji-reading/kanji-reading.service'
 import { isUniqueConstraintPrismaError } from '@/shared/utils/prisma-errors'
 import { HttpException, Injectable, Logger } from '@nestjs/common'
-import * as XLSX from 'xlsx'
 import {
   CreateKanjiWithMeaningsBody,
   GetKanjiListQuery,

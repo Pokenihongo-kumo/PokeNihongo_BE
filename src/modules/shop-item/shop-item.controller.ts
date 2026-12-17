@@ -37,7 +37,7 @@ export class ShopItemController {
   @ResponseMessage(ShopItemMessage.GET_SUCCESS)
   async getRandomListItem(
     @Query() query: GetRamdomAmountShopItemBodyDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.shopItemService.getRandomListItem(query)
   }
@@ -47,7 +47,7 @@ export class ShopItemController {
   @ResponseMessage(ShopItemMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetShopItemParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.shopItemService.findById(params.shopItemId)
   }

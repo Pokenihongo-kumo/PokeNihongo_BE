@@ -97,7 +97,7 @@ export class GachaItemRateService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existGachaItemRate = await this.gachaItemRateRepo.findById(id)
       if (!existGachaItemRate) {

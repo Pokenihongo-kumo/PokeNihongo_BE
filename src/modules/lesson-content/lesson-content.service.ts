@@ -534,15 +534,6 @@ export class LessonContentService {
               const firstUsage = grammar.usages?.[0]
               if (!firstUsage) return null
 
-              // Helper chọn giá trị ưu tiên VI nếu không truyền lang
-              const pickValue = (
-                translations: { languageId: number; value: string }[] | undefined
-              ): string => {
-                if (!translations || translations.length === 0) return ''
-                const vi = translations.find((t) => t.languageId === 1)
-                return vi?.value || translations[0].value || ''
-              }
-
               // Lấy translations cho grammar
               let explanationValue: string | Array<{ language: string; value: string }> =
                 ''
@@ -626,15 +617,6 @@ export class LessonContentService {
               // Lấy từng kanji theo ID
               const kanji = await this.kanjiService.findById(lc.contentId)
               if (!kanji) return null
-
-              // Helper chọn giá trị ưu tiên VI nếu không truyền lang
-              const pickValue = (
-                translations: { languageId: number; value: string }[] | undefined
-              ): string => {
-                if (!translations || translations.length === 0) return ''
-                const vi = translations.find((t) => t.languageId === 1)
-                return vi?.value || translations[0].value || ''
-              }
 
               // Lấy translation cho meaning
               let meaningValue: string | Array<{ language: string; value: string }> = ''

@@ -16,10 +16,6 @@ import {
   LeaderboardSeason
 } from './entities/leaderboard-season.entity'
 
-type LeaderboardSeasonPrismaType = Omit<LeaderboardSeason, 'nameKey'> & {
-  name: string
-}
-
 const SEASON_TEMPLATE_INCLUDE = {
   nameTranslations: true,
   seasonRankRewards: { include: { rewards: { select: { id: true } } } }
@@ -137,7 +133,7 @@ export class LeaderboardSeasonRepo {
     return result
   }
 
-  async list(pagination: PaginationQuery, langId?: number, isAdmin: boolean = false) {
+  async list(pagination: PaginationQuery, langId?: number, _isAdmin: boolean = false) {
     const { where: rawWhere = {}, orderBy } = parseQs(
       pagination.qs,
       LEADERBOARD_SEASON_FIELDS
@@ -152,7 +148,6 @@ export class LeaderboardSeasonRepo {
     // Support filtering by nameTranslation/nameTranslations via relational filter
     const nameFilterRaw =
       (rawWhere as any).nameTranslation ?? (rawWhere as any).nameTranslations
-    let childNameIncludeWhere: any = {}
     if (nameFilterRaw && langId) {
       const toContainsFilter = (raw: any) => {
         if (typeof raw === 'object' && raw !== null) {
@@ -171,9 +166,6 @@ export class LeaderboardSeasonRepo {
           value: searchFilter
         }
       }
-      childNameIncludeWhere = { languageId: langId, value: searchFilter }
-    } else if (langId) {
-      childNameIncludeWhere = { languageId: langId }
     }
 
     const [totalItems, data] = await Promise.all([

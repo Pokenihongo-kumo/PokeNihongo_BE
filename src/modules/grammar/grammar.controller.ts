@@ -19,7 +19,6 @@ import { GrammarService } from './grammar.service'
 import {
   CreateGrammarBodyDTO,
   UpdateGrammarBodyDTO,
-  CreateGrammarBasicBodyDTO,
   GetGrammarByIdParamsDTO,
   GetGrammarListQueryDTO,
   GrammarResponseDTO,

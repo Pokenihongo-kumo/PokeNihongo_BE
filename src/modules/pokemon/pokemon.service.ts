@@ -141,7 +141,7 @@ export class PokemonService {
   async create({ data, createdById }: { data: CreatePokemonBody; createdById: number }) {
     try {
       // Normalize data to standard format
-      let pokemonData = this.normalizeCreateData(data)
+      const pokemonData = this.normalizeCreateData(data)
 
       // Check if Pokemon with same pokedex number exists
       const existingPokemon = await this.pokemonRepo.findByPokedexNumber(
@@ -189,7 +189,7 @@ export class PokemonService {
   }) {
     try {
       // Normalize data
-      let pokemonData = this.normalizeUpdateData(data)
+      const pokemonData = this.normalizeUpdateData(data)
 
       const existPokemon = await this.pokemonRepo.findById(id)
       if (!existPokemon) {
@@ -317,7 +317,7 @@ export class PokemonService {
     }
   }
 
-  async assignTypes(id: number, data: AssignPokemonTypesBody, lang: string = 'vi') {
+  async assignTypes(id: number, data: AssignPokemonTypesBody, _lang: string = 'vi') {
     try {
       const existPokemon = await this.pokemonRepo.findById(id)
       if (!existPokemon) {

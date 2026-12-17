@@ -143,20 +143,13 @@ export class SubscriptionService {
     }
   }
 
-  async findByIdWithAllLang(id: number, lang: string = 'vi') {
-    const langId = await this.languagesService.getIdByCode(lang)
-
+  async findByIdWithAllLang(id: number, _lang: string = 'vi') {
     const subscription: any = await this.subscriptionRepo.findByIdWithAllLang(id)
     if (!subscription) {
       throw new NotFoundRecordException()
     }
 
     // derive single-language name for current lang if available
-    const nameTranslation = langId
-      ? (subscription.nameTranslations?.find((t: any) => t.languageId === langId)
-          ?.value ?? null)
-      : null
-
     // map array to { key: code, value }
     const languages = await this.languagesService.getWithListId(
       Array.from(
@@ -191,7 +184,7 @@ export class SubscriptionService {
         const descriptionKey = `subscription.description.${Date.now()}`
 
         // Convert data for create
-        const now = todayUTCWith0000()
+        todayUTCWith0000()
         const dataCreate: CreateSubscriptionBody = {
           nameKey,
           descriptionKey,
@@ -287,7 +280,7 @@ export class SubscriptionService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -316,8 +309,6 @@ export class SubscriptionService {
 
     try {
       return await this.subscriptionRepo.withTransaction(async (prismaTx) => {
-        let hasOpen = false
-        let translationRecords: CreateTranslationBody[] = []
         // Get current record
         existingSubscription = await this.subscriptionRepo.findById(id)
         if (!existingSubscription) throw new NotFoundRecordException()
@@ -330,8 +321,8 @@ export class SubscriptionService {
         }
 
         // Handle translations if provided
-        let nameTranslationRecords: CreateTranslationBody[] = []
-        let descriptionTranslationRecords: CreateTranslationBody[] = []
+        const nameTranslationRecords: CreateTranslationBody[] = []
+        const descriptionTranslationRecords: CreateTranslationBody[] = []
 
         if (data.nameTranslations || data.descriptionTranslations) {
           const nameList = data.nameTranslations?.map((t) => t.key) || []

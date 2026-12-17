@@ -446,7 +446,7 @@ export class UserHistoryService {
       // Với mỗi exerciseId, chọn attempt phù hợp
       const uniqueAttempts: typeof exerciseAttempts = []
 
-      for (const [exerciseId, attempts] of attemptsByExerciseId.entries()) {
+      for (const [, attempts] of attemptsByExerciseId.entries()) {
         // Đảm bảo attempts trong group được sort theo updatedAt desc (mới nhất trước)
         attempts.sort(
           (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()

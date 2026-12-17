@@ -42,7 +42,7 @@ export class MatchService {
   }
 
   async create({ createdById }: { createdById: number }) {
-    let createdMatch: any = null
+    const createdMatch: any = null
 
     try {
       const leaderboardActive = await this.leaderboardSeasonService.findActiveSeason()
@@ -73,7 +73,7 @@ export class MatchService {
             },
             true
           )
-        } catch (rollbackError) {}
+        } catch {}
       }
 
       if (isUniqueConstraintPrismaError(error)) {
@@ -131,7 +131,13 @@ export class MatchService {
     }
   }
 
-  async delete({ id, deletedById }: { id: number; deletedById: number }) {
+  async delete({
+    id: _id,
+    deletedById: _deletedById
+  }: {
+    id: number
+    deletedById: number
+  }) {
     try {
       return
     } catch (error) {

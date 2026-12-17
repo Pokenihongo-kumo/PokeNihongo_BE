@@ -24,7 +24,7 @@ export class RoundQuestionRepo {
   }
   create(
     {
-      createdById,
+      createdById: _createdById,
       data
     }: {
       createdById: number
@@ -44,7 +44,7 @@ export class RoundQuestionRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateRoundQuestionBody

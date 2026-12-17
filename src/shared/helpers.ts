@@ -1,5 +1,4 @@
 import { WeekDay, WeekDayType } from '@/common/constants/attendence-config.constant'
-import { Prisma } from '@prisma/client'
 
 // Prisma error predicates live in ./utils/prisma-errors; re-exported so the
 // existing imports keep working while modules migrate

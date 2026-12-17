@@ -2,7 +2,7 @@ import { PAYMENT_METHOD, PAYMENT_STATUS } from '@/common/constants/invoice.const
 
 import { z } from 'zod'
 
-const PaymentSchema = z.object({
+export const PaymentSchema = z.object({
   id: z.number().int().positive(),
   userId: z.number(),
   invoiceId: z.number(),
@@ -36,20 +36,20 @@ const PaymentSchema = z.object({
   updatedAt: z.date()
 })
 
-const CreatePaymentSchema = PaymentSchema.pick({
-  userId: true,
-  invoiceId: true,
-  paymentMethod: true,
-  amount: true,
-  status: true,
-  payosOrderId: true,
-  payosPaymentLinkId: true,
-  payosQrCode: true,
-  payosCheckoutUrl: true,
-  expiredAt: true,
-  processedById: true
-})
-
 export type Payment = z.infer<typeof PaymentSchema>
 
-export type CreatePayment = z.infer<typeof CreatePaymentSchema>
+// What the repo stores when a payment is created
+export type CreatePayment = Pick<
+  Payment,
+  | 'userId'
+  | 'invoiceId'
+  | 'paymentMethod'
+  | 'amount'
+  | 'status'
+  | 'payosOrderId'
+  | 'payosPaymentLinkId'
+  | 'payosQrCode'
+  | 'payosCheckoutUrl'
+  | 'expiredAt'
+  | 'processedById'
+>

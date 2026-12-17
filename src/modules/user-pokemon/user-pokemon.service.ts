@@ -85,7 +85,7 @@ export class UserPokemonService {
       }
 
       // Get user check is first pokemon
-      const user = await this.userCoreService.findUnique({ id: userId })
+      await this.userCoreService.findUnique({ id: userId })
 
       // Check if user already has this Pokemon
       const existingUserPokemon = await this.userPokemonRepo.findByUserAndPokemon(
@@ -137,7 +137,7 @@ export class UserPokemonService {
   async getPokemonListWithUser(
     query: PaginationQuery,
     userId: number,
-    lang: string = 'vi',
+    _lang: string = 'vi',
     filterHasPoke?: boolean
   ) {
     // 1. Lấy danh sách tất cả pokemon
@@ -322,10 +322,7 @@ export class UserPokemonService {
     const nextPokemonsWithDetails = await Promise.all(
       (userPokemon.pokemon?.nextPokemons || []).map(async (nextPokemon: any) => {
         const nextWeaknesses = await this.getWeaknessesForPokemon(nextPokemon.types)
-
-        // Get level info for this pokemon if user owns it
-        const userLevel: any = null
-        const userOwnedPokemon = await this.userPokemonRepo.findByUserAndPokemon(
+        await this.userPokemonRepo.findByUserAndPokemon(
           userPokemon.userId,
           nextPokemon.id
         )

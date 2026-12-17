@@ -105,7 +105,7 @@ export class DashboardService {
   /**
    * Thống kê doanh thu theo tháng/năm
    */
-  async getSubStatsRevenue(lang: string = 'vi', month?: number, year?: number) {
+  async getSubStatsRevenue(_lang: string = 'vi', month?: number, year?: number) {
     return this.dashboardRepo.getRevenueStats(month, year)
   }
 
@@ -204,7 +204,7 @@ export class DashboardService {
   /**
    * Leaderboard Season Overview - Tổng quan giải đấu
    */
-  async getLeaderboardSeasonOverview(lang: string = 'vi') {
+  async getLeaderboardSeasonOverview(_lang: string = 'vi') {
     const totalSeasons = await this.dashboardRepo.countSeasons()
 
     const activeSeasons = await this.dashboardRepo.countActiveSeasons()

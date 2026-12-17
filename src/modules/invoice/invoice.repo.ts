@@ -41,7 +41,7 @@ export class InvoiceRepo {
     {
       id,
       data,
-      updatedById
+      updatedById: _updatedById
     }: {
       id: number
       data: UpdateInvoiceBody

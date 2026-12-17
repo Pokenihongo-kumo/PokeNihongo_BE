@@ -21,15 +21,6 @@ type PokemonWithRelations = Pokemon & {
   previousPokemons?: Partial<Pokemon>[]
 }
 
-type PokemonWithTypesOnly = Pokemon & {
-  types?: Array<{
-    id: number
-    type_name: string
-    display_name: any
-    color_hex: string
-  }>
-}
-
 type PokemonBasic = Pokemon
 
 @Injectable()

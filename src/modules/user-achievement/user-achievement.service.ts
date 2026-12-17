@@ -10,7 +10,7 @@ import {
   isNotFoundPrismaError
 } from '@/shared/helpers'
 import { PaginationQuery } from '@/shared/models/request.model'
-import { HttpStatus, Injectable } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { UserRewardSourceType } from '@prisma/client'
 import { RewardService } from '../reward/reward.service'
 import { UserProgressService } from '../user-progress/user-progress.service'
@@ -98,7 +98,7 @@ export class UserAchievementService {
     }
   }
 
-  async delete({ id, userId }: { id: number; userId?: number }) {
+  async delete({ id, userId: _userId }: { id: number; userId?: number }) {
     try {
       const existUserAchievement = await this.userAchievementRepo.findById(id)
       if (!existUserAchievement) {
@@ -143,7 +143,7 @@ export class UserAchievementService {
 
     // 3. Fetch achievements for these groups (only active ones for user)
     // If achPagination is provided, paginate achievements *per group*; otherwise use default per-group pagination.
-    let achievements: any[] = []
+    const achievements: any[] = []
     const perGroupAchievementCounts: Map<number, number> = new Map()
 
     const defaultPageSize = 3
@@ -255,30 +255,6 @@ export class UserAchievementService {
           reward
         }
       })
-
-      // build achievements pagination info per-group
-      const isTargetGroup = achievementGroupId ? achievementGroupId === g.id : true
-      const achPage =
-        achCurrentPage && achPageSize && isTargetGroup
-          ? {
-              current: achCurrentPage,
-              pageSize: achPageSize,
-              totalItem: perGroupAchievementCounts.get(g.id) ?? 0,
-              totalPage: Math.ceil(
-                (perGroupAchievementCounts.get(g.id) ?? 0) / achPageSize
-              )
-            }
-          : undefined
-
-      const defaultPageSize = 3
-      const totalItem = perGroupAchievementCounts.get(g.id) ?? achs.length
-      const defaultAchPage = {
-        current: 1,
-        pageSize: defaultPageSize,
-        totalItem,
-        totalPage: totalItem > 0 ? Math.ceil(totalItem / defaultPageSize) : 0
-      }
-      const finalAchPage = achPage ? achPage : defaultAchPage
 
       return {
         ...groupWithoutTranslations,

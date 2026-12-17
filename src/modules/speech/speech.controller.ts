@@ -12,7 +12,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express'
 import { Redis } from 'ioredis'
 import { createHash } from 'crypto'
-import { SpeechToTextService, SpeechToTextOptions } from './speech-to-text.service'
+import { SpeechToTextService } from './speech-to-text.service'
 import { TextToSpeechService } from './text-to-speech.service'
 import {
   JapaneseVoicesResDTO,

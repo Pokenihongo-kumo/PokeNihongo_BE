@@ -50,7 +50,7 @@ export class UserSubscriptionController {
   @ResponseMessage(UserSubscriptionMessage.GET_LIST_SUCCESS)
   async findById(
     @Param() params: GetUserSubscriptionParamsDTO,
-    @ActiveUser('userId') userId: number
+    @ActiveUser('userId') _userId: number
   ) {
     return this.userSubscriptionService.findById(params.userSubscriptionId)
   }

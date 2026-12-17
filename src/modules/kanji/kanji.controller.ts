@@ -28,7 +28,6 @@ import {
   Query
 } from '@nestjs/common'
 import { FileInterceptor } from '@nestjs/platform-express'
-import { MessageResDTO } from '@/shared/dtos/response.dto'
 import { ZodSerializerDto } from 'nestjs-zod'
 import { KanjiService } from './kanji.service'
 
